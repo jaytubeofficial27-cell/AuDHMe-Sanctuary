@@ -4564,10 +4564,11 @@ body:is(.low-input-active,.low-stim-active,.site-adapt-calm) #pane-store .store-
   }
 
 /* ===== Mobile nav polish: 44px targets, smooth open/close (reduced-motion respected globally) ===== */
-.audh-hamburger { min-width: 44px; min-height: 44px; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; cursor: pointer; }
+.audh-hamburger { display: none; min-width: 44px; min-height: 44px; flex-direction: column; align-items: center; justify-content: center; gap: 4px; cursor: pointer; }
 .audh-links a, .audh-links button, .audh-links .group ul a { min-height: 44px; }
 @keyframes audhNavSlideDown { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
 @media (max-width: 1024px) {
+  .audh-hamburger { display: inline-flex; }
   .audh-links.active { animation: audhNavSlideDown .18s ease-out; }
   .audh-links .group.open:not(.dismissed) ul, .audh-links .group:not(.dismissed):focus-within ul { animation: audhNavSlideDown .15s ease-out; }
 }
