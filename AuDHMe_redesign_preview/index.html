@@ -22,7 +22,7 @@
   <script src="https://unpkg.com/@phosphor-icons/web"></script>
 
   <link rel="stylesheet" href="css/site.css?v=3">
-  <link rel="stylesheet" href="css/redesign.css?v=90">
+  <link rel="stylesheet" href="css/redesign.css?v=91">
 </head>
 <body class="copy-protection-enabled">
   <canvas id="sanctuary-atmosphere-canvas" aria-hidden="true"></canvas>
@@ -340,6 +340,11 @@
             <p class="festive-postcard-label">A Sanctuary Christmas</p>
             <h2>Make room for a little wonder.</h2>
             <p>A quiet place to land, whatever this season looks like for you.</p>
+            <aside id="christmas-countdown-banner" class="holiday-countdown-banner" hidden aria-live="polite" aria-atomic="true">
+              <span class="holiday-countdown-heading">🎄 A gentle countdown to Christmas 🎄</span>
+              <span id="countdown-timer-display" class="holiday-countdown-timer" aria-hidden="true"></span>
+              <span id="countdown-message" class="holiday-countdown-message"></span>
+            </aside>
           </div>
           <svg class="festive-window" viewBox="0 0 260 232" aria-hidden="true" focusable="false">
             <defs>
@@ -446,13 +451,6 @@
       </div>
     </div>
   </div>
-
-  <aside id="christmas-countdown-banner" class="holiday-countdown-banner" hidden aria-live="polite" aria-atomic="true">
-    <span class="holiday-countdown-heading">🎄 A gentle countdown to Christmas 🎄</span>
-    <span id="countdown-timer-display" class="holiday-countdown-timer" aria-hidden="true"></span>
-    <span id="countdown-message" class="holiday-countdown-message"></span>
-    <button type="button" class="holiday-countdown-close" onclick="dismissChristmasCountdown()" aria-label="Dismiss Christmas banner for this visit" title="Dismiss for this visit">&times;</button>
-  </aside>
 
   <!-- =========================================================================
         EMBED 15: DEDICATED SUPPORT TOOLKIT PAGE (Adjustments, Passport, Battery, Grants)

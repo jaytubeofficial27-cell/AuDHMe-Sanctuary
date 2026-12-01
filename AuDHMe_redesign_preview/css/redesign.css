@@ -2967,6 +2967,15 @@ body.site-adapt-motion #atmo-visual-overlay {
   z-index: 3;
 }
 .holiday-countdown-banner[hidden] { display: none !important; }
+.festive-postcard-copy .holiday-countdown-banner {
+  width: 100%;
+  max-width: 600px;
+  margin: 18px 0 0;
+  padding: 12px 38px 12px 14px;
+  justify-content: flex-start;
+  gap: 6px 14px;
+  text-align: left;
+}
 
 .holiday-countdown-heading {
   font-weight: 600;
@@ -4426,7 +4435,6 @@ body:is(.low-input-active,.low-stim-active,.site-adapt-calm) #pane-store .store-
 .festive-postcard, .festive-garland { display: none; }
 .card-label-group { display: contents; }
 
-@media (prefers-reduced-motion: no-preference) {
   body[data-holiday="christmas"]:not(.atmo-paused):not(.low-stim-active):not(.low-input-active):not(.site-adapt-calm):not(.site-adapt-motion) {
     --card-surface: #202b2a;
   }
@@ -4438,7 +4446,7 @@ body:is(.low-input-active,.low-stim-active,.site-adapt-calm) #pane-store .store-
     pointer-events: none;
   }
 
-  body[data-holiday="christmas"]:not(.atmo-paused):not(.low-stim-active):not(.low-input-active):not(.site-adapt-calm):not(.site-adapt-motion) .festive-postcard {
+  body[data-holiday="christmas"] .festive-postcard {
     display: grid;
     grid-column: 1 / -1;
     grid-template-columns: minmax(0, 1fr) minmax(120px, 240px);
@@ -4554,7 +4562,6 @@ body:is(.low-input-active,.low-stim-active,.site-adapt-calm) #pane-store .store-
     .festive-postcard { grid-template-columns: minmax(0, 1fr) clamp(92px, 28vw, 120px) !important; }
     .festive-postcard-copy > p:last-child { font-size: .88rem; }
   }
-}
 
 /* ===== Mobile nav polish: 44px targets, smooth open/close (reduced-motion respected globally) ===== */
 .audh-hamburger { min-width: 44px; min-height: 44px; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; cursor: pointer; }
