@@ -5491,9 +5491,9 @@ var bootScreenActive = false;
       let lastMoveX = 0;
       let lastMoveTime = 0;
       let spinVelocity = 0;
-      let paused = false;
-      let interactionLock = false;
-      let lastTime = performance.now();
+      let spinFrame = 0;
+      let lastSpinTime = 0;
+      let startOnCard = false;
 
       function applyTransform() {
         shell.style.transform = `rotateX(${pitch}deg) rotateY(${yaw + flip}deg)`;
@@ -5502,62 +5502,57 @@ var bootScreenActive = false;
         glare.style.background = `radial-gradient(circle at ${Math.max(0, Math.min(100, glareX))}% ${Math.max(0, Math.min(100, glareY))}%, rgba(255,255,255,.34), rgba(255,255,255,.08) 18%, transparent 42%), linear-gradient(115deg, transparent 35%, rgba(255,215,0,.09) 48%, transparent 62%)`;
       }
 
-      function pauseAuto() {
-        paused = true;
-        shell.classList.add('auto-paused');
+      function stopSpin() {
+        if (spinFrame) cancelAnimationFrame(spinFrame);
+        spinFrame = 0;
+        spinVelocity = 0;
+        shell.classList.remove('spinning');
       }
 
-      function resumeAuto() {
-        if (dragging) return;
-        interactionLock = false;
-        paused = false;
-      }
-
-      function animate(time) {
-        const delta = Math.min(32, time - lastTime);
-        lastTime = time;
-        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (!dragging && !reducedMotion && Math.abs(spinVelocity) > 0.015) {
+      function animateSpin(time) {
+        const delta = Math.min(32, time - lastSpinTime);
+        lastSpinTime = time;
+        if (Math.abs(spinVelocity) > 0.015) {
           yaw += spinVelocity * delta;
           spinVelocity *= Math.pow(0.985, delta / 16.67);
           applyTransform();
-        } else if (Math.abs(spinVelocity) <= 0.015) {
-          spinVelocity = 0;
-          if (!paused && !dragging && !reducedMotion) {
-            yaw += delta * 0.0035;
-            if (yaw > 360) yaw -= 360;
-            applyTransform();
-          }
+          spinFrame = requestAnimationFrame(animateSpin);
+          return;
         }
-        requestAnimationFrame(animate);
+        spinVelocity = 0;
+        spinFrame = 0;
+        shell.classList.remove('spinning');
       }
 
-      stage.addEventListener('pointerenter', function() {
-        if (!dragging && spinVelocity === 0) interactionLock = false;
-        pauseAuto();
-      });
-      stage.addEventListener('pointerleave', function() {
-        if (!dragging && !interactionLock) resumeAuto();
-      });
+      function startSpin() {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || Math.abs(spinVelocity) <= 0.015) {
+          stopSpin();
+          return;
+        }
+        shell.classList.add('spinning');
+        lastSpinTime = performance.now();
+        spinFrame = requestAnimationFrame(animateSpin);
+      }
 
-      shell.addEventListener('pointerdown', function(event) {
-        pauseAuto();
+      stage.addEventListener('pointerdown', function(event) {
+        if (event.button !== undefined && event.button !== 0) return;
+        stopSpin();
         dragging = true;
-        interactionLock = true;
         moved = false;
+        startOnCard = shell.contains(event.target);
         startX = event.clientX;
         startY = event.clientY;
         startYaw = yaw;
         startPitch = pitch;
         lastMoveX = event.clientX;
         lastMoveTime = performance.now();
-        spinVelocity = 0;
         shell.classList.add('dragging');
-        shell.setPointerCapture(event.pointerId);
+        stage.classList.add('dragging');
+        stage.setPointerCapture(event.pointerId);
       });
 
-      shell.addEventListener('pointermove', function(event) {
-        const rect = shell.getBoundingClientRect();
+      stage.addEventListener('pointermove', function(event) {
+        const rect = stage.getBoundingClientRect();
         const localX = (event.clientX - rect.left) / rect.width;
         const localY = (event.clientY - rect.top) / rect.height;
         glare.style.background = `radial-gradient(circle at ${Math.max(0, Math.min(100, localX * 100))}% ${Math.max(0, Math.min(100, localY * 100))}%, rgba(255,255,255,.38), rgba(255,255,255,.08) 18%, transparent 42%), linear-gradient(115deg, transparent 35%, rgba(255,215,0,.11) 48%, transparent 62%)`;
@@ -5583,32 +5578,37 @@ var bootScreenActive = false;
         if (!dragging) return;
         dragging = false;
         shell.classList.remove('dragging');
-        if (event && shell.hasPointerCapture(event.pointerId)) shell.releasePointerCapture(event.pointerId);
+        stage.classList.remove('dragging');
+        if (event && stage.hasPointerCapture(event.pointerId)) stage.releasePointerCapture(event.pointerId);
         if (event && event.type === 'pointercancel') spinVelocity = 0;
         if (!moved) {
-          spinVelocity = 0;
-          flip = flip === 0 ? 180 : 0;
-          applyTransform();
+          stopSpin();
+          if (startOnCard) {
+            flip = flip === 0 ? 180 : 0;
+            applyTransform();
+          }
         } else if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-          spinVelocity = 0;
+          stopSpin();
+        } else {
+          startSpin();
         }
       }
 
-      shell.addEventListener('pointerup', endDrag);
-      shell.addEventListener('pointercancel', endDrag);
+      stage.addEventListener('pointerup', endDrag);
+      stage.addEventListener('pointercancel', endDrag);
       shell.addEventListener('keydown', function(event) {
         if (event.key === 'Enter' || event.key === ' ') {
           event.preventDefault();
+          stopSpin();
           flip = flip === 0 ? 180 : 0;
           applyTransform();
-          pauseAuto();
         }
       });
 
       demo.querySelectorAll('.npd-pill[data-mode]').forEach(function(button) {
         button.addEventListener('click', function() {
           const mode = button.dataset.mode;
-          spinVelocity = 0;
+          stopSpin();
           demo.querySelectorAll('.npd-pill[data-mode]').forEach(function(pill) {
             const active = pill === button;
             pill.classList.toggle('active', active);
@@ -5617,34 +5617,30 @@ var bootScreenActive = false;
           demo.querySelectorAll('.npd-face-set').forEach(function(set) {
             set.classList.toggle('active', set.dataset.faceSet === mode);
           });
-          pauseAuto();
         });
       });
 
       demo.querySelector('[data-icons="active"]').addEventListener('click', function(event) {
+        stopSpin();
         const active = !demo.classList.contains('all-icons-active');
         demo.classList.toggle('all-icons-active', active);
         event.currentTarget.setAttribute('aria-pressed', active ? 'true' : 'false');
         event.currentTarget.classList.toggle('active', active);
-        pauseAuto();
       });
 
       flipButton.addEventListener('click', function() {
-        spinVelocity = 0;
+        stopSpin();
         flip = flip === 0 ? 180 : 0;
         applyTransform();
-        pauseAuto();
       });
 
       demo.querySelector('[data-action="reset"]').addEventListener('click', function() {
-        spinVelocity = 0;
+        stopSpin();
         yaw = -8;
         pitch = -4;
         flip = 0;
         applyTransform();
-        resumeAuto();
       });
 
       applyTransform();
-      requestAnimationFrame(animate);
     })();
