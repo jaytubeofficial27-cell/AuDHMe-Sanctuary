@@ -5488,6 +5488,9 @@ var bootScreenActive = false;
       let startY = 0;
       let startYaw = yaw;
       let startPitch = pitch;
+      let lastMoveX = 0;
+      let lastMoveTime = 0;
+      let spinVelocity = 0;
       let paused = false;
       let lastTime = performance.now();
 
@@ -5511,10 +5514,18 @@ var bootScreenActive = false;
       function animate(time) {
         const delta = Math.min(32, time - lastTime);
         lastTime = time;
-        if (!paused && !dragging && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-          yaw += delta * 0.0035;
-          if (yaw > 360) yaw -= 360;
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!dragging && !reducedMotion && Math.abs(spinVelocity) > 0.015) {
+          yaw += spinVelocity * delta;
+          spinVelocity *= Math.pow(0.985, delta / 16.67);
           applyTransform();
+        } else if (Math.abs(spinVelocity) <= 0.015) {
+          spinVelocity = 0;
+          if (!paused && !dragging && !reducedMotion) {
+            yaw += delta * 0.0035;
+            if (yaw > 360) yaw -= 360;
+            applyTransform();
+          }
         }
         requestAnimationFrame(animate);
       }
@@ -5532,6 +5543,9 @@ var bootScreenActive = false;
         startY = event.clientY;
         startYaw = yaw;
         startPitch = pitch;
+        lastMoveX = event.clientX;
+        lastMoveTime = performance.now();
+        spinVelocity = 0;
         shell.classList.add('dragging');
         shell.setPointerCapture(event.pointerId);
       });
@@ -5546,6 +5560,14 @@ var bootScreenActive = false;
         const dx = event.clientX - startX;
         const dy = event.clientY - startY;
         if (Math.abs(dx) + Math.abs(dy) > 4) moved = true;
+        const now = performance.now();
+        const moveDelta = now - lastMoveTime;
+        if (moveDelta > 0) {
+          const instantaneousVelocity = (event.clientX - lastMoveX) * 0.55 / moveDelta;
+          spinVelocity = spinVelocity * 0.35 + instantaneousVelocity * 0.65;
+        }
+        lastMoveX = event.clientX;
+        lastMoveTime = now;
         yaw = startYaw + dx * 0.55;
         pitch = Math.max(-20, Math.min(20, startPitch - dy * 0.22));
         applyTransform();
@@ -5556,9 +5578,13 @@ var bootScreenActive = false;
         dragging = false;
         shell.classList.remove('dragging');
         if (event && shell.hasPointerCapture(event.pointerId)) shell.releasePointerCapture(event.pointerId);
+        if (event && event.type === 'pointercancel') spinVelocity = 0;
         if (!moved) {
+          spinVelocity = 0;
           flip = flip === 0 ? 180 : 0;
           applyTransform();
+        } else if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          spinVelocity = 0;
         }
       }
 
@@ -5576,6 +5602,7 @@ var bootScreenActive = false;
       demo.querySelectorAll('.npd-pill[data-mode]').forEach(function(button) {
         button.addEventListener('click', function() {
           const mode = button.dataset.mode;
+          spinVelocity = 0;
           demo.querySelectorAll('.npd-pill[data-mode]').forEach(function(pill) {
             const active = pill === button;
             pill.classList.toggle('active', active);
@@ -5597,12 +5624,14 @@ var bootScreenActive = false;
       });
 
       flipButton.addEventListener('click', function() {
+        spinVelocity = 0;
         flip = flip === 0 ? 180 : 0;
         applyTransform();
         pauseAuto();
       });
 
       demo.querySelector('[data-action="reset"]').addEventListener('click', function() {
+        spinVelocity = 0;
         yaw = -8;
         pitch = -4;
         flip = 0;
