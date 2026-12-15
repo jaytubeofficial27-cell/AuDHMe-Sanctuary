@@ -5492,6 +5492,7 @@ var bootScreenActive = false;
       let lastMoveTime = 0;
       let spinVelocity = 0;
       let paused = false;
+      let interactionLock = false;
       let lastTime = performance.now();
 
       function applyTransform() {
@@ -5508,6 +5509,7 @@ var bootScreenActive = false;
 
       function resumeAuto() {
         if (dragging) return;
+        interactionLock = false;
         paused = false;
       }
 
@@ -5530,14 +5532,18 @@ var bootScreenActive = false;
         requestAnimationFrame(animate);
       }
 
-      stage.addEventListener('pointerenter', pauseAuto);
+      stage.addEventListener('pointerenter', function() {
+        if (!dragging && spinVelocity === 0) interactionLock = false;
+        pauseAuto();
+      });
       stage.addEventListener('pointerleave', function() {
-        if (!dragging) resumeAuto();
+        if (!dragging && !interactionLock) resumeAuto();
       });
 
       shell.addEventListener('pointerdown', function(event) {
         pauseAuto();
         dragging = true;
+        interactionLock = true;
         moved = false;
         startX = event.clientX;
         startY = event.clientY;
