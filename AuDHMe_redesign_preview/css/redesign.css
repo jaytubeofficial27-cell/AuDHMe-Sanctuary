@@ -159,6 +159,118 @@ p, li { max-width: 76ch; line-height: 1.7; }
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
 
+/* AuDHMe Neuro-Pass 3D showcase */
+.audhme-neuro-pass-demo {
+  background: rgba(11,15,25,.88);
+  border: 1px solid rgba(212,175,55,.35);
+  border-radius: 12px;
+  padding: 26px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.5);
+  margin-bottom: 24px;
+  text-align: left;
+}
+.audhme-neuro-pass-demo .npd-heading { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px; }
+.audhme-neuro-pass-demo .npd-badge { display:inline-block; margin-bottom:6px; padding:3px 8px; border:1px solid rgba(212,175,55,.4); border-radius:4px; background:rgba(212,175,55,.15); color:#cbb678; font-family:monospace; font-size:.62rem; font-weight:800; }
+.audhme-neuro-pass-demo .civic-card-title { margin:0; color:#f8fafc; font-size:1.4rem; font-weight:800; }
+.audhme-neuro-pass-demo .npd-phase { padding:4px 12px; border:1px solid rgba(56,189,248,.4); border-radius:6px; background:rgba(56,189,248,.15); color:#aebd9f; font-family:monospace; font-size:.75rem; font-weight:800; }
+.audhme-neuro-pass-demo .npd-intro { max-width:none; margin:0 0 12px; color:#f1f5f9; font-size:.92rem; line-height:1.6; }
+.audhme-neuro-pass-demo .npd-switcher, .audhme-neuro-pass-demo .npd-controls { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; }
+.audhme-neuro-pass-demo .npd-switcher { margin-bottom:18px; }
+.audhme-neuro-pass-demo .npd-pill, .audhme-neuro-pass-demo .npd-control { min-height:40px; border:1px solid rgba(174,189,159,.25); border-radius:999px; background:#20272b; color:#dbe4de; cursor:pointer; font-family:monospace; font-size:.72rem; font-weight:800; transition:.18s ease; }
+.audhme-neuro-pass-demo .npd-pill { padding:8px 13px; }
+.audhme-neuro-pass-demo .npd-control { padding:9px 14px; border-radius:8px; }
+.audhme-neuro-pass-demo .npd-pill.active, .audhme-neuro-pass-demo .npd-pill[aria-pressed="true"], .audhme-neuro-pass-demo .npd-control:hover { border-color:rgba(255,215,0,.65); color:#ffd700; background:rgba(61,107,158,.28); }
+.audhme-neuro-pass-demo .npd-stage { width:100%; min-height:332px; display:grid; place-items:center; perspective:1200px; overflow:visible; }
+.audhme-neuro-pass-demo .npd-card-shell { position:relative; width:min(450px, calc(100vw - 70px)); aspect-ratio:1.586/1; transform-style:preserve-3d; transform:rotateX(-4deg) rotateY(-8deg); transition:transform .65s cubic-bezier(.2,.75,.25,1); cursor:grab; touch-action:none; user-select:none; }
+.audhme-neuro-pass-demo .npd-card-shell.dragging { cursor:grabbing; transition:none; }
+.audhme-neuro-pass-demo .npd-card-shell.auto-paused { transition:transform .18s ease-out; }
+.audhme-neuro-pass-demo .npd-face-set { position:absolute; inset:0; display:none; transform-style:preserve-3d; }
+.audhme-neuro-pass-demo .npd-face-set.active { display:block; }
+.audhme-neuro-pass-demo .npd-face { position:absolute; inset:0; width:100%; height:100%; display:flex; align-items:center; justify-content:center; backface-visibility:hidden; transform-style:preserve-3d; -webkit-backface-visibility:hidden; }
+.audhme-neuro-pass-demo .npd-front { transform:rotateY(0deg) translateZ(1px); }
+.audhme-neuro-pass-demo .npd-back { transform:rotateY(180deg) translateZ(1px); }
+.audhme-neuro-pass-demo .npd-glare { position:absolute; inset:-1px; z-index:20; border-radius:12px; pointer-events:none; opacity:.42; mix-blend-mode:screen; background:radial-gradient(circle at 30% 20%, rgba(255,255,255,.34), rgba(255,255,255,.08) 18%, transparent 42%), linear-gradient(115deg, transparent 35%, rgba(255,215,0,.09) 48%, transparent 62%); transform:translateZ(3px); }
+
+.audhme-neuro-pass-demo .neuro-card {
+  width:100%; max-width:450px; aspect-ratio:1.586/1; background:#3d6b9e; border-radius:12px; box-sizing:border-box; position:relative; overflow:hidden; display:flex; flex-direction:column; justify-content:space-between;
+  font-family:'Inter','Roboto','Helvetica',Arial,sans-serif; box-shadow:0 8px 20px rgba(0,0,0,.25); border:1px solid rgba(255,255,255,.1);
+}
+.audhme-neuro-pass-demo .front-card { color:#0b1c2e; padding:14px 16px; }
+.audhme-neuro-pass-demo .back-card { color:#fff; padding:14px 22px 10px; }
+.audhme-neuro-pass-demo .bg-guilloche-image { position:absolute; inset:0; background-image:url('https://lh3.googleusercontent.com/d/1bKjZ82QHHdnZzpYk56Mv_4T4IjNmp3V-'); background-repeat:no-repeat; background-position:center right; background-size:cover; opacity:.25; z-index:0; pointer-events:none; mix-blend-mode:overlay; }
+.audhme-neuro-pass-demo .bg-watermark-logo { position:absolute; top:0; right:0; width:60%; height:100%; background-image:url('https://lh3.googleusercontent.com/d/1KvMT6VSK6cTC1KRqfFNUXxxw5ad9jw4w'); background-repeat:no-repeat; background-position:right center; background-size:contain; opacity:.06; z-index:1; pointer-events:none; }
+.audhme-neuro-pass-demo .front-card .card-header,.audhme-neuro-pass-demo .front-card .microtext-strip,.audhme-neuro-pass-demo .front-card .card-body,.audhme-neuro-pass-demo .front-card .card-footer-strip { position:relative; z-index:2; }
+.audhme-neuro-pass-demo .front-card .card-header { display:flex; align-items:center; justify-content:space-between; color:#fff; }
+.audhme-neuro-pass-demo .header-flag-box { display:flex; align-items:center; gap:6px; }
+.audhme-neuro-pass-demo .uk-code { color:#fff; font-size:.6rem; font-weight:800; letter-spacing:.5px; }
+.audhme-neuro-pass-demo .brand-title { margin-right:-2px; color:#fff; font-size:.8rem; font-weight:800; letter-spacing:.8px; text-align:right; }
+.audhme-neuro-pass-demo .flag-placeholder { padding:1px 4px; border:1px dashed rgba(255,255,255,.4); border-radius:2px; color:#ffd700; font-size:.55rem; font-weight:700; }
+.audhme-neuro-pass-demo .microtext-strip,.audhme-neuro-pass-demo .microtext-strip-bottom { width:calc(100% + 32px); margin-left:-16px; overflow:hidden; box-sizing:border-box; border-top:1px solid rgba(212,175,55,.6); border-bottom:1px solid rgba(212,175,55,.6); background:rgba(17,40,66,.9); padding:2px 0; }
+.audhme-neuro-pass-demo .microtext-line { width:100%; display:block; overflow:hidden; white-space:nowrap; color:#ffd700; font-size:.28rem; font-weight:600; letter-spacing:0; text-transform:none; }
+.audhme-neuro-pass-demo .card-body { display:flex; gap:16px; align-items:center; }
+.audhme-neuro-pass-demo .left-column { display:flex; flex-shrink:0; }
+.audhme-neuro-pass-demo .photo-column { position:relative; }
+.audhme-neuro-pass-demo .photo-frame { width:90px; height:115px; position:relative; box-sizing:border-box; overflow:hidden; border-radius:4px; background:rgba(0,0,0,.12); }
+.audhme-neuro-pass-demo .photo-placeholder { width:100%; height:100%; display:grid; place-items:center; border:1px dashed rgba(255,255,255,.3); color:rgba(255,255,255,.6); font-size:.5rem; font-weight:700; }
+.audhme-neuro-pass-demo .grayscale-photo { width:100%; height:100%; object-fit:cover; filter:grayscale(100%) contrast(1.05); }
+.audhme-neuro-pass-demo .photo-badge { position:absolute; right:-5px; bottom:-5px; z-index:3; width:22px; height:22px; display:flex; align-items:center; justify-content:center; border-radius:50%; background:#ffd700; color:#0b1c2e; font-size:.6rem; box-shadow:0 2px 5px rgba(0,0,0,.3); }
+.audhme-neuro-pass-demo .right-column { flex-grow:1; display:flex; flex-direction:column; gap:8px; }
+.audhme-neuro-pass-demo .field-row { display:flex; width:100%; justify-content:space-between; }
+.audhme-neuro-pass-demo .field-group { display:flex; flex:1; flex-direction:column; text-align:left; }
+.audhme-neuro-pass-demo .field-group.left-align { width:45%; text-align:left; }
+.audhme-neuro-pass-demo .field-label { margin-bottom:2px; color:#c1d7f0; font-size:.36rem; font-weight:700; letter-spacing:.4px; text-transform:uppercase; }
+.audhme-neuro-pass-demo .field-value { color:#fff; font-size:.72rem; font-weight:700; letter-spacing:.3px; line-height:1.2; }
+.audhme-neuro-pass-demo .field-value.large-id { color:#ffd700; font-size:.82rem; }
+.audhme-neuro-pass-demo .field-row.border-top { border-top:1px solid rgba(255,255,255,.12); padding-top:6px; }
+.audhme-neuro-pass-demo .card-footer-strip { display:flex; align-items:flex-start; }
+.audhme-neuro-pass-demo .status-icons-grid { display:flex; align-items:center; justify-content:flex-start; gap:12px; }
+.audhme-neuro-pass-demo .status-icon-box { display:flex; align-items:center; justify-content:center; color:#ffd700; font-size:.95rem; filter:drop-shadow(0 1px 2px rgba(0,0,0,.3)); }
+.audhme-neuro-pass-demo .status-icon-box.selected { color:#ffd700; }
+.audhme-neuro-pass-demo .status-icon-box.muted { color:rgba(255,255,255,.3); }
+.audhme-neuro-pass-demo.all-icons-active .status-icon-box.muted { color:#ffd700; }
+.audhme-neuro-pass-demo .back-card .bottom-stack { display:flex; flex-direction:column; gap:6px; z-index:2; position:relative; }
+.audhme-neuro-pass-demo .back-card .microtext-strip-bottom { width:calc(100% + 44px); margin-left:-22px; }
+.audhme-neuro-pass-demo .back-card .microtext-line { font-size:.23rem; text-align:center; letter-spacing:.5px; }
+.audhme-neuro-pass-demo .back-card .back-body { display:flex; gap:12px; align-items:stretch; z-index:2; position:relative; }
+.audhme-neuro-pass-demo .back-card .vertical-dates-sidebar { width:32px; height:100%; flex-shrink:0; display:flex; flex-direction:column; align-items:center; justify-content:space-around; box-sizing:border-box; padding:2px 4px; }
+.audhme-neuro-pass-demo .back-card .vertical-date-group { width:100%; display:flex; flex-direction:column; align-items:center; gap:2px; text-align:center; }
+.audhme-neuro-pass-demo .back-card .v-label { margin-bottom:4px; color:#c1d7f0; font-size:.28rem; font-weight:700; letter-spacing:.8px; text-transform:uppercase; writing-mode:vertical-rl; transform:rotate(180deg); }
+.audhme-neuro-pass-demo .back-card .v-value { color:#fff; font-size:.48rem; font-weight:700; letter-spacing:.3px; white-space:nowrap; writing-mode:vertical-rl; transform:rotate(180deg); }
+.audhme-neuro-pass-demo .back-card .back-main-content { flex-grow:1; display:flex; flex-direction:column; gap:6px; justify-content:center; }
+.audhme-neuro-pass-demo .back-card .back-top-grid { display:flex; gap:10px; align-items:stretch; }
+.audhme-neuro-pass-demo .back-card .emergency-section { flex-grow:1; display:flex; flex-direction:column; justify-content:center; padding:6px 10px; border:1px solid rgba(255,255,255,.08); border-radius:6px; background:rgba(0,0,0,.15); }
+.audhme-neuro-pass-demo .back-card .ghost-photo-box { width:52px; height:68px; flex-shrink:0; overflow:hidden; border:1px solid rgba(255,255,255,.2); border-radius:4px; background:#fff; }
+.audhme-neuro-pass-demo .back-card .ghost-photo-placeholder { height:100%; display:grid; place-items:center; background:rgba(0,0,0,.2); color:rgba(255,255,255,.8); font-size:.35rem; text-align:center; }
+.audhme-neuro-pass-demo .back-card .back-section-title { margin-bottom:3px; color:#ffd700; font-size:.34rem; font-weight:700; letter-spacing:.5px; text-transform:uppercase; }
+.audhme-neuro-pass-demo .back-card .emergency-grid-condensed { display:grid; grid-template-columns:1.1fr 1fr; gap:10px; }
+.audhme-neuro-pass-demo .back-card .detail-field-condensed { display:flex; flex-direction:column; }
+.audhme-neuro-pass-demo .back-card .field-label-condensed { color:#c1d7f0; font-size:.31rem; font-weight:700; letter-spacing:.4px; text-transform:uppercase; }
+.audhme-neuro-pass-demo .back-card .field-value-condensed { color:#fff; font-size:.65rem; font-weight:700; letter-spacing:.3px; white-space:nowrap; }
+.audhme-neuro-pass-demo .back-card .issuer-notes-condensed { padding:6px 8px; border-left:3px solid #ffd700; border-radius:0 4px 4px 0; background:rgba(255,255,255,.05); color:rgba(255,255,255,.92); font-size:.48rem; line-height:1.4; }
+.audhme-neuro-pass-demo .back-card .validation-strip-condensed { width:fit-content; margin:0 auto; display:flex; align-items:center; justify-content:center; padding:4px 12px; border-radius:6px; background:rgba(255,255,255,.92); box-shadow:0 2px 6px rgba(0,0,0,.15); }
+.audhme-neuro-pass-demo .back-card .barcode-container-condensed { display:flex; flex-direction:column; align-items:center; gap:2px; }
+.audhme-neuro-pass-demo .back-card .barcode-sim-condensed { height:16px; display:flex; align-items:center; gap:2px; }
+.audhme-neuro-pass-demo .back-card .bar-line { height:100%; background:#111a24; }
+.audhme-neuro-pass-demo .back-card .pass-id-text-condensed { color:#111a24; font-family:monospace; font-size:.5rem; font-weight:800; letter-spacing:1.5px; }
+.audhme-neuro-pass-demo .back-card .back-footer-condensed { display:flex; justify-content:space-between; padding:5px 10px; border-top:1px solid rgba(255,255,255,.05); border-radius:6px; background:rgba(0,0,0,.15); color:#c1d7f0; font-size:.34rem; font-weight:700; letter-spacing:.5px; }
+
+@media (max-width:640px) {
+  .audhme-neuro-pass-demo { padding:16px 10px; }
+  .audhme-neuro-pass-demo .npd-stage { min-height:260px; }
+  .audhme-neuro-pass-demo .npd-card-shell { width:min(450px, calc(100vw - 42px)); }
+  .audhme-neuro-pass-demo .front-card { padding:9px 10px; }
+  .audhme-neuro-pass-demo .back-card { padding:9px 14px 7px; }
+  .audhme-neuro-pass-demo .status-icons-grid { gap:clamp(5px,2vw,12px); }
+  .audhme-neuro-pass-demo .photo-frame { width:70px; height:92px; }
+  .audhme-neuro-pass-demo .card-body { gap:9px; }
+  .audhme-neuro-pass-demo .right-column { gap:5px; }
+  .audhme-neuro-pass-demo .field-value { font-size:.58rem; }
+  .audhme-neuro-pass-demo .field-value.large-id { font-size:.68rem; }
+  .audhme-neuro-pass-demo .status-icon-box { font-size:.78rem; }
+  .audhme-neuro-pass-demo .back-card .emergency-section { padding:4px 6px; }
+  .audhme-neuro-pass-demo .back-card .issuer-notes-condensed { font-size:.42rem; }
+}
+
 /* Signed-in community sharing controls */
 .profile-founder-badge, .profile-member-badge, .profile-neurotype-badge { display:inline-flex; align-items:center; gap:7px; padding:7px 12px; border-radius:999px; font-size:.85rem; font-weight:700; }
 .profile-founder-badge { color:#202318; background:#c5aa61; }

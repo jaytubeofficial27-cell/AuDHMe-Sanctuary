@@ -5469,3 +5469,147 @@ var bootScreenActive = false;
         if (authModal && !authModal.classList.contains('hidden')) renderGoogleSignInButton();
       });
     }
+
+    /* Interactive AuDHMe Neuro-Pass showcase */
+    (function initNeuroPass3D() {
+      const demo = document.getElementById('neuro-pass-interactive');
+      if (!demo) return;
+
+      const shell = demo.querySelector('.npd-card-shell');
+      const glare = demo.querySelector('.npd-glare');
+      const stage = demo.querySelector('.npd-stage');
+      const flipButton = demo.querySelector('[data-action="flip"]');
+      let yaw = -8;
+      let pitch = -4;
+      let flip = 0;
+      let dragging = false;
+      let moved = false;
+      let startX = 0;
+      let startY = 0;
+      let startYaw = yaw;
+      let startPitch = pitch;
+      let paused = false;
+      let lastTime = performance.now();
+
+      function applyTransform() {
+        shell.style.transform = `rotateX(${pitch}deg) rotateY(${yaw + flip}deg)`;
+        const glareX = 50 + ((yaw + flip) % 360) / 3.6;
+        const glareY = 50 - pitch;
+        glare.style.background = `radial-gradient(circle at ${Math.max(0, Math.min(100, glareX))}% ${Math.max(0, Math.min(100, glareY))}%, rgba(255,255,255,.34), rgba(255,255,255,.08) 18%, transparent 42%), linear-gradient(115deg, transparent 35%, rgba(255,215,0,.09) 48%, transparent 62%)`;
+      }
+
+      function pauseAuto() {
+        paused = true;
+        shell.classList.add('auto-paused');
+      }
+
+      function resumeAuto() {
+        if (dragging) return;
+        paused = false;
+      }
+
+      function animate(time) {
+        const delta = Math.min(32, time - lastTime);
+        lastTime = time;
+        if (!paused && !dragging && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          yaw += delta * 0.0035;
+          if (yaw > 360) yaw -= 360;
+          applyTransform();
+        }
+        requestAnimationFrame(animate);
+      }
+
+      stage.addEventListener('pointerenter', pauseAuto);
+      stage.addEventListener('pointerleave', function() {
+        if (!dragging) resumeAuto();
+      });
+
+      shell.addEventListener('pointerdown', function(event) {
+        pauseAuto();
+        dragging = true;
+        moved = false;
+        startX = event.clientX;
+        startY = event.clientY;
+        startYaw = yaw;
+        startPitch = pitch;
+        shell.classList.add('dragging');
+        shell.setPointerCapture(event.pointerId);
+      });
+
+      shell.addEventListener('pointermove', function(event) {
+        const rect = shell.getBoundingClientRect();
+        const localX = (event.clientX - rect.left) / rect.width;
+        const localY = (event.clientY - rect.top) / rect.height;
+        glare.style.background = `radial-gradient(circle at ${Math.max(0, Math.min(100, localX * 100))}% ${Math.max(0, Math.min(100, localY * 100))}%, rgba(255,255,255,.38), rgba(255,255,255,.08) 18%, transparent 42%), linear-gradient(115deg, transparent 35%, rgba(255,215,0,.11) 48%, transparent 62%)`;
+
+        if (!dragging) return;
+        const dx = event.clientX - startX;
+        const dy = event.clientY - startY;
+        if (Math.abs(dx) + Math.abs(dy) > 4) moved = true;
+        yaw = startYaw + dx * 0.55;
+        pitch = Math.max(-20, Math.min(20, startPitch - dy * 0.22));
+        applyTransform();
+      });
+
+      function endDrag(event) {
+        if (!dragging) return;
+        dragging = false;
+        shell.classList.remove('dragging');
+        if (event && shell.hasPointerCapture(event.pointerId)) shell.releasePointerCapture(event.pointerId);
+        if (!moved) {
+          flip = flip === 0 ? 180 : 0;
+          applyTransform();
+        }
+      }
+
+      shell.addEventListener('pointerup', endDrag);
+      shell.addEventListener('pointercancel', endDrag);
+      shell.addEventListener('keydown', function(event) {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          flip = flip === 0 ? 180 : 0;
+          applyTransform();
+          pauseAuto();
+        }
+      });
+
+      demo.querySelectorAll('.npd-pill[data-mode]').forEach(function(button) {
+        button.addEventListener('click', function() {
+          const mode = button.dataset.mode;
+          demo.querySelectorAll('.npd-pill[data-mode]').forEach(function(pill) {
+            const active = pill === button;
+            pill.classList.toggle('active', active);
+            pill.setAttribute('aria-pressed', active ? 'true' : 'false');
+          });
+          demo.querySelectorAll('.npd-face-set').forEach(function(set) {
+            set.classList.toggle('active', set.dataset.faceSet === mode);
+          });
+          pauseAuto();
+        });
+      });
+
+      demo.querySelector('[data-icons="active"]').addEventListener('click', function(event) {
+        const active = !demo.classList.contains('all-icons-active');
+        demo.classList.toggle('all-icons-active', active);
+        event.currentTarget.setAttribute('aria-pressed', active ? 'true' : 'false');
+        event.currentTarget.classList.toggle('active', active);
+        pauseAuto();
+      });
+
+      flipButton.addEventListener('click', function() {
+        flip = flip === 0 ? 180 : 0;
+        applyTransform();
+        pauseAuto();
+      });
+
+      demo.querySelector('[data-action="reset"]').addEventListener('click', function() {
+        yaw = -8;
+        pitch = -4;
+        flip = 0;
+        applyTransform();
+        resumeAuto();
+      });
+
+      applyTransform();
+      requestAnimationFrame(animate);
+    })();

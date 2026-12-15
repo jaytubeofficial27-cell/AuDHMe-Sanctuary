@@ -1240,35 +1240,82 @@
         </div> <!-- End of .civic-cards-grid -->
 
         <!-- THE AuDHMe™ NEURO-PASS (HORIZONTAL SPANNING BANNER BELOW ALL 3) -->
-        <div class="civic-card" style="background: rgba(11, 15, 25, 0.85); border: 1px solid rgba(212, 175, 55, 0.35); border-radius: 12px; padding: 26px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); margin-bottom: 24px; text-align: left;">
-          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px;">
+        <div class="civic-card audhme-neuro-pass-demo" id="neuro-pass-interactive">
+          <div class="npd-heading">
             <div>
-              <span class="civic-badge" style="font-family: monospace; font-size: 0.62rem; font-weight: 800; color: #cbb678; background: rgba(212, 175, 55, 0.15); border: 1px solid rgba(212, 175, 55, 0.4); padding: 3px 8px; border-radius: 4px; display: inline-block; margin-bottom: 6px;">FEATURE ROADMAP · IN DEVELOPMENT</span>
-              <h2 class="civic-card-title" style="font-size: 1.4rem; font-weight: 800; color: #f8fafc; margin: 0;">The AuDHMe™ Neuro-Pass</h2>
+              <span class="npd-badge">FEATURE ROADMAP · IN DEVELOPMENT</span>
+              <h2 class="civic-card-title">The AuDHMe™ Neuro-Pass</h2>
             </div>
-            <div style="font-family: monospace; font-size: 0.75rem; font-weight: 800; color: #aebd9f; background: rgba(56, 189, 248, 0.15); border: 1px solid rgba(56, 189, 248, 0.4); padding: 4px 12px; border-radius: 6px;">
-              PLANNING &amp; SPECIFICATION PHASE
+            <span class="npd-phase">PLANNING &amp; SPECIFICATION PHASE</span>
+          </div>
+
+          <p class="npd-intro">A privacy-conscious sovereign credential for clear, low-demand advocacy during sensory overload or meltdowns.</p>
+
+          <div class="npd-switcher" role="group" aria-label="Neuro-Pass template options">
+            <button type="button" class="npd-pill active" data-mode="sample" aria-pressed="true">Sample Pass</button>
+            <button type="button" class="npd-pill" data-mode="blank" aria-pressed="false">Blank Template</button>
+            <button type="button" class="npd-pill" data-icons="active" aria-pressed="false">All Icons Active</button>
+          </div>
+
+          <div class="npd-stage" perspective="1200">
+            <div class="npd-card-shell" role="button" tabindex="0" aria-label="Interactive double-sided Neuro-Pass. Drag to rotate or press to flip.">
+              <div class="npd-face-set npd-sample active" data-face-set="sample">
+                <div class="audhme-base-front-12icons-scope npd-face npd-front">
+                  <div class="neuro-card front-card">
+                    <div class="bg-guilloche-image"></div><div class="bg-watermark-logo"></div>
+                    <div class="card-header">
+                      <div class="header-flag-box">
+                        <svg class="union-flag" viewBox="0 0 60 30" width="22" height="11">
+                          <rect width="60" height="30" fill="#012169"/>
+                          <path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/>
+                          <path d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" stroke-width="4"/>
+                          <path d="M30,0 V30 M0,15 H60" stroke="#fff" stroke-width="10"/>
+                          <path d="M30,0 V30 M0,15 H60" stroke="#C8102E" stroke-width="6"/>
+                        </svg>
+                        <span class="uk-code">GBR</span>
+                      </div>
+                      <div class="brand-title">AuDHMe NEURO-PASS</div>
+                    </div>
+                    <div class="microtext-strip"><div class="microtext-line">AUDHMENEUROPASSAUDHMENEUROPASSAUDHMENEUROPASSAUDHMENEUROPASSAUDHMENEUROPASSAUDHMENEUROPASSAUDHMENEUROPASSAUDHMENEUROPASSAUDHMENEUROPASSAUDHMENEUROPASSAUDHMENEUROPASSAUDHMENEUROPASS</div></div>
+                    <div class="card-body">
+                      <div class="left-column"><div class="photo-column"><div class="photo-frame"><img src="https://lh3.googleusercontent.com/d/1ovUJthqxuLbdGerYdC1wC5T0pkr0jW7k" alt="Holder Portrait" class="grayscale-photo"></div><div class="photo-badge"><i class="fa-solid fa-brain"></i></div></div></div>
+                      <div class="right-column">
+                        <div class="field-group"><span class="field-label">IDENTIFICATION NO.</span><span class="field-value large-id">ADM-GBR-26-00142</span></div>
+                        <div class="field-row"><div class="field-group"><span class="field-label">SURNAME</span><span class="field-value">Parish</span></div><div class="field-group left-align"><span class="field-label">GIVEN NAMES</span><span class="field-value">Jason</span></div></div>
+                        <div class="field-row"><div class="field-group"><span class="field-label">DATE OF BIRTH</span><span class="field-value">27 Nov 1999</span></div><div class="field-group left-align"><span class="field-label">NEUROTYPE</span><span class="field-value">AuDHD</span></div></div>
+                        <div class="field-row border-top"><div class="field-group"><span class="field-label">DATE OF ISSUE</span><span class="field-value">08 Aug 2026</span></div><div class="field-group left-align"><span class="field-label">DATE OF EXPIRY</span><span class="field-value">08 Aug 2036</span></div></div>
+                      </div>
+                    </div>
+                    <div class="card-footer-strip"><div class="status-icons-grid">
+                      <div class="status-icon-box selected"><i class="fa-solid fa-clock" title="Processing Time / Delay"></i></div><div class="status-icon-box selected"><i class="fa-solid fa-users" title="Social Support Needs"></i></div><div class="status-icon-box muted"><i class="fa-solid fa-volume-xmark" title="Auditory Sensitivity"></i></div><div class="status-icon-box selected"><i class="fa-solid fa-comment" title="Communication Preference"></i></div><div class="status-icon-box muted"><i class="fa-solid fa-battery-half" title="Energy / Battery Level"></i></div><div class="status-icon-box selected"><i class="fa-solid fa-shield" title="Personal Space Boundary"></i></div><div class="status-icon-box muted"><i class="fa-solid fa-eye-low-vision" title="Visual / Light Sensitivity"></i></div><div class="status-icon-box selected"><i class="fa-solid fa-brain" title="Focus & Attention Support"></i></div><div class="status-icon-box muted"><i class="fa-solid fa-person-arrow-down-to-line" title="Physical Comfort Space"></i></div><div class="status-icon-box selected"><i class="fa-solid fa-calendar-days" title="Routine & Structure"></i></div><div class="status-icon-box muted"><i class="fa-solid fa-hands-holding" title="Fidget & Regulation Support"></i></div><div class="status-icon-box selected"><i class="fa-solid fa-compass" title="Navigation & Guidance"></i></div>
+                    </div></div>
+                  </div>
+                </div>
+                <div class="npd-face npd-back">
+                  <div class="neuro-card back-card"><div class="bg-guilloche-image"></div><div class="bg-watermark-logo"></div>
+                    <div class="back-body"><div class="vertical-dates-sidebar"><div class="vertical-date-group"><span class="v-value">08 Aug 2036</span><span class="v-label">EXPIRY</span></div><div class="vertical-date-group"><span class="v-value">08 Aug 2026</span><span class="v-label">ISSUE</span></div></div>
+                      <div class="back-main-content"><div class="back-top-grid"><div class="emergency-section"><div class="back-section-title">EMERGENCY CONTACT</div><div class="emergency-grid-condensed"><div class="detail-field-condensed"><span class="field-label-condensed">DESIGNATED NEXT OF KIN</span><span class="field-value-condensed">Sarah Jenkins</span></div><div class="detail-field-condensed"><span class="field-label-condensed">TELEPHONE</span><span class="field-value-condensed">07700900456</span></div></div></div><div class="ghost-photo-box"><img src="https://lh3.googleusercontent.com/d/1ovUJthqxuLbdGerYdC1wC5T0pkr0jW7k" alt="Holder Ghost Portrait" class="grayscale-photo"></div></div><div class="issuer-notes-condensed"><div class="notes-text-condensed">This pass verifies that the bearer navigates the environment with neurodivergence. Your cooperation in providing clear communication, necessary accommodations, and supportive consideration is greatly appreciated.</div></div></div>
+                    </div>
+                    <div class="bottom-stack"><div class="microtext-strip-bottom"><div class="microtext-line">AUDHMENEUROPASSAUDHMENEUROPASSAUDHMENEUROPASSAUDHMENEUROPASSAUDHMENEUROPASSAUDHMENEUROPASSAUDHMENEUROPASSAUDHMENEUROPASSAUDHMENEUROPASSAUDHMENEUROPASSAUDHMENEUROPASSAUDHMENEUROPASS</div></div><div class="validation-strip-condensed"><div class="barcode-container-condensed"><div class="barcode-sim-condensed"><div class="bar-line" style="width:3px"></div><div class="bar-line" style="width:1px"></div><div class="bar-line" style="width:4px"></div><div class="bar-line" style="width:2px"></div><div class="bar-line" style="width:1px"></div><div class="bar-line" style="width:3px"></div><div class="bar-line" style="width:2px"></div><div class="bar-line" style="width:4px"></div><div class="bar-line" style="width:1px"></div><div class="bar-line" style="width:3px"></div><div class="bar-line" style="width:2px"></div><div class="bar-line" style="width:1px"></div></div><div class="pass-id-text-condensed">ADM-UK-26-00142</div></div></div><div class="back-footer-condensed"><span>ISSUED IN THE UNITED KINGDOM</span><span>SUPPORT: ENQUIRIES@AUDHME.ORG</span></div></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="npd-face-set npd-blank" data-face-set="blank">
+                <div class="npd-face npd-front">
+                  <div class="neuro-card front-card"><div class="bg-guilloche-image"></div><div class="bg-watermark-logo"></div><div class="card-header"><div class="header-flag-box"><div class="flag-placeholder">[FLAG]</div><span class="uk-code">[CODE]</span></div><div class="brand-title">AuDHMe NEURO-PASS</div></div><div class="microtext-strip"><div class="microtext-line">AUDHMENEUROPASSAUDHMENEUROPASSAUDHMENEUROPASSAUDHMENEUROPASSAUDHMENEUROPASSAUDHMENEUROPASS</div></div><div class="card-body"><div class="left-column"><div class="photo-column"><div class="photo-frame"><div class="photo-placeholder">PHOTO</div></div><div class="photo-badge"><i class="fa-solid fa-brain"></i></div></div></div><div class="right-column"><div class="field-group"><span class="field-label">IDENTIFICATION NO.</span><span class="field-value large-id">[IDENTIFICATION NO.]</span></div><div class="field-row"><div class="field-group"><span class="field-label">SURNAME</span><span class="field-value">[SURNAME]</span></div><div class="field-group left-align"><span class="field-label">GIVEN NAMES</span><span class="field-value">[GIVEN NAMES]</span></div></div><div class="field-row"><div class="field-group"><span class="field-label">DATE OF BIRTH</span><span class="field-value">[DATE OF BIRTH]</span></div><div class="field-group left-align"><span class="field-label">NEUROTYPE</span><span class="field-value">[NEUROTYPE]</span></div></div><div class="field-row border-top"><div class="field-group"><span class="field-label">DATE OF ISSUE</span><span class="field-value">[DATE OF ISSUE]</span></div><div class="field-group left-align"><span class="field-label">DATE OF EXPIRY</span><span class="field-value">[DATE OF EXPIRY]</span></div></div></div></div><div class="card-footer-strip"><div class="status-icons-grid"><div class="status-icon-box muted"><i class="fa-solid fa-clock"></i></div><div class="status-icon-box muted"><i class="fa-solid fa-users"></i></div><div class="status-icon-box muted"><i class="fa-solid fa-volume-xmark"></i></div><div class="status-icon-box muted"><i class="fa-solid fa-comment"></i></div><div class="status-icon-box muted"><i class="fa-solid fa-battery-half"></i></div><div class="status-icon-box muted"><i class="fa-solid fa-shield"></i></div><div class="status-icon-box muted"><i class="fa-solid fa-eye-low-vision"></i></div><div class="status-icon-box muted"><i class="fa-solid fa-brain"></i></div><div class="status-icon-box muted"><i class="fa-solid fa-person-arrow-down-to-line"></i></div><div class="status-icon-box muted"><i class="fa-solid fa-calendar-days"></i></div><div class="status-icon-box muted"><i class="fa-solid fa-hands-holding"></i></div><div class="status-icon-box muted"><i class="fa-solid fa-compass"></i></div></div></div></div>
+                </div>
+                <div class="npd-face npd-back">
+                  <div class="neuro-card back-card"><div class="bg-guilloche-image"></div><div class="bg-watermark-logo"></div><div class="back-body"><div class="vertical-dates-sidebar"><div class="vertical-date-group"><span class="v-value">[DD Mon YYYY]</span><span class="v-label">EXPIRY</span></div><div class="vertical-date-group"><span class="v-value">[DD Mon YYYY]</span><span class="v-label">ISSUE</span></div></div><div class="back-main-content"><div class="back-top-grid"><div class="emergency-section"><div class="back-section-title">EMERGENCY CONTACT</div><div class="emergency-grid-condensed"><div class="detail-field-condensed"><span class="field-label-condensed">DESIGNATED NEXT OF KIN</span><span class="field-value-condensed">[INSERT NAME]</span></div><div class="detail-field-condensed"><span class="field-label-condensed">TELEPHONE</span><span class="field-value-condensed">[INSERT PHONE]</span></div></div></div><div class="ghost-photo-box"><div class="ghost-photo-placeholder">GHOST PHOTO</div></div></div><div class="issuer-notes-condensed"><div class="notes-text-condensed">This pass verifies that the bearer navigates the environment with neurodivergence. Your cooperation in providing clear communication, necessary accommodations, and supportive consideration is greatly appreciated.</div></div></div></div><div class="bottom-stack"><div class="microtext-strip-bottom"><div class="microtext-line">AUDHMENEUROPASSAUDHMENEUROPASSAUDHMENEUROPASSAUDHMENEUROPASSAUDHMENEUROPASSAUDHMENEUROPASS</div></div><div class="validation-strip-condensed"><div class="barcode-container-condensed"><div class="barcode-sim-condensed"><div class="bar-line" style="width:3px"></div><div class="bar-line" style="width:1px"></div><div class="bar-line" style="width:4px"></div><div class="bar-line" style="width:2px"></div><div class="bar-line" style="width:1px"></div><div class="bar-line" style="width:3px"></div></div><div class="pass-id-text-condensed">[INSERT ID NO.]</div></div></div><div class="back-footer-condensed"><span>ISSUED IN [INSERT COUNTRY]</span><span>SUPPORT: ENQUIRIES@AUDHME.ORG</span></div></div></div>
+                </div>
+              </div>
+              <div class="npd-glare" aria-hidden="true"></div>
             </div>
           </div>
 
-          <p class="civic-description bionic-text" style="font-size: 0.92rem; color: #f1f5f9; line-height: 1.6; margin-bottom: 18px;">
-            We are currently in the active design and specification phase for the official physical and digital <strong>AuDHMe™ Neuro-Pass</strong>. Built to complement existing verified systems like the Access Card and Sunflower Scheme, this sovereign credential will feature an integrated icon communication bar for instant non-verbal advocacy during high-stress moments or meltdowns.
-          </p>
-
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-bottom: 20px;">
-            <div style="background: rgba(6, 9, 19, 0.6); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 8px; padding: 14px;">
-              <strong style="color: #f8fafc; display: block; font-family: monospace; font-size: 0.8rem; margin-bottom: 4px;">◆ NON-VERBAL HUD BAR</strong>
-              <span style="font-size: 0.82rem; color: #cbd5e1; line-height: 1.4;">Quick-reference emergency icons and active code indicators for sensory overload or meltdowns.</span>
-            </div>
-            <div style="background: rgba(6, 9, 19, 0.6); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 8px; padding: 14px;">
-              <strong style="color: #f8fafc; display: block; font-family: monospace; font-size: 0.8rem; margin-bottom: 4px;">◆ PRIVACY-CONSCIOUS</strong>
-              <span style="font-size: 0.82rem; color: #cbd5e1; line-height: 1.4;">Secure credentials designed to communicate accommodation needs without exposing private medical records.</span>
-            </div>
-          </div>
-
-          <div class="civic-footer-row" style="flex-direction: row; justify-content: space-between; align-items: center; border-top: 1px solid rgba(51, 65, 85, 0.6); padding-top: 14px;">
-            <div class="civic-cost-tag" style="font-family: monospace; font-size: 0.75rem; color: #aebd9f; font-weight: 700;">STATUS: ARCHITECTURAL BLUEPRINTING</div>
-            <div style="font-family: monospace; font-size: 0.72rem; font-weight: 800; padding: 8px 16px; border-radius: 6px; color: #cbb678; background: rgba(212, 175, 55, 0.1); border: 1px solid rgba(212, 175, 55, 0.3); text-transform: uppercase;">Forged at the Workbench Soon</div>
+          <div class="npd-controls">
+            <button type="button" class="npd-control" data-action="flip"><i class="fa-solid fa-rotate" aria-hidden="true"></i> Flip Card</button>
+            <button type="button" class="npd-control" data-action="reset"><i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i> Reset View</button>
           </div>
         </div>
 
