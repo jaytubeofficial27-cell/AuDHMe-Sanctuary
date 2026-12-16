@@ -5641,8 +5641,8 @@ var bootScreenActive = false;
 
       demo.querySelector('[data-action="reset"]').addEventListener('click', function() {
         stopSpin();
-        yaw = nearestAngle(-8, yaw + flip);
-        pitch = -4;
+        yaw = nearestAngle(0, yaw + flip);
+        pitch = 0;
         flip = 0;
         applyTransform();
       });
