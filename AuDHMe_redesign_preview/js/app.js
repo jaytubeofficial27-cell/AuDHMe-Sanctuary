@@ -3949,7 +3949,10 @@ var bootScreenActive = false;
       } catch(error) {
         console.error('Live status save failed:',error.code||error.message);
         profile.liveStatuses=previous;
-        if(currentUser===profile&&dialog.open)errorMessage.textContent='Status could not be saved. Please try again.';
+        if(currentUser===profile&&dialog.open){
+          const errorCode=error&&typeof error.code==='string'?' ('+error.code+')':'';
+          errorMessage.textContent='Status could not be saved'+errorCode+'. Please try again.';
+        }
       } finally {profileChangePending=false;button.disabled=false;search.disabled=false;inputs.forEach(function(input){input.disabled=false;});updateProfileStatusSelectionCount();}
     }
 
@@ -4958,7 +4961,9 @@ var bootScreenActive = false;
       const profile = {
         uid: user.uid,
         username: String(currentUser.username || '').trim().slice(0, 40),
-        displayName: typeof currentUser.displayName === 'string' && currentUser.displayName.trim() ? currentUser.displayName.trim().slice(0, 40) : null,
+        displayName: typeof currentUser.displayName === 'string' && currentUser.displayName.trim()
+          ? currentUser.displayName.trim().slice(0, 40)
+          : firebase.firestore.FieldValue.delete(),
         avatar: currentUser.avatar || null,
         bio: String(currentUser.bio || '').slice(0, 150),
         neurotypes: Array.isArray(currentUser.neurotypes) ? currentUser.neurotypes.filter(function(type) { return availableNeurotypes.includes(type); }) : [],
