@@ -1055,13 +1055,23 @@ body { background-color:var(--surface-base) !important; }
   font-size:.78rem;
   font-weight:650;
 }
-#members-grid { gap:14px !important; }
+#members-grid {
+  grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr)) !important;
+  align-items:start;
+  gap:12px !important;
+}
 .community-profile-card {
-  padding:20px !important;
+  width:100%;
+  max-width:360px;
+  align-items:center;
+  gap:12px;
+  padding:12px 14px !important;
   border:1px solid var(--line-soft) !important;
-  border-radius:17px !important;
+  border-radius:14px !important;
   background:#171f20 !important;
 }
+.community-profile-avatar { flex-basis:52px; width:52px; height:52px; }
+.community-profile-card-body h3 { font-size:1.05rem; }
 .community-profile-card:hover {
   border-color:rgba(157,193,179,.34) !important;
   background:#1b2525 !important;
