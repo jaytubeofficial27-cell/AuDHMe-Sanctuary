@@ -3478,7 +3478,7 @@ var bootScreenActive = false;
 
     const CART_STORAGE_KEY = 'audhme_cart_v1';
     const CART_PRODUCTS = {
-      'core-hoodie': { name: 'The AuDHMe™ Core Hoodie', price: 39.99, sizes: ['S', 'M', 'L'], colors: ['Black', 'Navy Blazer', 'Charcoal Heather', 'Vintage Black', 'Forest Green', 'White'] },
+      'core-hoodie': { name: 'The AuDHMe Core Hoodie', price: 39.99, sizes: ['S', 'M', 'L'], colors: ['Black', 'Navy Blazer', 'Charcoal Heather', 'Vintage Black', 'Forest Green', 'White'] },
       'spectrum-hoodie': { name: 'The Spectrum Hoodie', price: 39.99, sizes: ['S', 'M', 'L'], colors: ['Black', 'White'] },
       'spectrum-hoodie-black': { name: 'The Spectrum Hoodie', price: 39.99, sizes: ['S', 'M', 'L'], colors: ['Black', 'White'], canonicalSku: 'spectrum-hoodie', defaultColor: 'Black' },
       'spectrum-hoodie-white': { name: 'The Spectrum Hoodie', price: 39.99, sizes: ['S', 'M', 'L'], colors: ['Black', 'White'], canonicalSku: 'spectrum-hoodie', defaultColor: 'White' }
