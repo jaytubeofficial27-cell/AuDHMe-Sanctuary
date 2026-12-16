@@ -5509,6 +5509,11 @@ var bootScreenActive = false;
         shell.classList.remove('spinning');
       }
 
+      function nearestAngle(target, current) {
+        const delta = ((target - current) % 360 + 540) % 360 - 180;
+        return current + delta;
+      }
+
       function animateSpin(time) {
         const delta = Math.min(32, time - lastSpinTime);
         lastSpinTime = time;
@@ -5636,7 +5641,7 @@ var bootScreenActive = false;
 
       demo.querySelector('[data-action="reset"]').addEventListener('click', function() {
         stopSpin();
-        yaw = -8;
+        yaw = nearestAngle(-8, yaw + flip);
         pitch = -4;
         flip = 0;
         applyTransform();
