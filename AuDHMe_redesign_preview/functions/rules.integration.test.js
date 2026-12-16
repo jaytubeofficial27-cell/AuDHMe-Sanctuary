@@ -48,6 +48,14 @@ test('private profiles remain inaccessible to ordinary members and moderators', 
   }
 });
 
+test('members can save live statuses when their optional display name is unset', async () => {
+  const memberDb = env.authenticatedContext('member').firestore();
+  await assertSucceeds(updateDoc(doc(memberDb, 'users/member'), {
+    displayName: null,
+    liveStatuses: ['NC-01']
+  }));
+});
+
 test('staff role records, audit logs, and inbox writes remain server-only', async () => {
   const member = env.authenticatedContext('member').firestore();
   const admin = env.authenticatedContext('admin', { role: 'admin' }).firestore();

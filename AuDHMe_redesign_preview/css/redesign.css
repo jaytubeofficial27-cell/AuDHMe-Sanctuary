@@ -4279,29 +4279,32 @@ body[data-holiday="bonfire"] #embed07 .flip-card-back {
 .profile-status-more summary { width: fit-content; min-height: 44px; padding: 9px 0; color: #c8ded3; font-size: .85rem; font-weight: 700; cursor: pointer; }
 .profile-status-extra { margin-top: 4px; }
 .profile-status-dialog {
+  box-sizing: border-box;
   width: min(680px, calc(100% - 24px));
   max-width: none;
-  max-height: min(760px, calc(100dvh - 24px));
+  height: min(760px, calc(100dvh - 24px));
+  max-height: calc(100dvh - 24px);
   margin: auto;
   padding: clamp(16px, 3vw, 24px);
-  overflow: auto;
+  overflow: hidden;
   border: 1px solid rgba(197,170,97,.3);
   border-radius: 18px;
   background: #141d1c;
   color: #eef1ed;
   box-shadow: 0 22px 70px rgba(0,0,0,.45);
 }
+.profile-status-dialog[open] { display: flex; flex-direction: column; }
 .profile-status-dialog::backdrop { background: rgba(6,12,11,.86); }
-.profile-status-dialog-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.profile-status-dialog-header { flex: 0 0 auto; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
 .profile-status-dialog-header h2 { margin: 3px 0 0; font-size: clamp(1.3rem, 3vw, 1.6rem); line-height: 1.25; }
-.profile-status-dialog > p { margin: 12px 0; color: #c4cfca; font-size: .9rem; }
+.profile-status-dialog > p { flex: 0 0 auto; margin: 12px 0; color: #c4cfca; font-size: .9rem; }
 .profile-status-close { flex: 0 0 auto; width: 44px; height: 44px; border: 1px solid rgba(197,170,97,.25); border-radius: 50%; background: rgba(156,199,189,.06); color: #d6e3db; font-size: 1.5rem; cursor: pointer; }
-.profile-status-search-label { display: block; margin: 16px 0 6px; color: #d6e3db; font-size: .85rem; font-weight: 700; }
-#profile-status-search { width: 100%; min-height: 46px; padding: 10px 12px; border: 1px solid rgba(183,190,150,.3); border-radius: 10px; background: #111a19; color: #eef1ed; }
-.profile-status-selection-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 10px 0; color: #b6c8c0; font-size: .85rem; }
+.profile-status-search-label { flex: 0 0 auto; display: block; margin: 16px 0 6px; color: #d6e3db; font-size: .85rem; font-weight: 700; }
+#profile-status-search { flex: 0 0 auto; width: 100%; min-height: 46px; padding: 10px 12px; border: 1px solid rgba(183,190,150,.3); border-radius: 10px; background: #111a19; color: #eef1ed; }
+.profile-status-selection-bar { flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 10px 0; color: #b6c8c0; font-size: .85rem; }
 .profile-status-selection-bar button { min-height: 44px; padding: 8px; border: 0; background: transparent; color: #d6e3db; text-decoration: underline; cursor: pointer; }
 .profile-status-selection-bar button:disabled { opacity: .5; cursor: default; }
-.profile-status-options { display: grid; gap: 18px; max-height: min(44dvh, 360px); padding: 2px; overflow-y: auto; }
+.profile-status-options { flex: 1 1 auto; min-height: 0; display: grid; gap: 18px; max-height: none; padding: 2px; overflow-y: auto; overscroll-behavior: contain; }
 .profile-status-options fieldset { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; min-width: 0; padding: 0; border: 0; }
 .profile-status-options fieldset[hidden], .profile-status-option[hidden] { display: none; }
 .profile-status-options legend { margin-bottom: 8px; color: #c5aa61; font-size: .8rem; font-weight: 700; }
@@ -4313,12 +4316,12 @@ body[data-holiday="bonfire"] #embed07 .flip-card-back {
 .profile-status-empty[hidden] { display: none; }
 .profile-status-dialog .profile-status-error { color: #ffd1c2; }
 .profile-status-error:empty { display: none; }
-.profile-status-dialog-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; margin-top: 18px; }
+.profile-status-dialog-actions { flex: 0 0 auto; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; margin-top: 18px; }
 .profile-status-cancel { min-height: 48px; padding: 10px 16px; border: 1px solid rgba(156,199,189,.35); border-radius: 12px; background: #24332f; color: #eef1ed; cursor: pointer; }
 @media (max-width: 520px) {
   .profile-status-section { padding: 16px; }
   .profile-status-options fieldset { grid-template-columns: minmax(0, 1fr); }
-  .profile-status-dialog { max-height: calc(100dvh - 16px); }
+  .profile-status-dialog { height: calc(100dvh - 16px); max-height: calc(100dvh - 16px); }
 }
 #interest-visibility-notice { padding:10px 12px; border-left:3px solid #cbb678; color:#e4d5a5; }
 #interest-media-visibility:disabled { opacity:.5; cursor:not-allowed; }

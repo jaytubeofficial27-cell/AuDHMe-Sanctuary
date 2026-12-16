@@ -52,7 +52,8 @@ service cloud.firestore {
         && data.neurotypes is list && data.neurotypes.size() <= 15
         && (!data.keys().hasAny(['interestMedia']) || (data.interestMedia is list && data.interestMedia.size() <= 12))
         && (!data.keys().hasAny(['communityVisible']) || data.communityVisible is bool)
-        && (!data.keys().hasAny(['displayName']) || (data.displayName is string && data.displayName.size() <= 40))
+        && (!data.keys().hasAny(['displayName']) || data.displayName == null
+          || (data.displayName is string && data.displayName.size() <= 40))
         && data.links is list && data.links.size() <= 6 && validStatuses(data)
         && (!data.keys().hasAny(['avatar']) || data.avatar == null
           || (data.avatar is string && data.avatar.size() <= 340000));
