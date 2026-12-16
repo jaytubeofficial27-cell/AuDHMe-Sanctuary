@@ -186,7 +186,7 @@ p, li { max-width: 76ch; line-height: 1.7; }
 .audhme-neuro-pass-demo .npd-pill.active, .audhme-neuro-pass-demo .npd-pill[aria-pressed="true"], .audhme-neuro-pass-demo .npd-control:hover { border-color:rgba(255,215,0,.65); color:#ffd700; background:rgba(61,107,158,.28); }
 .audhme-neuro-pass-demo .npd-stage { position:relative; width:100%; min-height:332px; display:grid; place-items:center; perspective:1200px; overflow:visible; cursor:grab; touch-action:none; }
 .audhme-neuro-pass-demo .npd-stage.dragging { cursor:grabbing; }
-.audhme-neuro-pass-demo .npd-card-shell { position:relative; width:min(450px, calc(100vw - 70px)); aspect-ratio:1.586/1; transform-style:preserve-3d; transform:rotateX(-4deg) rotateY(-8deg); transition:transform .65s cubic-bezier(.2,.75,.25,1); cursor:grab; touch-action:none; user-select:none; }
+.audhme-neuro-pass-demo .npd-card-shell { position:relative; width:min(450px, calc(100vw - 70px)); aspect-ratio:1.586/1; transform-style:preserve-3d; transform:rotateX(0deg) rotateY(0deg); transition:transform .65s cubic-bezier(.2,.75,.25,1); cursor:grab; touch-action:none; user-select:none; }
 .audhme-neuro-pass-demo .npd-card-shell.dragging { cursor:grabbing; transition:none; }
 .audhme-neuro-pass-demo .npd-card-shell.spinning { transition:none; }
 .audhme-neuro-pass-demo .npd-face-set { position:absolute; inset:0; display:none; transform-style:preserve-3d; }
