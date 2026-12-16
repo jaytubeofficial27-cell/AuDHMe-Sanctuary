@@ -4590,24 +4590,142 @@ var bootScreenActive = false;
     let directoryRenderVersion=0; let directoryLoadError=null;
     let directoryPage=1; let directoryLastQuery=''; const DIRECTORY_PAGE_SIZE=24;
     async function renderCommunityDirectory(searchQuery=''){
-      const grid=document.getElementById('members-grid');if(!grid)return;
+      const grid=document.getElementById('members-grid');
+      if(!grid)return;
       const renderVersion=++directoryRenderVersion;
-      if(!auth.currentUser){directoryProfiles=null;directoryLoadError=null;grid.replaceChildren();const msg=document.createElement('p');msg.className='profile-gallery-empty';msg.textContent='Sign in to explore profiles shared by Sanctuary members.';grid.appendChild(msg);return;}
+      if(!auth.currentUser){
+        directoryProfiles=null;
+        directoryLoadError=null;
+        grid.replaceChildren();
+        const msg=document.createElement('p');
+        msg.className='profile-gallery-empty';
+        msg.textContent='Sign in to search profiles shared by Sanctuary members.';
+        grid.appendChild(msg);
+        return;
+      }
+
+      const rawQuery=String(searchQuery||'').trim();
+      if(!rawQuery){
+        directoryPage=1;
+        directoryLastQuery='';
+        grid.replaceChildren();
+        const prompt=document.createElement('p');
+        prompt.className='profile-gallery-empty';
+        prompt.textContent='Search by display name or username to find profiles shared with the community.';
+        grid.appendChild(prompt);
+        return;
+      }
+
       const viewerId=auth.currentUser.uid;
       if(directoryLoadError&&grid.querySelector('[role="alert"]'))return;
-      try{if(!directoryProfiles){
-        if(directoryLoadError)throw directoryLoadError;
-        if(directoryLoadPromise&&directoryLoadUserId!==viewerId){await directoryLoadPromise.catch(function(error){console.error('Previous directory request failed:',error.code||error.message);});if(auth.currentUser&&auth.currentUser.uid===viewerId&&renderVersion===directoryRenderVersion)await renderCommunityDirectory(searchQuery);return;}
-        if(!directoryLoadPromise){grid.replaceChildren();const status=document.createElement('p');status.className='directory-status';status.setAttribute('role','status');status.textContent='Loading members…';grid.appendChild(status);directoryLoadUserId=viewerId;directoryLoadPromise=functions.httpsCallable('listCommunityProfiles')().then(function(result){if(!Array.isArray(result.data))throw new Error('Invalid community directory response.');if(auth.currentUser&&auth.currentUser.uid===viewerId)directoryProfiles=result.data;}).finally(function(){directoryLoadPromise=null;directoryLoadUserId=null;});}await directoryLoadPromise;}
+      try{
+        if(!directoryProfiles){
+          if(directoryLoadError)throw directoryLoadError;
+          if(directoryLoadPromise&&directoryLoadUserId!==viewerId){
+            await directoryLoadPromise.catch(function(error){console.error('Previous directory request failed:',error.code||error.message);});
+            if(auth.currentUser&&auth.currentUser.uid===viewerId&&renderVersion===directoryRenderVersion)await renderCommunityDirectory(searchQuery);
+            return;
+          }
+          if(!directoryLoadPromise){
+            grid.replaceChildren();
+            const status=document.createElement('p');
+            status.className='directory-status';
+            status.setAttribute('role','status');
+            status.textContent='Searching shared profiles…';
+            grid.appendChild(status);
+            directoryLoadUserId=viewerId;
+            directoryLoadPromise=functions.httpsCallable('listCommunityProfiles')().then(function(result){
+              if(!Array.isArray(result.data))throw new Error('Invalid community directory response.');
+              if(auth.currentUser&&auth.currentUser.uid===viewerId)directoryProfiles=result.data;
+            }).finally(function(){directoryLoadPromise=null;directoryLoadUserId=null;});
+          }
+          await directoryLoadPromise;
+        }
         if(!auth.currentUser||auth.currentUser.uid!==viewerId||renderVersion!==directoryRenderVersion)return;
-        const rawQuery=String(searchQuery||'').trim();
         if(rawQuery!==directoryLastQuery){directoryPage=1;directoryLastQuery=rawQuery;}
-        const query=rawQuery.toLowerCase(),results=(directoryProfiles||[]).filter(function(profile){return !query||String(profile.username||'').toLowerCase().includes(query)||String(profile.displayName||'').toLowerCase().includes(query);});grid.replaceChildren();
-        if(!results.length){const empty=document.createElement('p');empty.className='profile-gallery-empty';empty.textContent=query?'No shared profiles match that search.':'No profiles have been shared yet. You can choose whether yours is visible on your profile page.';grid.appendChild(empty);return;}
+        const query=rawQuery.toLowerCase();
+        const results=(directoryProfiles||[]).filter(function(profile){
+          return String(profile.username||'').toLowerCase().includes(query)||
+            String(profile.displayName||'').toLowerCase().includes(query);
+        });
+        grid.replaceChildren();
+        if(!results.length){
+          const empty=document.createElement('p');
+          empty.className='profile-gallery-empty';
+          empty.textContent='No shared profiles match that search.';
+          grid.appendChild(empty);
+          return;
+        }
+
         const visible=results.slice(0,directoryPage*DIRECTORY_PAGE_SIZE);
-        visible.forEach(function(profile){const card=document.createElement('article');card.className='community-profile-card';const avatarUrl=safeProfileAvatarUrl(profile.avatar);if(avatarUrl){const avatar=document.createElement('img');avatar.src=avatarUrl;avatar.alt='';avatar.className='community-profile-avatar';card.appendChild(avatar);}const body=document.createElement('div');body.className='community-profile-card-body';const name=document.createElement('h3');name.textContent=String(profile.displayName||profile.username||'Sanctuary member').slice(0,40);body.appendChild(name);const bio=document.createElement('p');bio.textContent=profile.profileVisible?String(profile.bio||'A member of the Sanctuary community.').slice(0,150):'A member sharing special-interest media.';body.appendChild(bio);const types=document.createElement('p');types.className='community-profile-types';types.textContent=profile.profileVisible?(Array.isArray(profile.neurotypes)?profile.neurotypes:[]).slice(0,5).join(' · '):'';body.appendChild(types);const button=document.createElement('button');button.type='button';button.className='calm-secondary-button';button.textContent='Open profile';button.addEventListener('click',function(){openCommunityProfile(profile.uid,true);});body.appendChild(button);card.appendChild(body);grid.appendChild(card);});
-        if(visible.length<results.length){const more=document.createElement('button');more.type='button';more.className='directory-load-more';more.textContent='Load more members ('+(results.length-visible.length)+' remaining)';more.addEventListener('click',function(){directoryPage++;renderCommunityDirectory(rawQuery);});grid.appendChild(more);}
-      }catch(error){if(renderVersion!==directoryRenderVersion||!auth.currentUser||auth.currentUser.uid!==viewerId)return;directoryProfiles=null;directoryLoadError=error;grid.replaceChildren();const fail=document.createElement('p');fail.className='profile-gallery-empty';fail.setAttribute('role','alert');fail.textContent='The community directory is unavailable. Check your connection and try again. If this continues, the directory service may need to be deployed.';const retry=document.createElement('button');retry.type='button';retry.className='calm-secondary-button';retry.textContent='Try again';retry.addEventListener('click',function(){directoryLoadError=null;renderCommunityDirectory(document.getElementById('member-search-input').value);});grid.append(fail,retry);console.error('Community directory load failed:',error.code||error.message);}
+        visible.forEach(function(profile){
+          const username=String(profile.username||'member').trim().slice(0,40);
+          const displayName=String(profile.displayName||username||'Sanctuary member').trim().slice(0,40);
+          const card=document.createElement('a');
+          card.className='community-profile-card';
+          card.href='#member/'+encodeURIComponent(profile.uid);
+          card.setAttribute('aria-label','Open profile for '+displayName+' (@'+username+')');
+          card.addEventListener('click',function(event){
+            event.preventDefault();
+            openCommunityProfile(profile.uid,true);
+          });
+          const avatarUrl=safeProfileAvatarUrl(profile.avatar);
+          if(avatarUrl){
+            const avatar=document.createElement('img');
+            avatar.src=avatarUrl;
+            avatar.alt='';
+            avatar.className='community-profile-avatar';
+            card.appendChild(avatar);
+          }else{
+            const avatar=document.createElement('span');
+            avatar.className='community-profile-avatar community-profile-avatar-placeholder';
+            avatar.setAttribute('aria-hidden','true');
+            const icon=document.createElement('i');
+            icon.className='fa-solid fa-user';
+            icon.setAttribute('aria-hidden','true');
+            avatar.appendChild(icon);
+            card.appendChild(avatar);
+          }
+          const body=document.createElement('div');
+          body.className='community-profile-card-body';
+          const name=document.createElement('h3');
+          name.textContent=displayName;
+          body.appendChild(name);
+          const handle=document.createElement('p');
+          handle.className='community-profile-username';
+          handle.textContent='@'+username;
+          body.appendChild(handle);
+          card.appendChild(body);
+          grid.appendChild(card);
+        });
+        if(visible.length<results.length){
+          const more=document.createElement('button');
+          more.type='button';
+          more.className='directory-load-more';
+          more.textContent='Load more members ('+(results.length-visible.length)+' remaining)';
+          more.addEventListener('click',function(){directoryPage++;renderCommunityDirectory(rawQuery);});
+          grid.appendChild(more);
+        }
+      }catch(error){
+        if(renderVersion!==directoryRenderVersion||!auth.currentUser||auth.currentUser.uid!==viewerId)return;
+        directoryProfiles=null;
+        directoryLoadError=error;
+        grid.replaceChildren();
+        const fail=document.createElement('p');
+        fail.className='profile-gallery-empty';
+        fail.setAttribute('role','alert');
+        fail.textContent='The community directory is unavailable. Check your connection and try again. If this continues, the directory service may need to be deployed.';
+        const retry=document.createElement('button');
+        retry.type='button';
+        retry.className='calm-secondary-button';
+        retry.textContent='Try again';
+        retry.addEventListener('click',function(){
+          directoryLoadError=null;
+          renderCommunityDirectory(document.getElementById('member-search-input').value);
+        });
+        grid.append(fail,retry);
+        console.error('Community directory load failed:',error.code||error.message);
+      }
     }
     async function openCommunityProfile(uid,updateHistory,pendingVersion){
       if(!auth.currentUser){openAuthModal('signup');return false;}if(typeof uid!=='string'||!/^[A-Za-z0-9_-]{1,128}$/.test(uid)){showToast('That profile link is not valid.');return false;}

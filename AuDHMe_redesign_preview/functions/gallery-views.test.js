@@ -94,8 +94,21 @@ test('shared post views count distinct members, exclude the owner and are owner 
 test('directory excludes profiles with a server moderation gate', async () => {
   const { functions, documents } = createFunctions();
   documents.set('users/owner', { communityVisible: true });
-  documents.set('communityProfiles/owner', { profileVisible: true, username: 'Member' });
-  assert.equal((await functions.listCommunityProfiles({ auth: { uid: 'visitor' } })).length, 1);
+  documents.set('communityProfiles/owner', {
+    profileVisible: true,
+    username: 'Member',
+    displayName: 'Member Name',
+    avatar: 'https://example.com/avatar.png',
+    bio: 'Do not include this in directory search results.',
+    neurotypes: ['Private detail']
+  });
+  const profiles = await functions.listCommunityProfiles({ auth: { uid: 'visitor' } });
+  assert.equal(profiles.length, 1);
+  assert.equal(profiles[0].username, 'Member');
+  assert.equal(profiles[0].displayName, 'Member Name');
+  assert.equal(profiles[0].avatar, 'https://example.com/avatar.png');
+  assert.equal(Object.hasOwn(profiles[0], 'bio'), false);
+  assert.equal(Object.hasOwn(profiles[0], 'neurotypes'), false);
   documents.set('galleryModeration/owner', { active: 1 });
   assert.equal((await functions.listCommunityProfiles({ auth: { uid: 'visitor' } })).length, 0);
 });

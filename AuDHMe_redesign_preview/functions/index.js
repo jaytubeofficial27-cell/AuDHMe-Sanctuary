@@ -66,7 +66,12 @@ exports.listCommunityProfiles = onCall({
     return projections.docs.flatMap((snapshot, index) => {
       if (moderation[index].exists || !profiles[index].exists || profiles[index].data().communityVisible !== true) return [];
       const data = snapshot.data();
-      return [{ uid: snapshot.id, username: data.username, avatar: data.avatar || null, bio: data.bio || '', neurotypes: Array.isArray(data.neurotypes) ? data.neurotypes : [], profileVisible: true }];
+      return [{
+        uid: snapshot.id,
+        username: data.username,
+        displayName: typeof data.displayName === 'string' ? data.displayName : null,
+        avatar: data.avatar || null
+      }];
     });
   }, { readOnly: true });
 });
