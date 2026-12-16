@@ -48,11 +48,15 @@ test('private profiles remain inaccessible to ordinary members and moderators', 
   }
 });
 
-test('members can save live statuses when their optional display name is unset', async () => {
+test('members can save and clear live statuses when their optional display name is unset', async () => {
   const memberDb = env.authenticatedContext('member').firestore();
   await assertSucceeds(updateDoc(doc(memberDb, 'users/member'), {
     displayName: null,
     liveStatuses: ['NC-01']
+  }));
+  await assertSucceeds(updateDoc(doc(memberDb, 'users/member'), {
+    displayName: null,
+    liveStatuses: []
   }));
 });
 

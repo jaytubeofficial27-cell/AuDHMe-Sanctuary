@@ -3951,7 +3951,9 @@ var bootScreenActive = false;
         profile.liveStatuses=previous;
         if(currentUser===profile&&dialog.open){
           const errorCode=error&&typeof error.code==='string'?' ('+error.code+')':'';
-          errorMessage.textContent='Status could not be saved'+errorCode+'. Please try again.';
+          errorMessage.textContent=error&&error.code==='permission-denied'
+            ?'Firestore denied this save. Check that the latest Firestore rules are deployed, then try again.'
+            :'Status could not be saved'+errorCode+'. Please try again.';
         }
       } finally {profileChangePending=false;button.disabled=false;search.disabled=false;inputs.forEach(function(input){input.disabled=false;});updateProfileStatusSelectionCount();}
     }
