@@ -5619,12 +5619,26 @@ var bootScreenActive = false;
       let spinFrame = 0;
       let lastSpinTime = 0;
       let startOnCard = false;
+      let scale = 1;
 
       function applyTransform() {
-        shell.style.transform = `rotateX(${pitch}deg) rotateY(${yaw + flip}deg)`;
+        shell.style.transform = `translate(-50%, -50%) scale(${scale}) rotateX(${pitch}deg) rotateY(${yaw + flip}deg)`;
         const glareX = 50 + ((yaw + flip) % 360) / 3.6;
         const glareY = 50 - pitch;
         glare.style.background = `radial-gradient(circle at ${Math.max(0, Math.min(100, glareX))}% ${Math.max(0, Math.min(100, glareY))}%, rgba(255,255,255,.34), rgba(255,255,255,.08) 18%, transparent 42%), linear-gradient(115deg, transparent 35%, rgba(255,215,0,.09) 48%, transparent 62%)`;
+      }
+
+      function updateScale() {
+        const stageWidth = stage.clientWidth;
+        scale = stageWidth > 0 ? Math.min(1, stageWidth / 450) : 1;
+        applyTransform();
+      }
+
+      if (window.ResizeObserver) {
+        const stageResizeObserver = new ResizeObserver(updateScale);
+        stageResizeObserver.observe(stage);
+      } else {
+        window.addEventListener('resize', updateScale);
       }
 
       function stopSpin() {
@@ -5645,7 +5659,7 @@ var bootScreenActive = false;
         if (Math.abs(spinVelocity) > 0.015) {
           yaw += spinVelocity * delta;
           spinVelocity *= Math.pow(0.985, delta / 16.67);
-          applyTransform();
+          updateScale();
           spinFrame = requestAnimationFrame(animateSpin);
           return;
         }
