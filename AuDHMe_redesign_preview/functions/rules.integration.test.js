@@ -4,7 +4,7 @@ const { before, after, beforeEach, test } = require('node:test');
 const fs = require('node:fs');
 const path = require('node:path');
 const { initializeTestEnvironment, assertFails, assertSucceeds } = require('@firebase/rules-unit-testing');
-const { doc, getDoc, setDoc, deleteDoc, updateDoc } = require('firebase/firestore');
+const { collection, doc, getDoc, getDocs, setDoc, deleteDoc, updateDoc, serverTimestamp } = require('firebase/firestore');
 const { ref, getBytes, uploadBytes, updateMetadata, deleteObject } = require('firebase/storage');
 
 const projectId = 'demo-audh-me';
@@ -57,6 +57,61 @@ test('members can save and clear live statuses when their optional display name 
   await assertSucceeds(updateDoc(doc(memberDb, 'users/member'), {
     displayName: null,
     liveStatuses: []
+  }));
+});
+
+test('ambassador applications accept bounded public creates and keep access staff-only', async () => {
+  const publicDb = env.unauthenticatedContext().firestore();
+  const application = {
+    name: 'Community member',
+    pronouns: '',
+    email: 'member@example.test',
+    discord: '',
+    tier: 'community',
+    why: 'I connect with the mission.',
+    communication: 'written-email',
+    interests: ['referral-sharing', 'updates-only'],
+    link: '',
+    createdAt: serverTimestamp()
+  };
+  await assertSucceeds(setDoc(doc(publicDb, 'ambassadorApplications/application'), application));
+  await assertFails(getDoc(doc(publicDb, 'ambassadorApplications/application')));
+  await assertFails(getDocs(collection(publicDb, 'ambassadorApplications')));
+  await assertFails(updateDoc(doc(publicDb, 'ambassadorApplications/application'), { name: 'Changed' }));
+  await assertFails(deleteDoc(doc(publicDb, 'ambassadorApplications/application')));
+
+  const adminDb = env.authenticatedContext('admin', { role: 'admin' }).firestore();
+  await assertSucceeds(getDoc(doc(adminDb, 'ambassadorApplications/application')));
+  await assertSucceeds(getDocs(collection(adminDb, 'ambassadorApplications')));
+  await assertSucceeds(updateDoc(doc(adminDb, 'ambassadorApplications/application'), { name: 'Reviewed application' }));
+  await assertSucceeds(deleteDoc(doc(adminDb, 'ambassadorApplications/application')));
+});
+
+test('ambassador application rules reject missing, oversized and unexpected fields', async () => {
+  const publicDb = env.unauthenticatedContext().firestore();
+  const validApplication = {
+    name: 'Community member',
+    pronouns: '',
+    email: 'member@example.test',
+    discord: '',
+    tier: 'community',
+    why: 'I connect with the mission.',
+    communication: 'written-email',
+    interests: [],
+    link: '',
+    createdAt: serverTimestamp()
+  };
+  await assertFails(setDoc(doc(publicDb, 'ambassadorApplications/missing'), {
+    ...validApplication,
+    why: ''
+  }));
+  await assertFails(setDoc(doc(publicDb, 'ambassadorApplications/oversized'), {
+    ...validApplication,
+    name: 'x'.repeat(101)
+  }));
+  await assertFails(setDoc(doc(publicDb, 'ambassadorApplications/unexpected'), {
+    ...validApplication,
+    followerCount: 1000
   }));
 });
 

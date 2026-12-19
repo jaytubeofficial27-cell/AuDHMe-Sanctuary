@@ -2370,7 +2370,7 @@ var bootScreenActive = false;
       var height = canvas.height = viewportSize.height;
       var mode = atmoResolved.weather;
 
-      var countMap = { rain: 72, snow: 60, leaves: 36, petals: 34, embers: 44, mist: 18, clear: 40 };
+      var countMap = { rain: 72, snow: 160, leaves: 36, petals: 34, embers: 44, mist: 18, clear: 40 };
       if (atmoResolved.holiday === 'bonfire') countMap.embers = 12;
       var count = countMap[mode] || 24;
       if (width < 640) count = Math.floor(count * 0.6);
@@ -2382,6 +2382,7 @@ var bootScreenActive = false;
       }
 
       var stormFlashAlpha = 0;
+      var snowGust = 0;
       var bursts = [], rockets = [], sparklers = [], flashes = [];
 
       function renderFrame() {
@@ -2402,6 +2403,10 @@ var bootScreenActive = false;
             stormFlashAlpha = 0.10 + Math.random() * 0.12;
           }
         }
+        if (mode === 'snow') {
+          if (Math.random() < 0.018) snowGust = (Math.random() - 0.45) * 1.4;
+          snowGust *= 0.985;
+        }
 
         for (var j = atmoParticles.length - 1; j >= 0; j--) {
           var p = atmoParticles[j];
@@ -2409,7 +2414,7 @@ var bootScreenActive = false;
             p.alpha = (p.alpha || 0.5) * 0.94;
             if (p.alpha < 0.02) { atmoParticles.splice(j, 1); continue; }
           }
-          p.x += p.vx;
+          p.x += p.vx + (mode === 'snow' ? snowGust * (p.depth || 0.6) : 0);
           p.y += p.vy;
           p.phase += p.phaseSpeed;
           if (mode !== 'rain') p.x += Math.sin(p.phase) * p.sway;
@@ -2609,8 +2614,9 @@ var bootScreenActive = false;
         return { kind: 'drop', x: rnd() * w, y: randomY ? rnd() * h : -20, vx: -0.7, vy: 7 + rnd() * 4, len: 16 + rnd() * 14, alpha: 0.28 + rnd() * 0.3, phase: 0, phaseSpeed: 0, sway: 0 };
       }
       if (mode === 'snow') {
-        var big = rnd() < 0.25;
-        return { kind: 'flake', x: rnd() * w, y: randomY ? rnd() * h : -10, vx: (rnd() - 0.5) * 0.5, vy: 0.5 + rnd() * 1.0, r: big ? 3.5 + rnd() * 3 : 1.2 + rnd() * 2.2, alpha: big ? 0.35 + rnd() * 0.25 : 0.5 + rnd() * 0.35, phase: rnd() * TAU, phaseSpeed: 0.01 + rnd() * 0.02, sway: 0.7, fluffy: big };
+        var depth = rnd();
+        var big = depth > 0.72;
+        return { kind: 'flake', x: rnd() * w, y: randomY ? rnd() * h : -10, vx: (rnd() - 0.5) * 0.32, vy: 0.45 + depth * 1.15, r: big ? 3.5 + rnd() * 2.8 : 0.8 + depth * 1.8, alpha: big ? 0.38 + rnd() * 0.25 : 0.32 + depth * 0.42, phase: rnd() * TAU, phaseSpeed: 0.01 + rnd() * 0.02, sway: 0.45 + depth * 0.45, depth: 0.35 + depth * 0.85, fluffy: big };
       }
       if (mode === 'leaves') {
         var autumnColors = ['#cbb678', '#c87d55', '#b85d43', '#a38b5d', '#e08e45'];
@@ -2650,11 +2656,11 @@ var bootScreenActive = false;
           break;
         case 'flake':
           ctx.globalAlpha = p.alpha;
-          ctx.shadowBlur = p.fluffy ? 6 : 3;
+          ctx.shadowBlur = p.fluffy ? 5 : 1.5;
           ctx.shadowColor = 'rgba(240, 248, 246, 0.8)';
           ctx.fillStyle = '#f0f6f4';
           ctx.beginPath();
-          ctx.arc(p.x, p.y, p.r, 0, TAU);
+          ctx.ellipse(p.x, p.y, p.r * 0.82, p.r, p.phase, 0, TAU);
           ctx.fill();
           break;
         case 'leaf':

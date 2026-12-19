@@ -4,6 +4,35 @@ service cloud.firestore {
     function signedInAs(userId) {
       return request.auth != null && request.auth.uid == userId;
     }
+    function ambassadorStaff() {
+      return request.auth != null
+        && request.auth.token.keys().hasAny(['role'])
+        && request.auth.token.role in ['owner', 'admin', 'moderator'];
+    }
+    function validAmbassadorApplication() {
+      let application = request.resource.data;
+      return application.keys().hasAll([
+          'name', 'pronouns', 'email', 'discord', 'tier', 'why',
+          'communication', 'interests', 'link', 'createdAt'
+        ])
+        && application.keys().hasOnly([
+          'name', 'pronouns', 'email', 'discord', 'tier', 'why',
+          'communication', 'interests', 'link', 'createdAt'
+        ])
+        && application.name is string && application.name.size() > 0 && application.name.size() <= 100
+        && application.pronouns is string && application.pronouns.size() <= 80
+        && application.email is string && application.email.size() > 0 && application.email.size() <= 254
+        && application.discord is string && application.discord.size() <= 100
+        && application.tier is string
+        && application.tier in ['community', 'founding', 'unsure']
+        && application.why is string && application.why.size() > 0 && application.why.size() <= 2000
+        && application.communication is string
+        && application.communication in ['written-email', 'discord-text', 'async-messages', 'written-check-ins']
+        && application.interests is list && application.interests.size() <= 4
+        && application.interests.hasOnly(['referral-sharing', 'beta-testing', 'community-building', 'updates-only'])
+        && application.link is string && application.link.size() <= 500
+        && application.createdAt == request.time;
+    }
     function expectedAuthorName(uid) {
       let user = get(/databases/$(database)/documents/users/$(uid)).data;
       return (user.keys().hasAny(['displayName']) && user.displayName is string && user.displayName.size() > 0)
@@ -23,6 +52,12 @@ service cloud.firestore {
     match /siteSettings/{settingId} {
       allow get: if settingId == 'atmosphere';
       allow list, write: if false;
+    }
+
+    match /ambassadorApplications/{applicationId} {
+      allow get, list: if ambassadorStaff();
+      allow create: if validAmbassadorApplication();
+      allow update, delete: if ambassadorStaff();
     }
 
     match /galleryModeration/{userId} {
