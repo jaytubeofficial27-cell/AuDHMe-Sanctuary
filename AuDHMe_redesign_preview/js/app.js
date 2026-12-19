@@ -5620,17 +5620,20 @@ var bootScreenActive = false;
       let lastSpinTime = 0;
       let startOnCard = false;
       let scale = 1;
+      const supportsCssZoom = 'zoom' in shell.style;
 
       function applyTransform() {
-        shell.style.transform = `translate(-50%, -50%) scale(${scale}) rotateX(${pitch}deg) rotateY(${yaw + flip}deg)`;
+        shell.style.zoom = supportsCssZoom ? String(scale) : '';
+        const scaleTransform = supportsCssZoom ? '' : `scale(${scale}) `;
+        shell.style.transform = `translate(-50%, -50%) ${scaleTransform}rotateX(${pitch}deg) rotateY(${yaw + flip}deg)`;
         const glareX = 50 + ((yaw + flip) % 360) / 3.6;
         const glareY = 50 - pitch;
         glare.style.background = `radial-gradient(circle at ${Math.max(0, Math.min(100, glareX))}% ${Math.max(0, Math.min(100, glareY))}%, rgba(255,255,255,.34), rgba(255,255,255,.08) 18%, transparent 42%), linear-gradient(115deg, transparent 35%, rgba(255,215,0,.09) 48%, transparent 62%)`;
       }
 
       function updateScale() {
-        const stageWidth = stage.clientWidth;
-        scale = stageWidth > 0 ? Math.min(1, stageWidth / 450) : 1;
+        const availableWidth = document.documentElement.clientWidth - 64;
+        scale = Math.min(1, Math.max(0, availableWidth / 450));
         applyTransform();
       }
 
