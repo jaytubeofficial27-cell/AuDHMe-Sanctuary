@@ -95,13 +95,14 @@ p, li { max-width: 76ch; line-height: 1.7; }
 .ambassador-tier li::marker, .ambassador-contributions li::marker { color: #9cc7bd; }
 .ambassador-contributions { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(24px, 7vw, 80px); padding: 30px 0 64px; border-top: 1px solid var(--ambassador-line); }
 .ambassador-contributions ul { margin: 0; color: var(--ambassador-muted); }
-.ambassador-application { display: grid; grid-template-columns: minmax(220px, .72fr) minmax(0, 1.28fr); gap: clamp(26px, 7vw, 76px); padding: clamp(26px, 5vw, 48px); border: 1px solid var(--ambassador-line); border-radius: 20px; background: var(--ambassador-surface); }
-.ambassador-application-intro p:last-child { color: var(--ambassador-muted); }
+.ambassador-application { padding: clamp(26px, 5vw, 48px); border: 1px solid var(--ambassador-line); border-radius: 20px; background: var(--ambassador-surface); }
+.ambassador-application-intro { max-width: 740px; margin-bottom: 30px; }
+.ambassador-application-intro p:last-child { margin-bottom: 0; color: var(--ambassador-muted); }
 .ambassador-application form { min-width: 0; }
 .ambassador-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 16px; }
-.ambassador-field { display: grid; align-content: start; gap: 7px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.ambassador-field { display: grid; align-content: start; gap: 7px; min-width: 0; margin: 0; padding: 0; border: 0; text-align: left; }
 .ambassador-field-wide { grid-column: 1 / -1; }
-.ambassador-field label, .ambassador-field legend { color: var(--ambassador-ink); font-size: .94rem; font-weight: 700; }
+.ambassador-field label, .ambassador-field legend { color: var(--ambassador-ink); font-size: .94rem; font-weight: 700; text-align: left; }
 .ambassador-optional, .ambassador-field-help { color: var(--ambassador-muted); font-size: .86rem; font-weight: 400; }
 .ambassador-field input:not([type="checkbox"]), .ambassador-field select, .ambassador-field textarea { width: 100%; min-height: 48px; padding: 11px 12px; border: 1px solid var(--ambassador-line); border-radius: 10px; color: var(--ambassador-ink); background: #111a22; }
 .ambassador-field textarea { min-height: 130px; resize: vertical; }
@@ -121,7 +122,7 @@ p, li { max-width: 76ch; line-height: 1.7; }
 .ambassador-form-status.is-error { color: #f0c98e; }
 @media (max-width: 760px) {
   #pane-ambassadors.ambassador-main { width: min(100% - 24px, 1060px) !important; }
-  .ambassador-principles, .ambassador-contributions, .ambassador-application { grid-template-columns: 1fr; }
+  .ambassador-principles, .ambassador-contributions { grid-template-columns: 1fr; }
   .ambassador-principles { gap: 18px; }
   .ambassador-application { padding: 22px 18px; }
 }

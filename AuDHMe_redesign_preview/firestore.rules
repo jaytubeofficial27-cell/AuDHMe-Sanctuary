@@ -12,15 +12,14 @@ service cloud.firestore {
     function validAmbassadorApplication() {
       let application = request.resource.data;
       return application.keys().hasAll([
-          'name', 'pronouns', 'email', 'discord', 'tier', 'why',
+          'name', 'email', 'discord', 'tier', 'why',
           'communication', 'interests', 'link', 'createdAt'
         ])
         && application.keys().hasOnly([
-          'name', 'pronouns', 'email', 'discord', 'tier', 'why',
+          'name', 'email', 'discord', 'tier', 'why',
           'communication', 'interests', 'link', 'createdAt'
         ])
         && application.name is string && application.name.size() > 0 && application.name.size() <= 100
-        && application.pronouns is string && application.pronouns.size() <= 80
         && application.email is string && application.email.size() > 0 && application.email.size() <= 254
         && application.discord is string && application.discord.size() <= 100
         && application.tier is string

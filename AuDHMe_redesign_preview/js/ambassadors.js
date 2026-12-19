@@ -66,7 +66,6 @@
     var interests = data.getAll('interests');
     var application = {
       name: String(data.get('name')).trim(),
-      pronouns: String(data.get('pronouns') || '').trim(),
       email: String(data.get('email')).trim(),
       discord: String(data.get('discord') || '').trim(),
       tier: String(data.get('tier')),

@@ -64,7 +64,6 @@ test('ambassador applications accept bounded public creates and keep access staf
   const publicDb = env.unauthenticatedContext().firestore();
   const application = {
     name: 'Community member',
-    pronouns: '',
     email: 'member@example.test',
     discord: '',
     tier: 'community',
@@ -91,7 +90,6 @@ test('ambassador application rules reject missing, oversized and unexpected fiel
   const publicDb = env.unauthenticatedContext().firestore();
   const validApplication = {
     name: 'Community member',
-    pronouns: '',
     email: 'member@example.test',
     discord: '',
     tier: 'community',
@@ -112,6 +110,10 @@ test('ambassador application rules reject missing, oversized and unexpected fiel
   await assertFails(setDoc(doc(publicDb, 'ambassadorApplications/unexpected'), {
     ...validApplication,
     followerCount: 1000
+  }));
+  await assertFails(setDoc(doc(publicDb, 'ambassadorApplications/pronouns'), {
+    ...validApplication,
+    pronouns: 'not collected'
   }));
 });
 

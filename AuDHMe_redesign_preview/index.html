@@ -23,7 +23,7 @@
   <script src="https://unpkg.com/@phosphor-icons/web"></script>
 
   <link rel="stylesheet" href="css/site.css?v=3">
-  <link rel="stylesheet" href="css/redesign.css?v=93">
+  <link rel="stylesheet" href="css/redesign.css?v=94">
 </head>
 <body class="copy-protection-enabled">
   <canvas id="sanctuary-atmosphere-canvas" aria-hidden="true"></canvas>
@@ -1172,10 +1172,6 @@
               <p class="ambassador-field-error" id="ambassador-name-error" aria-live="polite"></p>
             </div>
             <div class="ambassador-field">
-              <label for="ambassador-pronouns">Pronouns <span class="ambassador-optional">(optional)</span></label>
-              <input id="ambassador-pronouns" name="pronouns" type="text" maxlength="80" autocomplete="off">
-            </div>
-            <div class="ambassador-field">
               <label for="ambassador-email">Email address <span aria-hidden="true">*</span></label>
               <input id="ambassador-email" name="email" type="email" maxlength="254" autocomplete="email" required aria-describedby="ambassador-email-error">
               <p class="ambassador-field-error" id="ambassador-email-error" aria-live="polite"></p>
@@ -1194,7 +1190,7 @@
               </select>
               <p class="ambassador-field-error" id="ambassador-tier-error" aria-live="polite"></p>
             </div>
-            <div class="ambassador-field">
+            <div class="ambassador-field ambassador-field-wide">
               <label for="ambassador-communication">How do you prefer to communicate? <span aria-hidden="true">*</span></label>
               <select id="ambassador-communication" name="communication" required aria-describedby="ambassador-communication-help ambassador-communication-error">
                 <option value="">Choose an option</option>
@@ -2447,6 +2443,6 @@
   </footer>
 
   <script src="js/app.js?v=77"></script>
-  <script src="js/ambassadors.js?v=2"></script>
+  <script src="js/ambassadors.js?v=3"></script>
 </body>
 </html>
