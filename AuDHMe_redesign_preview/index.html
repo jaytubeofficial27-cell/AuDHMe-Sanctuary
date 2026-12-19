@@ -194,7 +194,7 @@
         </li>
 
         <li><a href="#store" onclick="switchPage('store', true); return false;" class="nav-item" data-target="store">Store</a></li>
-        <li><a href="ambassadors.html" class="nav-item">Ambassadors</a></li>
+        <li><a href="#ambassadors" onclick="switchPage('ambassadors', true); return false;" class="nav-item" data-target="ambassadors">Ambassadors</a></li>
         <li class="mobile-space-pass-item"><button type="button" onclick="openCrisisHud('NC-53', 'Non-Verbal State Active', 'My speech is offline right now due to sensory or cognitive overload. I can understand you, so please give me quiet space and do not force me to speak.')"><span aria-hidden="true">◌</span> Sanctuary Support</button></li>
         <li><a href="#creator" onclick="switchPage('creator', true); return false;" class="nav-item" data-target="creator">About</a></li>
       </ul>
@@ -1083,6 +1083,153 @@
         </div>
       </section>
 
+    </main>
+  </div>
+
+  <div id="embed-ambassadors">
+    <main id="pane-ambassadors" class="neuro-pane ambassador-main" aria-labelledby="ambassador-heading">
+      <section class="ambassador-hero" aria-labelledby="ambassador-heading">
+        <p class="eyebrow">AuDHMe™ community programme</p>
+        <h1 id="ambassador-heading">Advocacy at the pace of your life.</h1>
+        <p class="ambassador-hero-copy">A low-demand way for neurodivergent people to help make practical, lived-experience support easier to find. You do not need to be a creator, and you never need to prove your value through output.</p>
+        <button class="calm-primary-button ambassador-hero-link" type="button" onclick="document.getElementById('ambassador-name').focus()">Choose your own level of involvement</button>
+      </section>
+
+      <section class="ambassador-principles" aria-labelledby="principles-heading">
+        <div class="ambassador-section-heading">
+          <p class="eyebrow">The way we work</p>
+          <h2 id="principles-heading">Energy-led, not output-led.</h2>
+        </div>
+        <div class="ambassador-principles-copy">
+          <p>This programme is built specifically to prevent burnout. There are <strong>no strict quotas, no rigid posting schedules, no required content output, and no penalties for stepping back</strong> during low-energy or burnout periods.</p>
+          <p>Participation is optional and paced to you. Share an update, use a referral link, or spread the word only when your energy permits. A genuine connection to the AuDHMe™ mission matters more than audience size or sales targets.</p>
+          <p>Everyday advocates are welcome alongside content creators. This is not an influencer or traditional brand-representative programme, and eligibility is never judged by follower counts or marketing metrics.</p>
+        </div>
+      </section>
+
+      <aside class="ambassador-contrast" aria-labelledby="contrast-heading">
+        <p class="eyebrow">A clear boundary</p>
+        <h2 id="contrast-heading">What this is not</h2>
+        <p>Not a quota-driven affiliate grind. Not a fixed posting calendar. Not creator-only. Not an unpaid marketing obligation.</p>
+      </aside>
+
+      <section class="ambassador-tiers" aria-labelledby="tiers-heading">
+        <div class="ambassador-section-heading">
+          <p class="eyebrow">Two ways to take part</p>
+          <h2 id="tiers-heading">Choose what feels right, or decide later.</h2>
+        </div>
+        <article class="ambassador-tier">
+          <p class="ambassador-tier-index" aria-hidden="true">01</p>
+          <div>
+            <p class="eyebrow">Entry level</p>
+            <h3>Community Ambassadors</h3>
+            <p>For everyday advocates and community members who want a recognised place in the programme without taking on an active workload.</p>
+            <ul>
+              <li>A recognised community role and Discord badge.</li>
+              <li>Personal referral codes or links for commissions or store credit. Exact details are shared during onboarding.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="ambassador-tier">
+          <p class="ambassador-tier-index" aria-hidden="true">02</p>
+          <div>
+            <p class="eyebrow">Active core tier</p>
+            <h3>Founding Ambassadors</h3>
+            <p>For core advocates who would enjoy supporting early word-of-mouth, beta testing and community feedback. This tier remains fully low-demand and quota-free.</p>
+            <ul>
+              <li>Discounted Trip-L decks, subject to limited physical stock.</li>
+              <li>Early access to new protocols and the PWA dashboard.</li>
+              <li>Social media features, plus referral perks or store credit. Details are shared during onboarding.</li>
+            </ul>
+          </div>
+        </article>
+      </section>
+
+      <section class="ambassador-contributions" aria-labelledby="contributions-heading">
+        <div>
+          <p class="eyebrow">Only if and when you want</p>
+          <h2 id="contributions-heading">Small, optional ways to contribute.</h2>
+        </div>
+        <ul>
+          <li>Passive referral sharing.</li>
+          <li>Organic word-of-mouth.</li>
+          <li>Beta testing new tools or protocols.</li>
+          <li>Lived-experience feedback.</li>
+        </ul>
+      </section>
+
+      <section id="apply" class="ambassador-application" aria-labelledby="application-heading">
+        <div class="ambassador-application-intro">
+          <p class="eyebrow">A short application</p>
+          <h2 id="application-heading">Tell us what feels comfortable.</h2>
+          <p>No polished pitch is needed. A few honest lines are enough, and you can leave any optional details blank.</p>
+        </div>
+        <form id="ambassador-application-form" novalidate>
+          <div class="ambassador-form-grid">
+            <div class="ambassador-field">
+              <label for="ambassador-name">Name or preferred display name <span aria-hidden="true">*</span></label>
+              <input id="ambassador-name" name="name" type="text" maxlength="100" autocomplete="name" required aria-describedby="ambassador-name-error">
+              <p class="ambassador-field-error" id="ambassador-name-error" aria-live="polite"></p>
+            </div>
+            <div class="ambassador-field">
+              <label for="ambassador-pronouns">Pronouns <span class="ambassador-optional">(optional)</span></label>
+              <input id="ambassador-pronouns" name="pronouns" type="text" maxlength="80" autocomplete="off">
+            </div>
+            <div class="ambassador-field">
+              <label for="ambassador-email">Email address <span aria-hidden="true">*</span></label>
+              <input id="ambassador-email" name="email" type="email" maxlength="254" autocomplete="email" required aria-describedby="ambassador-email-error">
+              <p class="ambassador-field-error" id="ambassador-email-error" aria-live="polite"></p>
+            </div>
+            <div class="ambassador-field">
+              <label for="ambassador-discord">Discord handle <span class="ambassador-optional">(optional)</span></label>
+              <input id="ambassador-discord" name="discord" type="text" maxlength="100" autocomplete="off">
+            </div>
+            <div class="ambassador-field">
+              <label for="ambassador-tier">Tier interest <span aria-hidden="true">*</span></label>
+              <select id="ambassador-tier" name="tier" required aria-describedby="ambassador-tier-error">
+                <option value="">Choose an option</option>
+                <option value="community">Community Ambassador</option>
+                <option value="founding">Founding Ambassador</option>
+                <option value="unsure">Not sure yet</option>
+              </select>
+              <p class="ambassador-field-error" id="ambassador-tier-error" aria-live="polite"></p>
+            </div>
+            <div class="ambassador-field">
+              <label for="ambassador-communication">How do you prefer to communicate? <span aria-hidden="true">*</span></label>
+              <select id="ambassador-communication" name="communication" required aria-describedby="ambassador-communication-help ambassador-communication-error">
+                <option value="">Choose an option</option>
+                <option value="written-email">Written email</option>
+                <option value="discord-text">Discord text</option>
+                <option value="async-messages">Asynchronous messages</option>
+                <option value="written-check-ins">Short written check-ins</option>
+              </select>
+              <p class="ambassador-field-help" id="ambassador-communication-help">Onboarding can use written messages and asynchronous check-ins. There are no required video or phone calls.</p>
+              <p class="ambassador-field-error" id="ambassador-communication-error" aria-live="polite"></p>
+            </div>
+            <div class="ambassador-field ambassador-field-wide">
+              <label for="ambassador-why">Why do you connect with the AuDHMe™ mission? <span aria-hidden="true">*</span></label>
+              <textarea id="ambassador-why" name="why" rows="5" maxlength="2000" required aria-describedby="ambassador-why-help ambassador-why-error"></textarea>
+              <p class="ambassador-field-help" id="ambassador-why-help">Write as much or as little as feels manageable. There is no minimum word count.</p>
+              <p class="ambassador-field-error" id="ambassador-why-error" aria-live="polite"></p>
+            </div>
+            <fieldset class="ambassador-field ambassador-field-wide ambassador-checkboxes">
+              <legend>Optional ways you might enjoy getting involved <span class="ambassador-optional">(optional)</span></legend>
+              <label><input type="checkbox" name="interests" value="referral-sharing"> Passive referral sharing</label>
+              <label><input type="checkbox" name="interests" value="beta-testing"> Beta testing and feedback</label>
+              <label><input type="checkbox" name="interests" value="community-building"> Community building</label>
+              <label><input type="checkbox" name="interests" value="updates-only"> Just staying updated</label>
+            </fieldset>
+            <div class="ambassador-field ambassador-field-wide">
+              <label for="ambassador-link">Social, community or website link <span class="ambassador-optional">(optional, creators and non-creators welcome)</span></label>
+              <input id="ambassador-link" name="link" type="url" maxlength="500" autocomplete="url" aria-describedby="ambassador-link-error">
+              <p class="ambassador-field-error" id="ambassador-link-error" aria-live="polite"></p>
+            </div>
+          </div>
+          <p class="ambassador-submit-reassurance">There are no quotas or posting obligations. Take part at an energy-led pace, and onboarding can stay written and asynchronous.</p>
+          <button id="ambassador-submit" class="calm-primary-button" type="submit">Send application</button>
+          <p id="ambassador-form-status" class="ambassador-form-status" role="status" aria-live="polite" tabindex="-1"></p>
+        </form>
+      </section>
     </main>
   </div>
 
@@ -2286,7 +2433,7 @@
         <div class="site-footer-menu">
           <p class="site-footer-menu-title">Community</p>
           <a href="#petition" onclick="switchPage('petition', true); return false;">Advocacy &amp; Petitions</a>
-          <a href="ambassadors.html">Ambassadors</a>
+          <a href="#ambassadors" onclick="switchPage('ambassadors', true); return false;">Ambassadors</a>
           <a href="#store" onclick="switchPage('store', true); return false;">Store</a>
           <a href="#creator" onclick="switchPage('creator', true); return false;">About</a>
           <a href="#legal" onclick="switchPage('legal', true); return false;">Legal Notices</a>
@@ -2299,6 +2446,7 @@
     </div>
   </footer>
 
-  <script src="js/app.js?v=76"></script>
+  <script src="js/app.js?v=77"></script>
+  <script src="js/ambassadors.js?v=2"></script>
 </body>
 </html>

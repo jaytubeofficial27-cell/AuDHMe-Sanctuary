@@ -1,21 +1,11 @@
 (function () {
   'use strict';
 
-  var firebaseConfig = {
-    apiKey: 'AIzaSyBO3dJRsRDb011tFC37T3O6X7kUIBAJSW4',
-    authDomain: 'audhme-sanctuary-b73dd.firebaseapp.com',
-    projectId: 'audhme-sanctuary-b73dd',
-    storageBucket: 'audhme-sanctuary-b73dd.firebasestorage.app',
-    messagingSenderId: '986253884870',
-    appId: '1:986253884870:web:77935412b2171aeac746c7',
-    measurementId: 'G-C5Z47VWZ58'
-  };
   var form = document.getElementById('ambassador-application-form');
   var submitButton = document.getElementById('ambassador-submit');
   var status = document.getElementById('ambassador-form-status');
   var db;
   try {
-    firebase.initializeApp(firebaseConfig);
     db = firebase.firestore();
   } catch (error) {
     console.error('Firebase could not be initialised for ambassador applications:', error);

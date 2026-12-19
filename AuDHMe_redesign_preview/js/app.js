@@ -434,12 +434,13 @@ var bootScreenActive = false;
       routeVersion++;
       hideRouteLoading();
 
-      var allEmbeds = ['embed03', 'embed35', 'embed-store', 'embed13', 'embed09', 'embed41', 'embed07', 'embed06', 'embed11', 'embed04', 'embed15', 'embed16'];
+      var allEmbeds = ['embed03', 'embed35', 'embed-store', 'embed-ambassadors', 'embed13', 'embed09', 'embed41', 'embed07', 'embed06', 'embed11', 'embed04', 'embed15', 'embed16'];
       var targetEmbeds = [];
 
       if (pageKey === 'home') targetEmbeds = ['embed03'];
       else if (pageKey === 'neuroverse') targetEmbeds = ['embed35'];
       else if (pageKey === 'store') targetEmbeds = ['embed-store'];
+      else if (pageKey === 'ambassadors') targetEmbeds = ['embed-ambassadors'];
       else if (pageKey === 'petition') targetEmbeds = ['embed13'];
       else if (pageKey === 'neuropedia') {
         targetEmbeds = (currentNeuropediaMode === 'conditions') ? ['embed09'] : ['embed09', 'embed41', 'embed07'];
@@ -450,7 +451,7 @@ var bootScreenActive = false;
       else if (pageKey === 'creator') targetEmbeds = ['embed04'];
       else if (pageKey === 'legal') targetEmbeds = ['embed16'];
       if (pageKey === 'store') setStoreCatalogView();
-      if (targetEmbeds.length) updateSkipTarget(targetEmbeds[0]);
+      if (targetEmbeds.length) updateSkipTarget(pageKey === 'ambassadors' ? 'pane-ambassadors' : targetEmbeds[0]);
 
       const profilePage = document.getElementById('profile-page');
       const directoryView = document.getElementById('directory-view');
@@ -537,7 +538,7 @@ var bootScreenActive = false;
         setStoreProductView(storeRoute[1]);
         return;
       }
-      var validPages = ['home', 'neuropedia', 'toolkit', 'build', 'petition', 'neuroverse', 'civic', 'creator', 'store', 'legal'];
+      var validPages = ['home', 'neuropedia', 'toolkit', 'build', 'petition', 'neuroverse', 'civic', 'creator', 'store', 'ambassadors', 'legal'];
       var initialPage = validPages.includes(hash) ? hash : 'home';
       switchPage(initialPage, false);
     }
