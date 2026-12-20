@@ -2021,7 +2021,7 @@ var bootScreenActive = false;
     var atmoState = {
       time: 'auto',
       season: 'auto',
-      weather: 'live',
+      weather: 'auto',
       holiday: 'auto',
       animationsEnabled: true,
       liveWeatherCondition: '',
@@ -2052,7 +2052,7 @@ var bootScreenActive = false;
           if (parsed && typeof parsed === 'object') {
             atmoState.time = parsed.time || 'auto';
             atmoState.season = parsed.calendarControls === true && parsed.season === 'none' ? 'none' : 'auto';
-            atmoState.weather = parsed.weather !== undefined ? parsed.weather : 'live';
+            atmoState.weather = parsed.weather === 'live' ? 'auto' : (parsed.weather || 'auto');
             atmoState.holiday = parsed.holiday === 'none' ? 'none' : 'auto';
             atmoState.animationsEnabled = parsed.animationsEnabled !== false;
           }
@@ -2213,6 +2213,10 @@ var bootScreenActive = false;
       function finish(condition, isStorm, error) {
         if (request !== liveWeatherRequest || atmoState.weather !== 'live') return;
         cancelLiveWeatherRequest();
+        if (error && typeof error === 'object' && error.code === 1) {
+          atmoState.weather = 'auto';
+          saveAtmoPrefs();
+        }
         atmoState.liveWeatherCondition = condition;
         atmoState.liveWeatherIsStorm = isStorm;
         liveWeatherStatus = error ? 'Live weather unavailable. Showing the seasonal atmosphere instead.' : 'Showing live local weather.';
@@ -2263,6 +2267,18 @@ var bootScreenActive = false;
         applySanctuaryAtmosphere(true);
         return;
       }
+      if (key === 'weather' && val === 'live') {
+        var disclosure = document.getElementById('live-weather-disclosure');
+        if (disclosure && typeof disclosure.showModal === 'function') {
+          disclosure.showModal();
+        } else {
+          atmoState.weather = 'auto';
+          liveWeatherStatus = 'Location sharing is unavailable in this browser. Seasonal atmosphere is active.';
+          updateSiteAtmosphereControls();
+          applySanctuaryAtmosphere(true);
+        }
+        return;
+      }
       atmoState[key] = val;
       if (key === 'weather' && val !== 'live') {
         cancelLiveWeatherRequest();
@@ -2271,11 +2287,33 @@ var bootScreenActive = false;
         liveWeatherDiagnostic = '';
       }
       saveAtmoPrefs();
-      if (key === 'weather' && val === 'live') {
-        fetchLiveLocalWeather();
-      } else {
+      applySanctuaryAtmosphere(true);
+    };
+
+    window.cancelLiveWeatherDisclosure = function() {
+      var disclosure = document.getElementById('live-weather-disclosure');
+      if (disclosure && disclosure.open) disclosure.close();
+      atmoState.weather = 'auto';
+      liveWeatherStatus = 'Seasonal atmosphere selected. No location was requested.';
+      saveAtmoPrefs();
+      updateSiteAtmosphereControls();
+      applySanctuaryAtmosphere(true);
+    };
+
+    window.acceptLiveWeatherDisclosure = function() {
+      var disclosure = document.getElementById('live-weather-disclosure');
+      if (disclosure && disclosure.open) disclosure.close();
+      if (!siteAtmoPolicy.liveWeather) {
+        atmoState.weather = 'auto';
+        liveWeatherStatus = 'Live weather is disabled by the site administrator.';
+        updateSiteAtmosphereControls();
         applySanctuaryAtmosphere(true);
+        return;
       }
+      atmoState.weather = 'live';
+      liveWeatherStatus = 'Waiting for browser location permission.';
+      saveAtmoPrefs();
+      fetchLiveLocalWeather();
     };
 
     window.toggleAtmoAnimations = function(enabled) {
@@ -2330,7 +2368,7 @@ var bootScreenActive = false;
       if (toggleEl) toggleEl.checked = atmoState.animationsEnabled;
       if (weatherStatus) weatherStatus.textContent = (liveWeatherStatus ? liveWeatherStatus + ' ' : '') +
         (siteAtmoPolicy.liveWeather
-          ? 'Live weather is optional. If selected, your browser asks for location permission and rounded coordinates are sent to Open-Meteo for current conditions.'
+          ? 'Live weather is optional. AuDHMe explains first. If you continue, one location reading is rounded to about 1 km and sent to Open-Meteo. AuDHMe does not store it or track movement.'
           : 'Live weather is disabled site-wide. Your location is not requested; seasonal atmosphere is used instead.');
       document.body.classList.toggle('atmo-paused', !atmoState.animationsEnabled);
       var summaryEl = document.getElementById('atmo-active-summary');
@@ -2914,6 +2952,22 @@ var bootScreenActive = false;
 
     document.addEventListener('DOMContentLoaded', function() {
       loadAtmoPrefs();
+      var locationDisclosure = document.getElementById('live-weather-disclosure');
+      if (locationDisclosure) {
+        locationDisclosure.addEventListener('keydown', function(event) {
+          if (event.key === 'Escape') {
+            event.preventDefault();
+            window.cancelLiveWeatherDisclosure();
+          }
+        });
+        locationDisclosure.addEventListener('cancel', function() {
+          atmoState.weather = 'auto';
+          liveWeatherStatus = 'Seasonal atmosphere selected. No location was requested.';
+          saveAtmoPrefs();
+          updateSiteAtmosphereControls();
+          applySanctuaryAtmosphere(true);
+        });
+      }
       listenForSiteAtmospherePolicy();
       if (atmoState.weather === 'live' && siteAtmoPolicyLoaded) {
         fetchLiveLocalWeather();

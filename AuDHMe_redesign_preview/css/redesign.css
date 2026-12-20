@@ -4318,6 +4318,15 @@ body[data-holiday="bonfire"] #embed07 .flip-card-back {
 .site-confirm-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; }
 .site-confirm-actions button { min-height: 44px; padding: 8px 16px; border: 1px solid rgba(156,199,189,.4); border-radius: 10px; background: #24332f; color: #eef1ed; cursor: pointer; }
 .site-confirm-actions #site-confirm-accept { border-color: #cbb678; background: #cbb678; color: #202827; font-weight: 700; }
+.location-disclosure-dialog { width: min(560px, calc(100% - 32px)); }
+.location-disclosure-dialog .eyebrow { margin-bottom: 6px; }
+.location-disclosure-dialog ul { margin: 0 0 18px; padding-left: 1.25rem; color: #d6ddd5; }
+.location-disclosure-dialog li + li { margin-top: 8px; }
+.location-disclosure-actions #live-weather-disclosure-continue { border-color: #cbb678; background: #cbb678; color: #202827; font-weight: 700; }
+@media (max-width: 520px) {
+  .location-disclosure-actions { flex-direction: column-reverse; }
+  .location-disclosure-actions button { width: 100%; }
+}
 .site-validation-message { margin: 6px 0; color: #ffd1c2; font-size: .85rem; overflow-wrap: anywhere; }
 .gallery-toast { position: sticky; z-index: 4; bottom: 0; width: fit-content; max-width: 100%; margin-top: 12px; padding: 12px 15px; border: 1px solid rgba(174,189,159,.38); border-radius: 12px; background: #202827; color: #eef1ed; box-shadow: 0 12px 30px rgba(0,0,0,.32); overflow-wrap: anywhere; }
 
