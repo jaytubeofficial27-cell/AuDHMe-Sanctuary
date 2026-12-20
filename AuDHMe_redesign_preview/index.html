@@ -23,7 +23,7 @@
   <script src="https://unpkg.com/@phosphor-icons/web"></script>
 
   <link rel="stylesheet" href="css/site.css?v=3">
-  <link rel="stylesheet" href="css/redesign.css?v=98">
+  <link rel="stylesheet" href="css/redesign.css?v=99">
 </head>
 <body class="copy-protection-enabled">
   <canvas id="sanctuary-atmosphere-canvas" aria-hidden="true"></canvas>
@@ -1089,9 +1089,11 @@
   <div id="embed-ambassadors">
     <main id="pane-ambassadors" class="neuro-pane ambassador-main" aria-labelledby="ambassador-heading">
       <section class="ambassador-hero" aria-labelledby="ambassador-heading">
-        <div class="ambassador-hero-content">
+        <div class="ambassador-hero-heading">
           <p class="eyebrow">AuDHMe™ community programme</p>
           <h1 id="ambassador-heading">Advocacy at the pace of your life.</h1>
+        </div>
+        <div class="ambassador-hero-summary">
           <p class="ambassador-hero-copy">A low-demand way for neurodivergent people to help make practical, lived-experience support easier to find. You do not need to be a creator, and you never need to prove your value through output.</p>
           <button class="calm-primary-button ambassador-hero-link" type="button" onclick="document.getElementById('ambassador-name').focus()">Start the short application</button>
         </div>
@@ -1122,30 +1124,34 @@
           <p class="eyebrow">02 · Choose your level</p>
           <h2 id="tiers-heading">Choose what feels right, or decide later.</h2>
         </div>
-        <article class="ambassador-tier">
-          <p class="eyebrow">Entry level</p>
-          <h3>Community Ambassadors</h3>
-          <p>For everyday advocates and community members who want a recognised place in the programme without taking on an active workload.</p>
-          <ul>
-            <li>A recognised community role and Discord badge.</li>
-            <li>Personal referral codes or links for commissions or store credit. Exact details are shared during onboarding.</li>
-          </ul>
-        </article>
-        <article class="ambassador-tier">
-          <p class="eyebrow">Active core tier</p>
-          <h3>Founding Ambassadors</h3>
-          <p>For core advocates who would enjoy supporting early word-of-mouth, beta testing and community feedback. This tier remains fully low-demand and quota-free.</p>
-          <ul>
-            <li>Discounted Trip-L decks, subject to limited physical stock.</li>
-            <li>Early access to new protocols and the PWA dashboard.</li>
-            <li>Social media features, plus referral perks or store credit. Details are shared during onboarding.</li>
-          </ul>
-        </article>
+        <div class="ambassador-tier-list">
+          <article class="ambassador-tier">
+            <p class="eyebrow">Entry level</p>
+            <h3>Community Ambassadors</h3>
+            <p>For everyday advocates and community members who want a recognised place in the programme without taking on an active workload.</p>
+            <ul>
+              <li>A recognised community role and Discord badge.</li>
+              <li>Personal referral codes or links for commissions or store credit. Exact details are shared during onboarding.</li>
+            </ul>
+          </article>
+          <article class="ambassador-tier">
+            <p class="eyebrow">Active core tier</p>
+            <h3>Founding Ambassadors</h3>
+            <p>For core advocates who would enjoy supporting early word-of-mouth, beta testing and community feedback. This tier remains fully low-demand and quota-free.</p>
+            <ul>
+              <li>Discounted Trip-L decks, subject to limited physical stock.</li>
+              <li>Early access to new protocols and the PWA dashboard.</li>
+              <li>Social media features, plus referral perks or store credit. Details are shared during onboarding.</li>
+            </ul>
+          </article>
+        </div>
       </section>
 
       <section class="ambassador-contributions" aria-labelledby="contributions-heading">
-        <p class="eyebrow">03 · Only if and when you want</p>
-        <h2 id="contributions-heading">Small, optional ways to contribute.</h2>
+        <div class="ambassador-section-heading">
+          <p class="eyebrow">03 · Only if and when you want</p>
+          <h2 id="contributions-heading">Small, optional ways to contribute.</h2>
+        </div>
         <ul>
           <li>Passive referral sharing.</li>
           <li>Organic word-of-mouth.</li>
