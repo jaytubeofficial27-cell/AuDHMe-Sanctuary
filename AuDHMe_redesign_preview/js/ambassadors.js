@@ -4,7 +4,25 @@
   var form = document.getElementById('ambassador-application-form');
   var submitButton = document.getElementById('ambassador-submit');
   var status = document.getElementById('ambassador-form-status');
+  var applicationSection = document.getElementById('apply');
+  var applicationToggle = document.getElementById('ambassador-application-toggle');
   var db;
+
+  applicationToggle.addEventListener('click', function () {
+    var opening = applicationSection.hidden;
+    applicationSection.hidden = !opening;
+    applicationToggle.setAttribute('aria-expanded', String(opening));
+    applicationToggle.textContent = opening ? 'Hide the short application' : 'Start the short application';
+
+    if (opening) {
+      window.requestAnimationFrame(function () {
+        var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        applicationSection.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
+        document.getElementById('application-heading').focus({ preventScroll: true });
+      });
+    }
+  });
+
   try {
     db = firebase.firestore();
   } catch (error) {
