@@ -23,7 +23,7 @@
   <script src="https://unpkg.com/@phosphor-icons/web"></script>
 
   <link rel="stylesheet" href="css/site.css?v=3">
-  <link rel="stylesheet" href="css/redesign.css?v=101">
+  <link rel="stylesheet" href="css/redesign.css?v=103">
 </head>
 <body class="copy-protection-enabled">
   <canvas id="sanctuary-atmosphere-canvas" aria-hidden="true"></canvas>
@@ -1095,33 +1095,30 @@
         </div>
         <div class="ambassador-hero-summary">
           <p class="ambassador-hero-copy">Help practical, lived-experience support reach more neurodivergent people, at a pace that works for you.</p>
-          <button id="ambassador-application-toggle" class="calm-primary-button ambassador-hero-link" type="button" aria-controls="apply" aria-expanded="false">Start the short application</button>
         </div>
       </section>
 
-      <section class="ambassador-overview" aria-label="How the programme works">
+      <section class="ambassador-overview" aria-labelledby="principles-heading">
         <section class="ambassador-principles" aria-labelledby="principles-heading">
           <div class="ambassador-section-heading">
-            <p class="eyebrow">01 · How it works</p>
+            <p class="eyebrow">Programme basics</p>
             <h2 id="principles-heading">Energy-led. Mission-first. Open to everyone.</h2>
           </div>
           <div class="ambassador-principles-copy">
-            <p><strong>Protect your energy.</strong> Participation follows your capacity, and you can step back during low-energy or burnout periods without penalty.</p>
-            <p><strong>Take part on your terms.</strong> Share an update, use a referral link or spread the word only when it suits you. Connection to the mission matters more than reach or sales.</p>
-            <p><strong>Open to all neurodivergent people.</strong> Everyday advocates and content creators are welcome. Eligibility is not based on follower counts or marketing metrics.</p>
+            <p><strong>Low-demand by design.</strong> No strict quotas, fixed posting schedules or required content output. Step back during low-energy or burnout periods without penalty.</p>
+            <p><strong>Open and mission-first.</strong> Everyday advocates are welcome alongside creators. Selection is based on connection to the mission, not follower counts, audience size or sales targets.</p>
           </div>
         </section>
 
-        <aside class="ambassador-contrast" aria-labelledby="contrast-heading">
-          <p class="eyebrow">A clear boundary</p>
-          <h2 id="contrast-heading">What this is not</h2>
-          <p>Not a quota-driven affiliate grind, fixed posting calendar or required content output. Not creator-only or an unpaid marketing obligation.</p>
+        <aside class="ambassador-contrast" aria-label="What the programme is not">
+          <strong>Not a quota-driven affiliate grind, creator-only programme or unpaid marketing obligation.</strong>
         </aside>
+        <p class="ambassador-contribution-note"><strong>Optional ways to take part:</strong> referral sharing, word-of-mouth, beta testing and lived-experience feedback.</p>
       </section>
 
       <section class="ambassador-tiers" aria-labelledby="tiers-heading">
         <div class="ambassador-section-heading">
-          <p class="eyebrow">02 · Choose your level</p>
+          <p class="eyebrow">Two ways to join</p>
           <h2 id="tiers-heading">Find your level, or decide later.</h2>
         </div>
         <div class="ambassador-tier-list">
@@ -1147,24 +1144,22 @@
         </div>
       </section>
 
-      <section class="ambassador-contributions" aria-labelledby="contributions-heading">
-        <div class="ambassador-section-heading">
-          <p class="eyebrow">03 · Only if and when you want</p>
-          <h2 id="contributions-heading">Small, optional ways to contribute.</h2>
-        </div>
-        <ul class="ambassador-contribution-list">
-          <li>Passive referral sharing.</li>
-          <li>Organic word-of-mouth.</li>
-          <li>Beta testing new tools or protocols.</li>
-          <li>Lived-experience feedback.</li>
-        </ul>
+      <section class="ambassador-application-cta" aria-label="Start an application">
+        <p>Interested? The short application is written and can be completed at your own pace.</p>
+        <button class="calm-primary-button" type="button" onclick="switchPage('ambassador-application', true)">Start the short application</button>
       </section>
 
-      <section id="apply" class="ambassador-application" aria-labelledby="application-heading" hidden>
+    </main>
+  </div>
+
+  <div id="embed-ambassador-application">
+    <main id="pane-ambassador-application" class="neuro-pane ambassador-main ambassador-application-page" aria-labelledby="application-heading">
+      <a class="ambassador-back-link" href="#ambassadors" onclick="switchPage('ambassadors', true); return false;">Back to Ambassadors</a>
+      <section id="apply" class="ambassador-application" aria-labelledby="application-heading">
         <div class="ambassador-application-intro">
-          <p class="eyebrow">04 · A short application</p>
-          <h2 id="application-heading" tabindex="-1">Tell us what feels comfortable.</h2>
-          <p>No polished pitch is needed. A few honest lines are enough, and you can leave any optional details blank.</p>
+          <p class="eyebrow">AuDHMe™ Ambassadors</p>
+          <h1 id="application-heading" tabindex="-1">Start your short application.</h1>
+          <p>No polished pitch is needed. Share as much or as little as feels manageable.</p>
         </div>
         <form id="ambassador-application-form" novalidate>
           <section class="ambassador-form-group" role="group" aria-labelledby="ambassador-about-heading">
@@ -2457,7 +2452,7 @@
     </div>
   </footer>
 
-  <script src="js/app.js?v=77"></script>
-  <script src="js/ambassadors.js?v=4"></script>
+  <script src="js/app.js?v=78"></script>
+  <script src="js/ambassadors.js?v=5"></script>
 </body>
 </html>

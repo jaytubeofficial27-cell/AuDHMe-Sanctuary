@@ -434,13 +434,14 @@ var bootScreenActive = false;
       routeVersion++;
       hideRouteLoading();
 
-      var allEmbeds = ['embed03', 'embed35', 'embed-store', 'embed-ambassadors', 'embed13', 'embed09', 'embed41', 'embed07', 'embed06', 'embed11', 'embed04', 'embed15', 'embed16'];
+      var allEmbeds = ['embed03', 'embed35', 'embed-store', 'embed-ambassadors', 'embed-ambassador-application', 'embed13', 'embed09', 'embed41', 'embed07', 'embed06', 'embed11', 'embed04', 'embed15', 'embed16'];
       var targetEmbeds = [];
 
       if (pageKey === 'home') targetEmbeds = ['embed03'];
       else if (pageKey === 'neuroverse') targetEmbeds = ['embed35'];
       else if (pageKey === 'store') targetEmbeds = ['embed-store'];
       else if (pageKey === 'ambassadors') targetEmbeds = ['embed-ambassadors'];
+      else if (pageKey === 'ambassador-application') targetEmbeds = ['embed-ambassador-application'];
       else if (pageKey === 'petition') targetEmbeds = ['embed13'];
       else if (pageKey === 'neuropedia') {
         targetEmbeds = (currentNeuropediaMode === 'conditions') ? ['embed09'] : ['embed09', 'embed41', 'embed07'];
@@ -451,7 +452,10 @@ var bootScreenActive = false;
       else if (pageKey === 'creator') targetEmbeds = ['embed04'];
       else if (pageKey === 'legal') targetEmbeds = ['embed16'];
       if (pageKey === 'store') setStoreCatalogView();
-      if (targetEmbeds.length) updateSkipTarget(pageKey === 'ambassadors' ? 'pane-ambassadors' : targetEmbeds[0]);
+      if (targetEmbeds.length) {
+        var skipTarget = pageKey === 'ambassadors' ? 'pane-ambassadors' : (pageKey === 'ambassador-application' ? 'pane-ambassador-application' : targetEmbeds[0]);
+        updateSkipTarget(skipTarget);
+      }
 
       const profilePage = document.getElementById('profile-page');
       const directoryView = document.getElementById('directory-view');
@@ -459,7 +463,7 @@ var bootScreenActive = false;
       if (directoryView) { directoryView.classList.add('hidden'); directoryView.classList.remove('active-embed'); directoryView.style.display = 'none'; }
       var confessionsViewSp=document.getElementById('confessions-view'); if(confessionsViewSp){confessionsViewSp.classList.add('hidden');confessionsViewSp.classList.remove('active-embed');confessionsViewSp.style.display='none';}
 
-      updateActiveNavigation(pageKey);
+      updateActiveNavigation(pageKey === 'ambassador-application' ? 'ambassadors' : pageKey);
 
       var links = document.querySelector('.audh-links');
       if (links) links.classList.remove('active');
@@ -486,6 +490,10 @@ var bootScreenActive = false;
 
       window.scrollTo({ top: 0, behavior: 'instant' });
       currentPageKey = pageKey;
+      if (pageKey === 'ambassador-application') {
+        var applicationHeading = document.getElementById('application-heading');
+        if (applicationHeading) applicationHeading.focus({ preventScroll: true });
+      }
     }
 
     function handleInitialRoute() {
@@ -538,7 +546,7 @@ var bootScreenActive = false;
         setStoreProductView(storeRoute[1]);
         return;
       }
-      var validPages = ['home', 'neuropedia', 'toolkit', 'build', 'petition', 'neuroverse', 'civic', 'creator', 'store', 'ambassadors', 'legal'];
+      var validPages = ['home', 'neuropedia', 'toolkit', 'build', 'petition', 'neuroverse', 'civic', 'creator', 'store', 'ambassadors', 'ambassador-application', 'legal'];
       var initialPage = validPages.includes(hash) ? hash : 'home';
       switchPage(initialPage, false);
     }
