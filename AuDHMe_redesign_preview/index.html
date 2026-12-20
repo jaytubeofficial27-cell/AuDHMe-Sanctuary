@@ -23,7 +23,7 @@
   <script src="https://unpkg.com/@phosphor-icons/web"></script>
 
   <link rel="stylesheet" href="css/site.css?v=3">
-  <link rel="stylesheet" href="css/redesign.css?v=95">
+  <link rel="stylesheet" href="css/redesign.css?v=96">
 </head>
 <body class="copy-protection-enabled">
   <canvas id="sanctuary-atmosphere-canvas" aria-hidden="true"></canvas>
@@ -187,6 +187,7 @@
           <ul class="absolute top-full left-0 bg-[#292c25] border border-[#cbb678]/30 rounded-xl py-2 w-44 shadow-2xl flex-col z-50">
             <li><a href="#neuroverse" data-target="neuroverse" onclick="closeNavGroup(this); switchPage('neuroverse', true); return false;" class="nav-item block px-4 py-2 text-xs text-slate-300 hover:text-white hover:bg-[#303329]">The Neuroverse</a></li>
             <li><a href="#directory" data-target="directory" onclick="closeNavGroup(this); switchView('directory'); return false;" class="nav-item block px-4 py-2 text-xs text-slate-300 hover:text-white hover:bg-[#303329]">Community Directory</a></li>
+            <li><a href="#ambassadors" data-target="ambassadors" onclick="closeNavGroup(this); switchPage('ambassadors', true); return false;" class="nav-item block px-4 py-2 text-xs text-slate-300 hover:text-white hover:bg-[#303329]">Ambassadors</a></li>
             <li><a href="#confessions" data-target="confessions" onclick="closeNavGroup(this); switchView('confessions'); return false;" class="nav-item block px-4 py-2 text-xs text-slate-300 hover:text-white hover:bg-[#303329]">Confessions</a></li>
             <li><a href="#petition" data-target="petition" onclick="closeNavGroup(this); switchPage('petition', true); return false;" class="nav-item block px-4 py-2 text-xs text-slate-300 hover:text-white hover:bg-[#303329]">The Petition</a></li>
             <li><a href="#civic" data-target="civic" onclick="closeNavGroup(this); switchPage('civic', true); return false;" class="nav-item block px-4 py-2 text-xs text-slate-300 hover:text-white hover:bg-[#303329]">Civic &amp; Passes</a></li>
@@ -194,7 +195,6 @@
         </li>
 
         <li><a href="#store" onclick="switchPage('store', true); return false;" class="nav-item" data-target="store">Store</a></li>
-        <li><a href="#ambassadors" onclick="switchPage('ambassadors', true); return false;" class="nav-item" data-target="ambassadors">Ambassadors</a></li>
         <li class="mobile-space-pass-item"><button type="button" onclick="openCrisisHud('NC-53', 'Non-Verbal State Active', 'My speech is offline right now due to sensory or cognitive overload. I can understand you, so please give me quiet space and do not force me to speak.')"><span aria-hidden="true">◌</span> Sanctuary Support</button></li>
         <li><a href="#creator" onclick="switchPage('creator', true); return false;" class="nav-item" data-target="creator">About</a></li>
       </ul>
@@ -1089,29 +1089,33 @@
   <div id="embed-ambassadors">
     <main id="pane-ambassadors" class="neuro-pane ambassador-main" aria-labelledby="ambassador-heading">
       <section class="ambassador-hero" aria-labelledby="ambassador-heading">
-        <p class="eyebrow">AuDHMe™ community programme</p>
-        <h1 id="ambassador-heading">Advocacy at the pace of your life.</h1>
-        <p class="ambassador-hero-copy">A low-demand way for neurodivergent people to help make practical, lived-experience support easier to find. You do not need to be a creator, and you never need to prove your value through output.</p>
-        <button class="calm-primary-button ambassador-hero-link" type="button" onclick="document.getElementById('ambassador-name').focus()">Choose your own level of involvement</button>
-      </section>
-
-      <section class="ambassador-principles" aria-labelledby="principles-heading">
-        <div class="ambassador-section-heading">
-          <p class="eyebrow">The way we work</p>
-          <h2 id="principles-heading">Energy-led, not output-led.</h2>
-        </div>
-        <div class="ambassador-principles-copy">
-          <p>This programme is built specifically to prevent burnout. There are <strong>no strict quotas, no rigid posting schedules, no required content output, and no penalties for stepping back</strong> during low-energy or burnout periods.</p>
-          <p>Participation is optional and paced to you. Share an update, use a referral link, or spread the word only when your energy permits. A genuine connection to the AuDHMe™ mission matters more than audience size or sales targets.</p>
-          <p>Everyday advocates are welcome alongside content creators. This is not an influencer or traditional brand-representative programme, and eligibility is never judged by follower counts or marketing metrics.</p>
+        <div class="ambassador-hero-content">
+          <p class="eyebrow">AuDHMe™ community programme</p>
+          <h1 id="ambassador-heading">Advocacy at the pace of your life.</h1>
+          <p class="ambassador-hero-copy">A low-demand way for neurodivergent people to help make practical, lived-experience support easier to find. You do not need to be a creator, and you never need to prove your value through output.</p>
+          <button class="calm-primary-button ambassador-hero-link" type="button" onclick="document.getElementById('ambassador-name').focus()">Choose your own level of involvement</button>
         </div>
       </section>
 
-      <aside class="ambassador-contrast" aria-labelledby="contrast-heading">
-        <p class="eyebrow">A clear boundary</p>
-        <h2 id="contrast-heading">What this is not</h2>
-        <p>Not a quota-driven affiliate grind. Not a fixed posting calendar. Not creator-only. Not an unpaid marketing obligation.</p>
-      </aside>
+      <section class="ambassador-overview" aria-label="How the programme works">
+        <section class="ambassador-principles" aria-labelledby="principles-heading">
+          <div class="ambassador-section-heading">
+            <p class="eyebrow">The way we work</p>
+            <h2 id="principles-heading">Energy-led, not output-led.</h2>
+          </div>
+          <div class="ambassador-principles-copy">
+            <p>This programme is built specifically to prevent burnout. There are <strong>no strict quotas, no rigid posting schedules, no required content output, and no penalties for stepping back</strong> during low-energy or burnout periods.</p>
+            <p>Participation is optional and paced to you. Share an update, use a referral link, or spread the word only when your energy permits. A genuine connection to the AuDHMe™ mission matters more than audience size or sales targets.</p>
+            <p>Everyday advocates are welcome alongside content creators. This is not an influencer or traditional brand-representative programme, and eligibility is never judged by follower counts or marketing metrics.</p>
+          </div>
+        </section>
+
+        <aside class="ambassador-contrast" aria-labelledby="contrast-heading">
+          <p class="eyebrow">A clear boundary</p>
+          <h2 id="contrast-heading">What this is not</h2>
+          <p>Not a quota-driven affiliate grind. Not a fixed posting calendar. Not creator-only. Not an unpaid marketing obligation.</p>
+        </aside>
+      </section>
 
       <section class="ambassador-tiers" aria-labelledby="tiers-heading">
         <div class="ambassador-section-heading">
@@ -1120,9 +1124,11 @@
         </div>
         <article class="ambassador-tier">
           <p class="ambassador-tier-index" aria-hidden="true">01</p>
-          <div>
+          <div class="ambassador-tier-summary">
             <p class="eyebrow">Entry level</p>
             <h3>Community Ambassadors</h3>
+          </div>
+          <div class="ambassador-tier-details">
             <p>For everyday advocates and community members who want a recognised place in the programme without taking on an active workload.</p>
             <ul>
               <li>A recognised community role and Discord badge.</li>
@@ -1132,9 +1138,11 @@
         </article>
         <article class="ambassador-tier">
           <p class="ambassador-tier-index" aria-hidden="true">02</p>
-          <div>
+          <div class="ambassador-tier-summary">
             <p class="eyebrow">Active core tier</p>
             <h3>Founding Ambassadors</h3>
+          </div>
+          <div class="ambassador-tier-details">
             <p>For core advocates who would enjoy supporting early word-of-mouth, beta testing and community feedback. This tier remains fully low-demand and quota-free.</p>
             <ul>
               <li>Discounted Trip-L decks, subject to limited physical stock.</li>
