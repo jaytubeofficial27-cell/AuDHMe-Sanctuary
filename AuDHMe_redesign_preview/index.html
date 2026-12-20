@@ -23,7 +23,7 @@
   <script src="https://unpkg.com/@phosphor-icons/web"></script>
 
   <link rel="stylesheet" href="css/site.css?v=3">
-  <link rel="stylesheet" href="css/redesign.css?v=104">
+  <link rel="stylesheet" href="css/redesign.css?v=105">
 </head>
 <body class="copy-protection-enabled">
   <canvas id="sanctuary-atmosphere-canvas" aria-hidden="true"></canvas>
@@ -2318,7 +2318,7 @@
             <label for="atmo-weather-select" class="text-[9px] text-slate-400 block mb-0.5">WEATHER FX</label>
             <select id="atmo-weather-select" onchange="updateSanctuaryAtmosphere('weather', this.value)" class="w-full bg-[#252923] text-white border border-slate-700 rounded-lg p-1.5 text-[11px]">
               <option value="auto">🌦️ Seasonal atmosphere (no location)</option>
-              <option value="live">📍 Live local weather (location opt-in)</option>
+              <option value="live">📍 Live local weather (asks permission)</option>
               <option value="clear">✨ Clear / Motes</option>
               <option value="rain">🌧️ Soft Rain</option>
               <option value="snow">🌨️ Gentle Snow</option>
@@ -2327,7 +2327,7 @@
             </select>
           </div>
 
-          <p id="atmo-weather-status" role="status" class="long-read col-span-2 text-[9px] text-slate-400 leading-snug">Live weather is optional. AuDHMe explains first. If you continue, one location reading is rounded to about 1 km and sent to Open-Meteo. AuDHMe does not store it or track movement.</p>
+          <p id="atmo-weather-status" role="status" class="long-read col-span-2 text-[9px] text-slate-400 leading-snug">Live weather uses a single location reading per check. Coordinates are rounded before being sent to Open-Meteo. AuDHMe does not store location or track movement.</p>
 
         </div>
 
@@ -2380,18 +2380,16 @@
   </div>
 
   <dialog id="live-weather-disclosure" class="site-confirm-dialog location-disclosure-dialog" aria-labelledby="live-weather-disclosure-title" aria-describedby="live-weather-disclosure-description">
-    <p class="eyebrow">Location and privacy</p>
-    <h2 id="live-weather-disclosure-title">Use your location for local weather?</h2>
-    <p id="live-weather-disclosure-description">Live local weather can match the atmosphere effects to conditions near you. It is optional. Seasonal atmosphere works without location.</p>
+    <p class="eyebrow">Location information</p>
+    <h2 id="live-weather-disclosure-title">Before your browser asks about location</h2>
+    <p id="live-weather-disclosure-description">AuDHMe uses a single location reading to request current local weather and choose matching atmosphere effects. If you allow access, your browser may remember that permission, and this page may request a reading on future visits while live local weather is selected. It does not continuously track movement or request background location.</p>
     <ul>
-      <li>Continue to ask your browser for a one-time location reading. Your browser may show its own permission prompt next and may remember your choice. You can revoke browser permission in your browser settings.</li>
-      <li>The page rounds coordinates to about 1 km before sending them to Open-Meteo to retrieve current conditions.</li>
-      <li>AuDHMe does not save your coordinates, build a location history, track your movements or request background location. Open-Meteo receives the rounded coordinates and your IP address with the weather request.</li>
+      <li>The page rounds coordinates to about 1 km before sending them to Open-Meteo for current conditions.</li>
+      <li>AuDHMe does not store coordinates or build a location history. Open-Meteo receives the rounded coordinates and your IP address with the weather request.</li>
+      <li>Your browser controls access and may remember your choice. You can change or revoke permission in your browser settings.</li>
     </ul>
-    <p>Choose “Use seasonal atmosphere” to continue without sharing location. This page returns to seasonal atmosphere on future visits until you opt in again. You can change this setting at any time.</p>
     <div class="site-confirm-actions location-disclosure-actions">
-      <button type="button" onclick="cancelLiveWeatherDisclosure()">Use seasonal atmosphere</button>
-      <button id="live-weather-disclosure-continue" type="button" onclick="acceptLiveWeatherDisclosure()">Continue to browser prompt</button>
+      <button id="live-weather-disclosure-continue" type="button" onclick="acceptLiveWeatherDisclosure()">Continue</button>
     </div>
   </dialog>
 
@@ -2468,7 +2466,7 @@
     </div>
   </footer>
 
-  <script src="js/app.js?v=80"></script>
+  <script src="js/app.js?v=81"></script>
   <script src="js/ambassadors.js?v=5"></script>
 </body>
 </html>
