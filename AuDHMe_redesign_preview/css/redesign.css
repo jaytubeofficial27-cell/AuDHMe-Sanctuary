@@ -114,8 +114,8 @@ p, li { max-width: 76ch; line-height: 1.7; }
 .ambassador-field-help { margin: 0; }
 .ambassador-checkboxes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 14px; }
 .ambassador-checkboxes legend { grid-column: 1 / -1; margin-bottom: 3px; }
-.ambassador-checkboxes label { display: flex; align-items: flex-start; gap: 9px; color: var(--ambassador-muted); font-weight: 400; }
-.ambassador-checkboxes input { width: 18px; height: 18px; flex: 0 0 auto; margin: 2px 0 0; accent-color: #9cc7bd; }
+.ambassador-checkboxes label { display: flex; align-items: center; gap: 9px; color: var(--ambassador-muted); font-weight: 400; }
+.ambassador-checkboxes input { width: 18px; height: 18px; flex: 0 0 auto; margin: 0; accent-color: #9cc7bd; }
 .ambassador-submit-reassurance { margin: 24px 0 14px; padding-top: 16px; border-top: 1px solid var(--ambassador-line); color: var(--ambassador-muted); font-size: .94rem !important; }
 .ambassador-form-status { min-height: 1.5em; margin: 12px 0 0; color: var(--ambassador-muted); }
 .ambassador-form-status.is-success { color: #b9d8cb; }
