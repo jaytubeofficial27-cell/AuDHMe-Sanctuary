@@ -23,7 +23,7 @@
   <script src="https://unpkg.com/@phosphor-icons/web"></script>
 
   <link rel="stylesheet" href="css/site.css?v=3">
-  <link rel="stylesheet" href="css/redesign.css?v=97">
+  <link rel="stylesheet" href="css/redesign.css?v=98">
 </head>
 <body class="copy-protection-enabled">
   <canvas id="sanctuary-atmosphere-canvas" aria-hidden="true"></canvas>
@@ -1095,30 +1095,13 @@
           <p class="ambassador-hero-copy">A low-demand way for neurodivergent people to help make practical, lived-experience support easier to find. You do not need to be a creator, and you never need to prove your value through output.</p>
           <button class="calm-primary-button ambassador-hero-link" type="button" onclick="document.getElementById('ambassador-name').focus()">Start the short application</button>
         </div>
-        <aside class="ambassador-quick-guide" aria-label="Programme at a glance">
-          <p class="eyebrow">At a glance</p>
-          <dl>
-            <div>
-              <dt>Pace</dt>
-              <dd>Join in only when your energy permits.</dd>
-            </div>
-            <div>
-              <dt>Focus</dt>
-              <dd>Lived experience and mission connection, not reach.</dd>
-            </div>
-            <div>
-              <dt>Contact</dt>
-              <dd>Written and asynchronous options are welcome.</dd>
-            </div>
-          </dl>
-        </aside>
       </section>
 
       <section class="ambassador-overview" aria-label="How the programme works">
         <section class="ambassador-principles" aria-labelledby="principles-heading">
           <div class="ambassador-section-heading">
-            <p class="eyebrow">The way we work</p>
-            <h2 id="principles-heading">Energy-led, not output-led.</h2>
+            <p class="eyebrow">01 · How it works</p>
+            <h2 id="principles-heading">Energy-led. Mission-first. Open to everyone.</h2>
           </div>
           <div class="ambassador-principles-copy">
             <p>This programme is built specifically to prevent burnout. There are <strong>no strict quotas, no rigid posting schedules, no required content output, and no penalties for stepping back</strong> during low-energy or burnout periods.</p>
@@ -1136,45 +1119,33 @@
 
       <section class="ambassador-tiers" aria-labelledby="tiers-heading">
         <div class="ambassador-section-heading">
-          <p class="eyebrow">Two ways to take part</p>
+          <p class="eyebrow">02 · Choose your level</p>
           <h2 id="tiers-heading">Choose what feels right, or decide later.</h2>
         </div>
         <article class="ambassador-tier">
-          <p class="ambassador-tier-index" aria-hidden="true">01</p>
-          <div class="ambassador-tier-summary">
-            <p class="eyebrow">Entry level</p>
-            <h3>Community Ambassadors</h3>
-          </div>
-          <div class="ambassador-tier-details">
-            <p>For everyday advocates and community members who want a recognised place in the programme without taking on an active workload.</p>
-            <ul>
-              <li>A recognised community role and Discord badge.</li>
-              <li>Personal referral codes or links for commissions or store credit. Exact details are shared during onboarding.</li>
-            </ul>
-          </div>
+          <p class="eyebrow">Entry level</p>
+          <h3>Community Ambassadors</h3>
+          <p>For everyday advocates and community members who want a recognised place in the programme without taking on an active workload.</p>
+          <ul>
+            <li>A recognised community role and Discord badge.</li>
+            <li>Personal referral codes or links for commissions or store credit. Exact details are shared during onboarding.</li>
+          </ul>
         </article>
         <article class="ambassador-tier">
-          <p class="ambassador-tier-index" aria-hidden="true">02</p>
-          <div class="ambassador-tier-summary">
-            <p class="eyebrow">Active core tier</p>
-            <h3>Founding Ambassadors</h3>
-          </div>
-          <div class="ambassador-tier-details">
-            <p>For core advocates who would enjoy supporting early word-of-mouth, beta testing and community feedback. This tier remains fully low-demand and quota-free.</p>
-            <ul>
-              <li>Discounted Trip-L decks, subject to limited physical stock.</li>
-              <li>Early access to new protocols and the PWA dashboard.</li>
-              <li>Social media features, plus referral perks or store credit. Details are shared during onboarding.</li>
-            </ul>
-          </div>
+          <p class="eyebrow">Active core tier</p>
+          <h3>Founding Ambassadors</h3>
+          <p>For core advocates who would enjoy supporting early word-of-mouth, beta testing and community feedback. This tier remains fully low-demand and quota-free.</p>
+          <ul>
+            <li>Discounted Trip-L decks, subject to limited physical stock.</li>
+            <li>Early access to new protocols and the PWA dashboard.</li>
+            <li>Social media features, plus referral perks or store credit. Details are shared during onboarding.</li>
+          </ul>
         </article>
       </section>
 
       <section class="ambassador-contributions" aria-labelledby="contributions-heading">
-        <div>
-          <p class="eyebrow">Only if and when you want</p>
-          <h2 id="contributions-heading">Small, optional ways to contribute.</h2>
-        </div>
+        <p class="eyebrow">03 · Only if and when you want</p>
+        <h2 id="contributions-heading">Small, optional ways to contribute.</h2>
         <ul>
           <li>Passive referral sharing.</li>
           <li>Organic word-of-mouth.</li>
@@ -1185,67 +1156,80 @@
 
       <section id="apply" class="ambassador-application" aria-labelledby="application-heading">
         <div class="ambassador-application-intro">
-          <p class="eyebrow">A short application</p>
+          <p class="eyebrow">04 · A short application</p>
           <h2 id="application-heading">Tell us what feels comfortable.</h2>
           <p>No polished pitch is needed. A few honest lines are enough, and you can leave any optional details blank.</p>
         </div>
         <form id="ambassador-application-form" novalidate>
-          <div class="ambassador-form-grid">
-            <div class="ambassador-field">
-              <label for="ambassador-name">Name or preferred display name <span aria-hidden="true">*</span></label>
-              <input id="ambassador-name" name="name" type="text" maxlength="100" autocomplete="name" required aria-describedby="ambassador-name-error">
-              <p class="ambassador-field-error" id="ambassador-name-error" aria-live="polite"></p>
+          <section class="ambassador-form-group" role="group" aria-labelledby="ambassador-about-heading">
+            <h3 id="ambassador-about-heading">About you</h3>
+            <div class="ambassador-form-grid">
+              <div class="ambassador-field">
+                <label for="ambassador-name">Name or preferred display name <span aria-hidden="true">*</span></label>
+                <input id="ambassador-name" name="name" type="text" maxlength="100" autocomplete="name" required aria-describedby="ambassador-name-error">
+                <p class="ambassador-field-error" id="ambassador-name-error" aria-live="polite"></p>
+              </div>
+              <div class="ambassador-field">
+                <label for="ambassador-email">Email address <span aria-hidden="true">*</span></label>
+                <input id="ambassador-email" name="email" type="email" maxlength="254" autocomplete="email" required aria-describedby="ambassador-email-error">
+                <p class="ambassador-field-error" id="ambassador-email-error" aria-live="polite"></p>
+              </div>
+              <div class="ambassador-field">
+                <label for="ambassador-discord">Discord handle <span class="ambassador-optional">(optional)</span></label>
+                <input id="ambassador-discord" name="discord" type="text" maxlength="100" autocomplete="off">
+              </div>
+              <div class="ambassador-field">
+                <label for="ambassador-link">Social, community or website link <span class="ambassador-optional">(optional, creators and non-creators welcome)</span></label>
+                <input id="ambassador-link" name="link" type="url" maxlength="500" autocomplete="url" aria-describedby="ambassador-link-error">
+                <p class="ambassador-field-error" id="ambassador-link-error" aria-live="polite"></p>
+              </div>
             </div>
-            <div class="ambassador-field">
-              <label for="ambassador-email">Email address <span aria-hidden="true">*</span></label>
-              <input id="ambassador-email" name="email" type="email" maxlength="254" autocomplete="email" required aria-describedby="ambassador-email-error">
-              <p class="ambassador-field-error" id="ambassador-email-error" aria-live="polite"></p>
+          </section>
+          <section class="ambassador-form-group" role="group" aria-labelledby="ambassador-participation-heading">
+            <h3 id="ambassador-participation-heading">How you would like to take part</h3>
+            <div class="ambassador-form-grid">
+              <div class="ambassador-field">
+                <label for="ambassador-tier">Tier interest <span aria-hidden="true">*</span></label>
+                <select id="ambassador-tier" name="tier" required aria-describedby="ambassador-tier-error">
+                  <option value="">Choose an option</option>
+                  <option value="community">Community Ambassador</option>
+                  <option value="founding">Founding Ambassador</option>
+                  <option value="unsure">Not sure yet</option>
+                </select>
+                <p class="ambassador-field-error" id="ambassador-tier-error" aria-live="polite"></p>
+              </div>
+              <div class="ambassador-field">
+                <label for="ambassador-communication">How do you prefer to communicate? <span aria-hidden="true">*</span></label>
+                <select id="ambassador-communication" name="communication" required aria-describedby="ambassador-communication-help ambassador-communication-error">
+                  <option value="">Choose an option</option>
+                  <option value="written-email">Written email</option>
+                  <option value="discord-text">Discord text</option>
+                  <option value="async-messages">Asynchronous messages</option>
+                  <option value="written-check-ins">Short written check-ins</option>
+                </select>
+                <p class="ambassador-field-help" id="ambassador-communication-help">Onboarding can use written messages and asynchronous check-ins. There are no required video or phone calls.</p>
+                <p class="ambassador-field-error" id="ambassador-communication-error" aria-live="polite"></p>
+              </div>
+              <fieldset class="ambassador-field ambassador-checkboxes">
+                <legend>Optional ways you might enjoy getting involved <span class="ambassador-optional">(optional)</span></legend>
+                <label><input type="checkbox" name="interests" value="referral-sharing"> Passive referral sharing</label>
+                <label><input type="checkbox" name="interests" value="beta-testing"> Beta testing and feedback</label>
+                <label><input type="checkbox" name="interests" value="community-building"> Community building</label>
+                <label><input type="checkbox" name="interests" value="updates-only"> Just staying updated</label>
+              </fieldset>
             </div>
-            <div class="ambassador-field">
-              <label for="ambassador-discord">Discord handle <span class="ambassador-optional">(optional)</span></label>
-              <input id="ambassador-discord" name="discord" type="text" maxlength="100" autocomplete="off">
+          </section>
+          <section class="ambassador-form-group" role="group" aria-labelledby="ambassador-connection-heading">
+            <h3 id="ambassador-connection-heading">Your connection to the mission</h3>
+            <div class="ambassador-form-grid">
+              <div class="ambassador-field">
+                <label for="ambassador-why">Why do you connect with the AuDHMe™ mission? <span aria-hidden="true">*</span></label>
+                <textarea id="ambassador-why" name="why" rows="5" maxlength="2000" required aria-describedby="ambassador-why-help ambassador-why-error"></textarea>
+                <p class="ambassador-field-help" id="ambassador-why-help">Write as much or as little as feels manageable. There is no minimum word count.</p>
+                <p class="ambassador-field-error" id="ambassador-why-error" aria-live="polite"></p>
+              </div>
             </div>
-            <div class="ambassador-field">
-              <label for="ambassador-tier">Tier interest <span aria-hidden="true">*</span></label>
-              <select id="ambassador-tier" name="tier" required aria-describedby="ambassador-tier-error">
-                <option value="">Choose an option</option>
-                <option value="community">Community Ambassador</option>
-                <option value="founding">Founding Ambassador</option>
-                <option value="unsure">Not sure yet</option>
-              </select>
-              <p class="ambassador-field-error" id="ambassador-tier-error" aria-live="polite"></p>
-            </div>
-            <div class="ambassador-field ambassador-field-wide">
-              <label for="ambassador-communication">How do you prefer to communicate? <span aria-hidden="true">*</span></label>
-              <select id="ambassador-communication" name="communication" required aria-describedby="ambassador-communication-help ambassador-communication-error">
-                <option value="">Choose an option</option>
-                <option value="written-email">Written email</option>
-                <option value="discord-text">Discord text</option>
-                <option value="async-messages">Asynchronous messages</option>
-                <option value="written-check-ins">Short written check-ins</option>
-              </select>
-              <p class="ambassador-field-help" id="ambassador-communication-help">Onboarding can use written messages and asynchronous check-ins. There are no required video or phone calls.</p>
-              <p class="ambassador-field-error" id="ambassador-communication-error" aria-live="polite"></p>
-            </div>
-            <div class="ambassador-field ambassador-field-wide">
-              <label for="ambassador-why">Why do you connect with the AuDHMe™ mission? <span aria-hidden="true">*</span></label>
-              <textarea id="ambassador-why" name="why" rows="5" maxlength="2000" required aria-describedby="ambassador-why-help ambassador-why-error"></textarea>
-              <p class="ambassador-field-help" id="ambassador-why-help">Write as much or as little as feels manageable. There is no minimum word count.</p>
-              <p class="ambassador-field-error" id="ambassador-why-error" aria-live="polite"></p>
-            </div>
-            <fieldset class="ambassador-field ambassador-field-wide ambassador-checkboxes">
-              <legend>Optional ways you might enjoy getting involved <span class="ambassador-optional">(optional)</span></legend>
-              <label><input type="checkbox" name="interests" value="referral-sharing"> Passive referral sharing</label>
-              <label><input type="checkbox" name="interests" value="beta-testing"> Beta testing and feedback</label>
-              <label><input type="checkbox" name="interests" value="community-building"> Community building</label>
-              <label><input type="checkbox" name="interests" value="updates-only"> Just staying updated</label>
-            </fieldset>
-            <div class="ambassador-field ambassador-field-wide">
-              <label for="ambassador-link">Social, community or website link <span class="ambassador-optional">(optional, creators and non-creators welcome)</span></label>
-              <input id="ambassador-link" name="link" type="url" maxlength="500" autocomplete="url" aria-describedby="ambassador-link-error">
-              <p class="ambassador-field-error" id="ambassador-link-error" aria-live="polite"></p>
-            </div>
-          </div>
+          </section>
           <p class="ambassador-submit-reassurance">There are no quotas or posting obligations. Take part at an energy-led pace, and onboarding can stay written and asynchronous.</p>
           <button id="ambassador-submit" class="calm-primary-button" type="submit">Send application</button>
           <p id="ambassador-form-status" class="ambassador-form-status" role="status" aria-live="polite" tabindex="-1"></p>
