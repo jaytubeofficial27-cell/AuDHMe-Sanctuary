@@ -1,0 +1,11 @@
+functions/
+firebase.json
+firebase.test.json
+.firebaserc
+firestore.rules
+storage.rules
+storage-cors.json
+BACKEND_SETUP.md
+CHANGELOG.md
+PREVIEW_README.md
+.assetsignore
