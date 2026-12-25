@@ -1,0 +1,224 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedInAs(userId) {
+      return request.auth != null && request.auth.uid == userId;
+    }
+    function ambassadorStaff() {
+      return request.auth != null
+        && request.auth.token.keys().hasAny(['role'])
+        && request.auth.token.role in ['owner', 'admin', 'moderator'];
+    }
+    function validAmbassadorApplication() {
+      let application = request.resource.data;
+      return application.keys().hasAll([
+          'name', 'email', 'discord', 'tier', 'why',
+          'communication', 'interests', 'link', 'createdAt'
+        ])
+        && application.keys().hasOnly([
+          'name', 'email', 'discord', 'tier', 'why',
+          'communication', 'interests', 'link', 'createdAt'
+        ])
+        && application.name is string && application.name.size() > 0 && application.name.size() <= 100
+        && application.email is string && application.email.size() > 0 && application.email.size() <= 254
+        && application.discord is string && application.discord.size() <= 100
+        && application.tier is string
+        && application.tier in ['community', 'founding', 'unsure']
+        && application.why is string && application.why.size() > 0 && application.why.size() <= 2000
+        && application.communication is string
+        && application.communication in ['written-email', 'discord-text', 'async-messages', 'written-check-ins']
+        && application.interests is list && application.interests.size() <= 4
+        && application.interests.hasOnly(['referral-sharing', 'beta-testing', 'community-building', 'updates-only'])
+        && application.link is string && application.link.size() <= 500
+        && application.createdAt == request.time;
+    }
+    function expectedAuthorName(uid) {
+      let user = get(/databases/$(database)/documents/users/$(uid)).data;
+      return (user.keys().hasAny(['displayName']) && user.displayName is string && user.displayName.size() > 0)
+        ? user.displayName : user.username;
+    }
+
+    match /users/{userId}/notifications/{itemId} {
+      allow read: if signedInAs(userId);
+      allow write: if false;
+    }
+
+    match /staffRoles/{userId} {
+      allow get: if signedInAs(userId);
+      allow list, write: if false;
+    }
+
+    match /siteSettings/{settingId} {
+      allow get: if settingId == 'atmosphere';
+      allow list, write: if false;
+    }
+
+    match /ambassadorApplications/{applicationId} {
+      allow get, list: if ambassadorStaff();
+      allow create: if validAmbassadorApplication();
+      allow update, delete: if ambassadorStaff();
+    }
+
+    match /galleryModeration/{userId} {
+      allow read, write: if false;
+      match /items/{itemId} {
+        allow read, write: if false;
+      }
+    }
+
+    function validStatuses(data) {
+      return !data.keys().hasAny(['liveStatuses']) || (data.liveStatuses is list
+        && data.liveStatuses.size() <= 52
+        && data.liveStatuses.hasOnly([
+          'NC-01', 'NC-02', 'NC-10', 'NC-11', 'NC-12', 'NC-13', 'NC-14', 'NC-15', 'NC-16', 'NC-17', 'NC-18', 'NC-19',
+          'NC-20', 'NC-21', 'NC-22', 'NC-23', 'NC-24', 'NC-25', 'NC-26', 'NC-27',
+          'NC-30', 'NC-31', 'NC-32', 'NC-33', 'NC-34', 'NC-35', 'NC-36', 'NC-37',
+          'NC-40', 'NC-41', 'NC-42', 'NC-43', 'NC-44', 'NC-45', 'NC-46', 'NC-47', 'NC-48',
+          'NC-50', 'NC-51', 'NC-52', 'NC-53', 'NC-54', 'NC-55', 'NC-56', 'NC-57', 'NC-58', 'NC-59',
+          'NC-60', 'NC-61', 'NC-62', 'NC-63', 'NC-64'
+        ]));
+    }
+
+    function validProfile(data, userId) {
+      return data.uid == userId
+        && data.username is string && data.username.size() <= 40
+        && data.bio is string && data.bio.size() <= 150
+        && data.neurotypes is list && data.neurotypes.size() <= 15
+        && (!data.keys().hasAny(['interestMedia']) || (data.interestMedia is list && data.interestMedia.size() <= 12))
+        && (!data.keys().hasAny(['communityVisible']) || data.communityVisible is bool)
+        && (!data.keys().hasAny(['displayName']) || data.displayName == null
+          || (data.displayName is string && data.displayName.size() <= 40))
+        && data.links is list && data.links.size() <= 6 && validStatuses(data)
+        && (!data.keys().hasAny(['avatar']) || data.avatar == null
+          || (data.avatar is string && data.avatar.size() <= 340000));
+    }
+
+    match /users/{userId} {
+      // Owners always have access; other signed-in members can query only explicit opt-ins.
+      allow read: if signedInAs(userId);
+      allow create: if signedInAs(userId)
+        && request.resource.data.keys().hasOnly([
+          'uid', 'username', 'avatar', 'bio', 'neurotypes', 'links', 'lastUsernameChange', 'updatedAt', 'interestMedia', 'communityVisible', 'liveStatuses', 'displayName'
+        ])
+        && validProfile(request.resource.data, userId);
+      allow update: if signedInAs(userId)
+        && validProfile(request.resource.data, userId)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'username', 'avatar', 'bio', 'neurotypes', 'links', 'lastUsernameChange', 'updatedAt', 'interestMedia', 'communityVisible', 'liveStatuses', 'displayName'
+        ]);
+      allow delete: if false;
+    }
+
+    match /communityProfiles/{userId} {
+      // This projection contains only fields the member chose to share.
+      allow get: if request.auth != null && !exists(/databases/$(database)/documents/galleryModeration/$(userId)) && resource.data.profileVisible == true
+        && get(/databases/$(database)/documents/users/$(userId)).data.communityVisible == true;
+      allow list: if false;
+      allow create, update: if signedInAs(userId)
+        && request.resource.data.uid == userId
+        && request.resource.data.visible == true
+        && request.resource.data.profileVisible is bool
+        && request.resource.data.username is string
+        && request.resource.data.username.size() <= 40
+        && request.resource.data.interestMedia is list
+        && request.resource.data.interestMedia.size() <= 12
+        && validStatuses(request.resource.data)
+        && request.resource.data.keys().hasOnly([
+          'uid', 'visible', 'profileVisible', 'username', 'avatar', 'bio',
+          'neurotypes', 'links', 'interestMedia', 'sharedPostIds', 'updatedAt', 'liveStatuses', 'displayName'
+        ]);
+      allow delete: if signedInAs(userId);
+    }
+
+    match /galleryEngagement/{ownerId}/posts/{postId} {
+      function isSharedPost() {
+        return request.auth != null
+          && !exists(/databases/$(database)/documents/galleryModeration/$(ownerId))
+          && get(/databases/$(database)/documents/users/$(ownerId)).data.communityVisible == true
+          && exists(/databases/$(database)/documents/communityProfiles/$(ownerId))
+          && get(/databases/$(database)/documents/communityProfiles/$(ownerId)).data.profileVisible == true
+          && get(/databases/$(database)/documents/communityProfiles/$(ownerId)).data.keys().hasAll(['sharedPostIds'])
+          && get(/databases/$(database)/documents/communityProfiles/$(ownerId)).data.sharedPostIds is map
+          && get(/databases/$(database)/documents/communityProfiles/$(ownerId)).data.sharedPostIds.keys().hasAny([postId]);
+      }
+
+      // View records are accessed only by the authenticated callable functions.
+      match /views/{viewerId} {
+        allow read, write: if false;
+      }
+
+      match /likes/{userId} {
+        allow read: if isSharedPost() || signedInAs(ownerId);
+        allow create: if isSharedPost() && signedInAs(userId)
+          && request.resource.data.keys().hasOnly(['uid'])
+          && request.resource.data.uid == userId;
+        allow delete: if signedInAs(userId) || signedInAs(ownerId);
+        allow update: if false;
+      }
+
+      match /comments/{commentId} {
+        allow read: if isSharedPost() || signedInAs(ownerId);
+        allow create: if isSharedPost()
+          && request.resource.data.keys().hasOnly(['uid', 'authorName', 'text', 'createdAt', 'replyTo', 'replyToName'])
+          && request.resource.data.uid == request.auth.uid
+          && request.resource.data.authorName is string
+          && request.resource.data.authorName == expectedAuthorName(request.auth.uid)
+          && request.resource.data.text is string
+          && request.resource.data.text.size() > 0 && request.resource.data.text.size() <= 500
+          && request.resource.data.createdAt == request.time
+          && ((!request.resource.data.keys().hasAny(['replyTo', 'replyToName']))
+            || (request.resource.data.keys().hasAll(['replyTo', 'replyToName'])
+              && request.resource.data.replyTo is string
+              && request.resource.data.replyToName is string
+              && exists(/databases/$(database)/documents/galleryEngagement/$(ownerId)/posts/$(postId)/comments/$(request.resource.data.replyTo))
+              && request.resource.data.replyToName == get(/databases/$(database)/documents/galleryEngagement/$(ownerId)/posts/$(postId)/comments/$(request.resource.data.replyTo)).data.authorName));
+        allow delete: if request.auth != null
+          && (request.auth.uid == resource.data.uid || request.auth.uid == ownerId);
+        allow update: if isSharedPost() && signedInAs(resource.data.uid)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['text'])
+          && request.resource.data.text is string
+          && request.resource.data.text.size() > 0 && request.resource.data.text.size() <= 500;
+        match /likes/{likerId} {
+          allow read: if isSharedPost() || signedInAs(ownerId);
+          allow create: if isSharedPost() && signedInAs(likerId)
+            && request.resource.data.keys().hasOnly(['uid'])
+            && request.resource.data.uid == likerId;
+          allow delete: if signedInAs(likerId) || signedInAs(ownerId);
+          allow update: if false;
+        }
+      }
+    }
+    match /confessionAuthors/{confessionId} {
+      // Private author linkage; accessible only through callable functions.
+      allow read, write: if false;
+    }
+    match /confessions/{confessionId} {
+      allow read: if request.auth != null && resource.data.status == 'visible';
+      allow create, update, delete: if false;
+      match /supports/{uid} {
+        allow read: if request.auth != null && get(/databases/$(database)/documents/confessions/$(confessionId)).data.status == 'visible';
+        allow create: if signedInAs(uid)
+          && request.resource.data.keys().hasOnly(['uid'])
+          && request.resource.data.uid == uid;
+        allow delete: if signedInAs(uid);
+        allow update: if false;
+      }
+      match /comments/{commentId} {
+        allow read: if request.auth != null && get(/databases/$(database)/documents/confessions/$(confessionId)).data.status == 'visible';
+        allow create: if request.auth != null
+          && get(/databases/$(database)/documents/confessions/$(confessionId)).data.status == 'visible'
+          && request.resource.data.keys().hasOnly(['text', 'createdAt'])
+          && request.resource.data.text is string
+          && request.resource.data.text.size() > 0 && request.resource.data.text.size() <= 500
+          && request.resource.data.createdAt == request.time;
+        allow update, delete: if false;
+      }
+    }
+
+    match /orders/{orderId} {
+      allow read: if request.auth != null && resource.data.uid == request.auth.uid;
+      // Orders and payment state are written only by the verified Stripe webhook.
+      allow write: if false;
+    }
+  }
+}

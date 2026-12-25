@@ -159,6 +159,21 @@ var bootScreenActive = false;
     var bootInterval = null;
     var bootPaused = false;
     var groundingDurationMs = 18000;
+    var GROUNDING_BOOT_STORAGE_KEY = 'audhme_grounding_boot_completed_v1';
+
+    function hasCompletedGroundingBoot() {
+      try {
+        return localStorage.getItem(GROUNDING_BOOT_STORAGE_KEY) === '1';
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function rememberGroundingBootComplete() {
+      try {
+        localStorage.setItem(GROUNDING_BOOT_STORAGE_KEY, '1');
+      } catch (e) {}
+    }
 
     function getPersonalizedBootGreeting() {
       var hour = new Date().getHours();
@@ -197,12 +212,20 @@ var bootScreenActive = false;
       if (status) status.textContent = greeting.message;
     }
 
-    function startGroundingBoot() {
+    function startGroundingBoot(forceReplay) {
       var overlay = document.getElementById('os-boot-overlay');
       var fill = document.getElementById('boot-bar-fill');
       var pct = document.getElementById('boot-pct-label');
       var phase = document.getElementById('boot-phase-text');
       if (!overlay) return;
+
+      if (!forceReplay && hasCompletedGroundingBoot()) {
+        if (bootInterval) clearInterval(bootInterval);
+        bootInterval = null;
+        bootScreenActive = false;
+        overlay.classList.add('boot-complete');
+        return;
+      }
 
       bootScreenActive = true;
       applyPersonalizedBootGreeting();
@@ -247,6 +270,8 @@ var bootScreenActive = false;
 
     function dismissBootSequence() {
       if (bootInterval) clearInterval(bootInterval);
+      bootInterval = null;
+      rememberGroundingBootComplete();
       var overlay = document.getElementById('os-boot-overlay');
       playTactileClick(440, 0.08);
       bootScreenActive = false;
@@ -256,7 +281,7 @@ var bootScreenActive = false;
     function replayGroundingBoot() {
       var widget = document.getElementById('audhme-widget-wrapper');
       if (widget) widget.classList.remove('panel-open');
-      startGroundingBoot();
+      startGroundingBoot(true);
     }
 
     var currentPageKey = 'home';
