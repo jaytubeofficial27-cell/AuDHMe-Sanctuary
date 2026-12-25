@@ -23,7 +23,7 @@
   <script src="https://unpkg.com/@phosphor-icons/web"></script>
 
   <link rel="stylesheet" href="css/site.css?v=3">
-  <link rel="stylesheet" href="css/redesign.css?v=105">
+  <link rel="stylesheet" href="css/redesign.css?v=123">
 </head>
 <body class="copy-protection-enabled">
   <canvas id="sanctuary-atmosphere-canvas" aria-hidden="true"></canvas>
@@ -339,47 +339,62 @@
 
         <aside class="festive-postcard" aria-label="A Christmas welcome">
           <div class="festive-postcard-copy">
-            <p class="festive-postcard-label">A Sanctuary Christmas</p>
-            <h2>Make room for a little wonder.</h2>
-            <p>A quiet place to land, whatever this season looks like for you.</p>
+            <p id="festive-postcard-label" class="festive-postcard-label">A Sanctuary Christmas</p>
+            <h2 id="festive-postcard-heading">Make room for a little wonder.</h2>
+            <p id="festive-postcard-message">A quiet place to land, whatever this season looks like for you.</p>
             <aside id="christmas-countdown-banner" class="holiday-countdown-banner" hidden aria-live="polite" aria-atomic="true">
               <span class="holiday-countdown-heading">🎄 A gentle countdown to Christmas 🎄</span>
               <span id="countdown-timer-display" class="holiday-countdown-timer" aria-hidden="true"></span>
               <span id="countdown-message" class="holiday-countdown-message"></span>
             </aside>
           </div>
-          <svg class="festive-window" viewBox="0 0 260 232" aria-hidden="true" focusable="false">
+          <svg class="festive-window" viewBox="0 0 420 330" aria-hidden="true" focusable="false">
             <defs>
               <clipPath id="festive-window-opening">
-                <path d="M48 204 V111 A82 82 0 0 1 212 111 V204 Z"/>
+                <circle cx="250" cy="142" r="44"/>
               </clipPath>
+              <linearGradient id="nativity-sky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#274e82"/>
+                <stop offset="1" stop-color="#b94256"/>
+              </linearGradient>
+              <radialGradient id="nativity-star-glow">
+                <stop offset="0" stop-color="#fff9c9" stop-opacity=".95"/>
+                <stop offset="1" stop-color="#ffd65d" stop-opacity="0"/>
+              </radialGradient>
             </defs>
-            <path d="M35 204 V111 A95 95 0 0 1 225 111 V204 Z" fill="#362c2b" stroke="#d3b784" stroke-width="4"/>
+            <ellipse cx="210" cy="296" rx="191" ry="14" fill="#102e2e" fill-opacity=".18"/>
+            <path d="M18 289 Q60 278 105 286 T195 287 T292 283 T402 290 Q355 304 210 306 Q65 304 18 289 Z" fill="#fff3d6" fill-opacity=".82"/>
+            <text x="130" y="268" text-anchor="middle" font-size="220" font-family="Segoe UI Emoji, Apple Color Emoji, Noto Color Emoji, sans-serif">🎄</text>
+            <path d="M26 245h55v43H26z" fill="#cf354c" stroke="#ffe093" stroke-width="3"/>
+            <path d="M49 245h10v43H49zm-23 15h55v8H26z" fill="#ffd974"/>
+            <path d="M51 245q-21-18-21-5 0 10 21 10 21 0 21-10 0-13-21 5z" fill="#ffe69a" stroke="#c9344a" stroke-width="2"/>
+            <path d="M163 256h56v32h-56z" fill="#f5b638" stroke="#fff0a1" stroke-width="3"/>
+            <path d="M186 256h10v32h-10zm-23 12h56v7h-56z" fill="#e34751"/>
+            <path d="M191 256q-17-14-17-4 0 8 17 8 17 0 17-8 0-10-17 4z" fill="#fff0a1" stroke="#b62d43" stroke-width="2"/>
+            <path d="M158 151 C187 143 219 102 248 91" fill="none" stroke="#fff0bc" stroke-width="7" stroke-linecap="round"/>
+            <path d="M158 151 C187 143 219 102 248 91" fill="none" stroke="#dcb95d" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M159 145 C151 148 152 157 158 160 C164 162 168 157 164 153" fill="none" stroke="#f4d67e" stroke-width="3" stroke-linecap="round"/>
+            <path d="M250 88v10" stroke="#f4d67e" stroke-width="4" stroke-linecap="round"/>
+            <path d="M239 94h22l-3 10h-16z" fill="#e8b83f" stroke="#fff0a1" stroke-width="2"/>
+            <circle cx="250" cy="142" r="52" fill="#9b3348" stroke="#ffe08c" stroke-width="7"/>
+            <circle cx="250" cy="142" r="45" fill="url(#nativity-sky)" stroke="#fff0b0" stroke-width="3"/>
             <g clip-path="url(#festive-window-opening)">
-              <rect x="48" y="25" width="164" height="179" fill="#ad8974"/>
-              <rect x="48" y="176" width="164" height="28" fill="#745446"/>
-              <path d="M48 175 H212" stroke="#d0aa86" stroke-width="3"/>
-              <rect x="65" y="103" width="78" height="73" rx="2" fill="#e2c8a9"/>
-              <rect x="77" y="118" width="54" height="58" rx="2" fill="#694940"/>
-              <path d="M84 176 V146 A20 20 0 0 1 124 146 V176 Z" fill="#302b2a"/>
-              <path d="M91 174 Q88 163 99 154 Q98 162 106 164 Q109 159 109 155 Q119 165 116 174 Z" fill="#d28b50"/>
-              <path d="M98 174 Q96 167 104 163 Q104 168 109 169 Q111 166 111 164 Q116 170 113 174 Z" fill="#f3d09a"/>
-              <rect x="60" y="98" width="88" height="8" rx="2" fill="#f0d7b6"/>
-              <path d="M64 101 Q76 111 88 102 Q100 111 112 102 Q126 111 144 101" fill="none" stroke="#4e7056" stroke-width="5" stroke-linecap="round"/>
-              <circle cx="78" cy="106" r="2.5" fill="#d7a45e"/><circle cx="101" cy="106" r="2.5" fill="#c56b5d"/><circle cx="127" cy="106" r="2.5" fill="#d7a45e"/>
-              <path d="M72 106 V121 Q72 127 78 127 Q84 127 84 121 H78 V106 Z M120 106 V121 Q120 127 126 127 Q132 127 132 121 H126 V106 Z" fill="#9d4f4a" stroke="#efd6b0" stroke-width="2"/>
-              <circle cx="104" cy="70" r="18" fill="none" stroke="#52725a" stroke-width="7"/>
-              <circle cx="93" cy="60" r="2" fill="#d9b36f"/><circle cx="115" cy="61" r="2" fill="#c36d5f"/><circle cx="104" cy="85" r="2" fill="#d9b36f"/>
-              <path d="M98 87 L104 83 L110 87 L108 92 L104 89 L100 92 Z" fill="#a9544d"/>
-              <path d="M204 52 L181 92 H189 L172 120 H181 L160 152 H171 L151 181 H240 V52 Z" fill="#496d53" stroke="#789477" stroke-width="2" stroke-linejoin="round"/>
-              <path d="M190 103 Q203 111 222 103 M180 133 Q200 143 224 132 M170 163 Q196 174 226 161" fill="none" stroke="#d9ba80" stroke-width="2"/>
-              <circle cx="199" cy="91" r="3" fill="#e7c982"/><circle cx="188" cy="119" r="3" fill="#c97768"/><circle cx="205" cy="128" r="3" fill="#e7c982"/><circle cx="181" cy="150" r="3" fill="#e7c982"/><circle cx="200" cy="157" r="3" fill="#c97768"/>
-              <rect x="167" y="179" width="21" height="18" rx="1" fill="#a85750"/><path d="M177.5 179 V197 M167 185 H188" stroke="#e5c595" stroke-width="2"/>
-              <rect x="190" y="184" width="19" height="13" rx="1" fill="#d5b57e"/><path d="M199.5 184 V197 M190 189 H209" stroke="#9e6154" stroke-width="2"/>
+              <g transform="translate(2 43) scale(.75)">
+                <circle cx="331" cy="94" r="30" fill="url(#nativity-star-glow)"/>
+                <path d="M331 70l6 17 18-6-11 14 13 12-19-4-7 19-7-19-19 4 13-12-11-14 18 6z" fill="#fff1a0" stroke="#fffbe0" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M271 153l60-47 60 47h-17l-43-33-43 33z" fill="#512e3c" stroke="#edbf60" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M289 151h84v37h-84z" fill="#66403c"/>
+                <path d="M306 185v-17q0-19 15-20 14 1 14 20v17z" fill="#42659a"/>
+                <circle cx="321" cy="156" r="7" fill="#f1c398"/>
+                <path d="M340 185v-25q0-11 11-12 12 1 12 13v24z" fill="#a95842"/>
+                <circle cx="351" cy="154" r="7" fill="#e2ad7f"/>
+                <path d="M320 181q11-9 22 0l4 11h-30z" fill="#fff0c4"/>
+                <circle cx="331" cy="174" r="6" fill="#e7b58d"/>
+                <path d="M276 188q55-12 110 0v17H276z" fill="#e6b878"/>
+              </g>
             </g>
-            <path d="M48 204 V111 A82 82 0 0 1 212 111 V204 Z" fill="none" stroke="#efd7b0" stroke-width="3"/>
-            <path d="M130 17 V204 M48 125 H212" fill="none" stroke="#d3b784" stroke-width="5"/>
-            <path d="M25 206 H235" stroke="#d3b784" stroke-width="6" stroke-linecap="round"/>
+            <circle cx="342" cy="92" r="3" fill="#fff4c0"/><circle cx="383" cy="106" r="3" fill="#fff4c0"/>
+            <path d="M64 51l4 9 10 1-8 6 2 10-8-5-8 5 2-10-8-6 10-1zM203 62l4 9 10 1-8 6 2 10-8-5-8 5 2-10-8-6 10-1zM234 245l4 9 10 1-8 6 2 10-8-5-8 5 2-10-8-6 10-1z" fill="#fff0a1"/>
           </svg>
         </aside>
         <section class="orbital-card core-gateway-node" aria-labelledby="home-title">
@@ -2466,7 +2481,7 @@
     </div>
   </footer>
 
-  <script src="js/app.js?v=81"></script>
+  <script src="js/app.js?v=89"></script>
   <script src="js/ambassadors.js?v=5"></script>
 </body>
 </html>

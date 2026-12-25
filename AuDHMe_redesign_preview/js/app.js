@@ -2875,10 +2875,20 @@ var bootScreenActive = false;
     function updateChristmasCountdown() {
       var banner = document.getElementById('christmas-countdown-banner');
       if (!banner) return;
+      var postcard = banner.closest('.festive-postcard');
+      var postcardCopy = postcard && postcard.querySelector('.festive-postcard-copy');
+      var postcardLabel = document.getElementById('festive-postcard-label');
+      var postcardHeading = document.getElementById('festive-postcard-heading');
+      var postcardMessage = document.getElementById('festive-postcard-message');
+      if (postcardCopy && banner.parentElement !== postcardCopy) postcardCopy.appendChild(banner);
       var christmasThemeActive = document.body.getAttribute('data-holiday') === 'christmas';
       if (!christmasThemeActive) {
         banner.hidden = true;
+        if (postcard) postcard.classList.remove('xmas-celebration-active');
         banner.classList.remove('xmas-celebration');
+        if (postcardLabel) postcardLabel.textContent = 'A Sanctuary Christmas';
+        if (postcardHeading) postcardHeading.textContent = 'Make room for a little wonder.';
+        if (postcardMessage) postcardMessage.textContent = 'A quiet place to land, whatever this season looks like for you.';
         xmasLastPhase = null;
         return;
       }
@@ -2886,12 +2896,17 @@ var bootScreenActive = false;
       var phase = getChristmasPhase(now);
       if (phase === 'hidden') {
         banner.hidden = true;
+        if (postcard) postcard.classList.remove('xmas-celebration-active');
         banner.classList.remove('xmas-celebration');
+        if (postcardLabel) postcardLabel.textContent = 'A Sanctuary Christmas';
+        if (postcardHeading) postcardHeading.textContent = 'Make room for a little wonder.';
+        if (postcardMessage) postcardMessage.textContent = 'A quiet place to land, whatever this season looks like for you.';
         xmasLastPhase = phase;
         return;
       }
 
       banner.hidden = false;
+      if (postcard) postcard.classList.toggle('xmas-celebration-active', phase === 'celebration');
       var timerEl = document.getElementById('countdown-timer-display');
       var msgEl = document.getElementById('countdown-message');
       var headingEl = banner.querySelector('.holiday-countdown-heading');
@@ -2899,14 +2914,20 @@ var bootScreenActive = false;
       if (phase !== xmasLastPhase) {
         if (phase === 'countdown') {
           banner.classList.remove('xmas-celebration');
+          if (postcardLabel) postcardLabel.textContent = 'A Sanctuary Christmas';
+          if (postcardHeading) postcardHeading.textContent = 'Make room for a little wonder.';
+          if (postcardMessage) postcardMessage.textContent = 'A quiet place to land, whatever this season looks like for you.';
           if (headingEl) headingEl.textContent = '🎄 A gentle countdown to Christmas 🎄';
           if (timerEl) timerEl.style.display = '';
           if (msgEl) msgEl.textContent = 'The Sanctuary is wrapping itself in light.';
         } else if (phase === 'celebration') {
           banner.classList.add('xmas-celebration');
-          if (headingEl) headingEl.textContent = 'Merry Christmas from the AuDHMe Sanctuary';
+          if (postcardLabel) postcardLabel.textContent = "It's Christmas! Let's celebrate!";
+          if (postcardHeading) postcardHeading.textContent = 'Merry Christmas!';
+          if (postcardMessage) postcardMessage.textContent = 'The tree is sparkling, the lights are twinkling, and the presents are ready! Wishing you a day full of laughter, cosy moments, and Christmas magic, however you celebrate.';
+          if (headingEl) headingEl.textContent = 'Merry Christmas!';
           if (timerEl) timerEl.style.display = 'none';
-          if (msgEl) msgEl.textContent = 'Warmth, rest, and joy to you today - however you celebrate.';
+          if (msgEl) msgEl.textContent = 'The tree is sparkling, the lights are twinkling, and the presents are ready! Wishing you a day full of laughter, cosy moments, and Christmas magic, however you celebrate.';
         }
         xmasLastPhase = phase;
       }

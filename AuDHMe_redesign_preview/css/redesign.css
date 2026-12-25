@@ -3223,21 +3223,16 @@ body.site-adapt-motion #atmo-visual-overlay {
 
 /* Celebration phase (Dec 25 00:00 -> Dec 26 00:00) */
 .holiday-countdown-banner.xmas-celebration {
-  background: linear-gradient(120deg, rgba(30, 72, 54, 0.94), rgba(92, 34, 38, 0.92) 55%, rgba(80, 62, 24, 0.94));
-  border-color: rgba(240, 201, 106, 0.7);
-}
-.holiday-countdown-banner.xmas-celebration .holiday-countdown-heading {
-  color: #ffe9a8;
-  font-size: clamp(15px, 1.9vw, 19px);
-}
-@media (prefers-reduced-motion: no-preference) {
-  .holiday-countdown-banner.xmas-celebration {
-    animation: xmasCelebrationGlow 3.2s ease-in-out infinite;
-  }
-  @keyframes xmasCelebrationGlow {
-    0%, 100% { box-shadow: 0 6px 24px rgba(0,0,0,0.35), 0 0 0 rgba(240,201,106,0); }
-    50% { box-shadow: 0 6px 24px rgba(0,0,0,0.35), 0 0 28px rgba(240,201,106,0.25); }
-  }
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
 }
 
 /* Calm it down for low-stim / reduced motion */
@@ -4007,6 +4002,17 @@ body[data-holiday="bonfire"] #embed07 .flip-card-back {
   .site-footer-bottom { margin-top: 12px; padding-top: 10px; gap: 2px; font-size: .7rem; padding-bottom: 52px; }
   .site-footer-bottom p:last-child { display: none; }
 }
+@media (max-width: 1100px) {
+  body[data-holiday="christmas"] .festive-postcard.xmas-celebration-active {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 18px;
+  }
+  body[data-holiday="christmas"] .festive-postcard.xmas-celebration-active .festive-window {
+    width: min(320px, 85%);
+    justify-self: center;
+  }
+}
+
 @media (max-width: 480px) {
   .site-footer-links { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
   .site-footer-links a { min-height: 30px; }
@@ -4698,6 +4704,88 @@ body:is(.low-input-active,.low-stim-active,.site-adapt-calm) #pane-store .store-
   }
   .festive-window { display: block; width: 100%; height: auto; }
 
+  body[data-holiday="christmas"] .festive-postcard.xmas-celebration-active {
+    position: relative;
+    overflow: hidden;
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 390px);
+    gap: clamp(20px, 3vw, 36px);
+    padding-top: clamp(26px, 3vw, 42px);
+    border: 4px double #f2cf76;
+    border-radius: 18px;
+    background:
+      radial-gradient(ellipse at 86% 74%, rgba(255, 204, 78, .31), transparent 35%),
+      radial-gradient(ellipse at 7% 90%, rgba(231, 51, 74, .4), transparent 43%),
+      linear-gradient(118deg, #b52f52, #268d58 60%, #168878);
+    box-shadow: 0 18px 52px rgba(0, 0, 0, .4), inset 0 0 0 5px rgba(255, 228, 158, .24);
+  }
+  body[data-holiday="christmas"] .festive-postcard.xmas-celebration-active .festive-postcard-copy,
+  body[data-holiday="christmas"] .festive-postcard.xmas-celebration-active .festive-window {
+    position: relative;
+    z-index: 1;
+  }
+  body[data-holiday="christmas"] .festive-postcard.xmas-celebration-active .festive-window {
+    filter: drop-shadow(0 12px 18px rgba(24, 18, 27, .25));
+  }
+  body[data-holiday="christmas"] .festive-postcard.xmas-celebration-active .festive-postcard-label {
+    display: inline-block;
+    margin: 0 0 16px;
+    padding: 8px 15px;
+    border: 1px solid rgba(255, 232, 168, .8);
+    border-radius: 999px;
+    background: #bb3547;
+    color: #fff0a9;
+    font-size: .88rem;
+    letter-spacing: .12em;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, .22);
+    text-shadow: 0 2px 8px rgba(0, 0, 0, .5);
+  }
+  body[data-holiday="christmas"] .festive-postcard.xmas-celebration-active .festive-postcard-copy > h2 {
+    color: #fff0b0;
+    font-size: clamp(3rem, 6.2vw, 5.2rem) !important;
+    line-height: .98;
+    text-shadow: 0 4px 26px rgba(255, 207, 82, .52), 0 3px 5px rgba(0, 0, 0, .45);
+  }
+  body[data-holiday="christmas"] .festive-postcard.xmas-celebration-active .festive-postcard-copy > p:last-of-type {
+    max-width: 58ch;
+    margin-top: 20px;
+    color: #fff6e5;
+    font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+    line-height: 1.6;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, .5);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    body[data-holiday="christmas"]:not(.atmo-paused):not(.low-stim-active):not(.site-adapt-calm):not(.site-adapt-motion) .festive-postcard.xmas-celebration-active {
+      animation: xmasPostcardGlow 4.8s ease-in-out infinite;
+    }
+    body[data-holiday="christmas"]:not(.atmo-paused):not(.low-stim-active):not(.site-adapt-calm):not(.site-adapt-motion) .festive-postcard.xmas-celebration-active .festive-postcard-copy > h2 {
+      animation: xmasGreetingArrival .7s cubic-bezier(.2, .8, .2, 1) both;
+    }
+    @keyframes xmasPostcardGlow {
+      0%, 100% { box-shadow: 0 18px 44px rgba(0, 0, 0, .38), inset 0 0 0 5px rgba(255, 228, 158, .14); }
+      50% { box-shadow: 0 18px 54px rgba(0, 0, 0, .42), 0 0 30px rgba(237, 196, 107, .35), inset 0 0 0 5px rgba(255, 228, 158, .24); }
+    }
+    @keyframes xmasGreetingArrival {
+      from { opacity: 0; transform: translateY(8px) scale(.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+  }
+
+  body.low-stim-active[data-holiday="christmas"] .festive-postcard.xmas-celebration-active,
+  body.site-adapt-calm[data-holiday="christmas"] .festive-postcard.xmas-celebration-active {
+    border-color: rgba(197, 170, 97, .35);
+    background: #302a2b;
+    animation: none !important;
+    box-shadow: none;
+  }
+  body.low-stim-active[data-holiday="christmas"] .festive-postcard.xmas-celebration-active .festive-postcard-copy > h2,
+  body.site-adapt-calm[data-holiday="christmas"] .festive-postcard.xmas-celebration-active .festive-postcard-copy > h2 {
+    color: #f4e9c9;
+    font-size: clamp(1.8rem, 4vw, 2.4rem) !important;
+    text-shadow: none;
+    animation: none !important;
+  }
+
   body[data-holiday="christmas"]:not(.atmo-paused):not(.low-stim-active):not(.low-input-active):not(.site-adapt-calm):not(.site-adapt-motion) .audh-nav-wrapper {
     border-bottom: 3px double #b49571 !important;
     background: #302326 !important;
@@ -4778,6 +4866,20 @@ body:is(.low-input-active,.low-stim-active,.site-adapt-calm) #pane-store .store-
   @media (max-width: 480px) {
     .festive-postcard { grid-template-columns: minmax(0, 1fr) clamp(92px, 28vw, 120px) !important; }
     .festive-postcard-copy > p:last-child { font-size: .88rem; }
+    body[data-holiday="christmas"] .festive-postcard.xmas-celebration-active {
+      grid-template-columns: minmax(0, 1fr) !important;
+      padding-top: 26px;
+    }
+    body[data-holiday="christmas"] .festive-postcard.xmas-celebration-active .festive-window {
+      width: min(250px, 80%);
+      justify-self: center;
+    }
+    body[data-holiday="christmas"] .festive-postcard.xmas-celebration-active .festive-postcard-copy > h2 {
+      font-size: clamp(2.7rem, 12vw, 3.5rem) !important;
+    }
+    body[data-holiday="christmas"] .festive-postcard.xmas-celebration-active .festive-postcard-copy > p:last-of-type {
+      font-size: 1rem;
+    }
   }
 
 /* ===== Mobile nav polish: 44px targets, smooth open/close (reduced-motion respected globally) ===== */
