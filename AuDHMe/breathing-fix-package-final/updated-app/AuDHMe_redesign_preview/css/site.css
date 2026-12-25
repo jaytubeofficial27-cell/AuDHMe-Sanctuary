@@ -115,6 +115,10 @@
     /* ==========================================================================
        1. NEURODIVERGENT GROUNDING BREATH & STIM ENTRY RITUAL
        ========================================================================== */
+    html.grounding-boot-seen #os-boot-overlay {
+      display: none !important;
+    }
+
     #os-boot-overlay {
       position: fixed;
       inset: 0;

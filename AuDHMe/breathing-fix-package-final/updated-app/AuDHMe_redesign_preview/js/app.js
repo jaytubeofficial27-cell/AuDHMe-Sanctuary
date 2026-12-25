@@ -219,6 +219,8 @@ var bootScreenActive = false;
       var phase = document.getElementById('boot-phase-text');
       if (!overlay) return;
 
+      if (forceReplay) document.documentElement.classList.remove('grounding-boot-seen');
+
       if (!forceReplay && hasSeenGroundingBoot()) {
         if (bootInterval) clearInterval(bootInterval);
         bootInterval = null;

@@ -5,6 +5,13 @@
   <link rel="shortcut icon" type="image/png" href="https://cdn.phototourl.com/member/2026-10-18-d6bd8663-e397-4d9a-808d-e9c8e23ae590.png">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+    try {
+      if (localStorage.getItem('audhme_grounding_boot_seen_v1') === '1') {
+        document.documentElement.classList.add('grounding-boot-seen');
+      }
+    } catch (error) {}
+  </script>
   <title>AuDHMe · Neurodivergent Sanctuary &amp; Practical Infrastructure</title>
   <link rel="preload" as="image" href="https://www.image2url.com/r2/default/files/1781708839989-e77e976e-6eeb-41c1-83fa-867dcf360c80.png" fetchpriority="high">
   <script src="https://cdn.tailwindcss.com"></script>
@@ -22,7 +29,7 @@
   <!-- Phosphor Icons for Advocacy & Tool Components -->
   <script src="https://unpkg.com/@phosphor-icons/web"></script>
 
-  <link rel="stylesheet" href="css/site.css?v=3">
+  <link rel="stylesheet" href="css/site.css?v=4">
   <link rel="stylesheet" href="css/redesign.css?v=123">
 </head>
 <body class="copy-protection-enabled">
