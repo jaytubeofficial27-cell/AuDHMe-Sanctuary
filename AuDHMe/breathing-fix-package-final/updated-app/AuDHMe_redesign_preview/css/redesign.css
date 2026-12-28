@@ -5372,3 +5372,166 @@ dialog.site-intro-dialog[open] {
     animation: none !important;
   }
 }
+
+/* Enter-first welcome screen and a complete, non-skippable music introduction. */
+dialog.site-entry-gate[open] {
+  position: fixed;
+  z-index: 2000000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: clamp(22px, 5vw, 56px);
+  overflow: auto;
+  border: 0;
+  background:
+    radial-gradient(ellipse at 50% 32%, rgba(156, 199, 189, .12), transparent 38%),
+    radial-gradient(ellipse at 50% 100%, rgba(203, 182, 120, .07), transparent 48%),
+    #111a19;
+  color: #f2f2e9;
+  text-align: center;
+}
+dialog.site-entry-gate::backdrop { background: #111a19; }
+body.site-entry-locked { overflow: hidden !important; }
+.site-entry-stage {
+  display: grid;
+  justify-items: center;
+  width: min(100%, 760px);
+  gap: 0;
+}
+.site-entry-mark {
+  display: grid;
+  width: clamp(92px, 14vw, 132px);
+  aspect-ratio: 1;
+  place-items: center;
+  margin-bottom: clamp(25px, 5vh, 42px);
+  border: 1px solid rgba(203, 182, 120, .55);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(156, 199, 189, .12), rgba(24, 35, 33, .75) 72%);
+  color: #e5d5a2;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(1.25rem, 3vw, 1.75rem);
+  font-weight: 700;
+  box-shadow: 0 0 0 10px rgba(156, 199, 189, .035), 0 0 0 22px rgba(203, 182, 120, .025);
+}
+.site-entry-eyebrow {
+  margin: 0 0 12px;
+  color: #a8cfc4;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+}
+.site-entry-stage h1 {
+  max-width: 18ch;
+  margin: 0;
+  color: #f1f2ed;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(2.5rem, 6.5vw, 5rem);
+  font-weight: 700;
+  letter-spacing: -.025em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+.site-entry-stage > p:not(.site-entry-eyebrow) {
+  max-width: 48ch;
+  margin: 18px 0 30px;
+  color: #b9c6bf;
+  font-size: clamp(1rem, 1.7vw, 1.15rem);
+  line-height: 1.65;
+}
+.site-entry-button {
+  min-width: 148px;
+  min-height: 54px;
+  padding: 12px 28px;
+  border: 1px solid #d7c58d;
+  border-radius: 999px;
+  background: #d7c58d;
+  color: #182321;
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform .22s ease, background-color .22s ease, box-shadow .22s ease;
+}
+.site-entry-button:hover {
+  transform: translateY(-2px);
+  background: #e6d7aa;
+  box-shadow: 0 8px 28px rgba(215, 197, 141, .16);
+}
+.site-entry-button:focus-visible,
+.site-intro-toggle:focus-visible {
+  outline: 3px solid #a8cfc4;
+  outline-offset: 4px;
+}
+.site-intro-controls {
+  grid-template-columns: auto minmax(180px, 1fr);
+  width: min(100%, 620px);
+  margin-top: clamp(28px, 5vh, 44px);
+}
+#site-intro-progress {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 8px;
+  min-height: 8px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 999px;
+  background: #283832;
+  appearance: none;
+}
+#site-intro-progress::-webkit-progress-bar {
+  border-radius: 999px;
+  background: #283832;
+}
+#site-intro-progress::-webkit-progress-value {
+  border-radius: 999px;
+  background: #a8cfc4;
+}
+#site-intro-progress::-moz-progress-bar {
+  border-radius: 999px;
+  background: #a8cfc4;
+}
+.site-intro-dialog.is-playing .site-intro-orbit-core {
+  animation: site-intro-core-arrive 1.4s cubic-bezier(.2,.7,.2,1) both;
+}
+.site-intro-dialog.is-playing .site-intro-eyebrow {
+  animation: site-intro-copy-arrive .8s ease-out .65s both;
+}
+.site-intro-dialog.is-playing #site-intro-title {
+  animation: site-intro-copy-arrive 1s ease-out 1.05s both;
+}
+.site-intro-dialog.is-playing .site-intro-description {
+  animation: site-intro-copy-arrive .9s ease-out 1.8s both;
+}
+@keyframes site-intro-core-arrive {
+  from { opacity: 0; transform: scale(.76); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes site-intro-copy-arrive {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (max-width: 600px) {
+  .site-entry-stage h1 { font-size: clamp(2.3rem, 11vw, 3.35rem); }
+  .site-intro-controls { grid-template-columns: minmax(0, 1fr); width: min(100%, 460px); }
+  .site-intro-toggle { justify-self: center; min-width: 150px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-entry-button { transition: none; }
+  .site-entry-button:hover { transform: none; }
+  .site-intro-dialog.is-playing .site-intro-orbit-core,
+  .site-intro-dialog.is-playing .site-intro-eyebrow,
+  .site-intro-dialog.is-playing #site-intro-title,
+  .site-intro-dialog.is-playing .site-intro-description {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

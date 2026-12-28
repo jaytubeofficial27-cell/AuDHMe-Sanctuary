@@ -5921,15 +5921,16 @@ var bootScreenActive = false;
 
       applyTransform();
     })();
-
 (function() {
+  var entryGate = document.getElementById('site-entry-gate');
+  var entryButton = document.getElementById('site-entry-button');
   var dialog = document.getElementById('site-intro-dialog');
   var audio = document.getElementById('site-intro-audio');
   var toggle = document.getElementById('site-intro-toggle');
   var progress = document.getElementById('site-intro-progress');
   var timeOutput = document.getElementById('site-intro-time');
   var status = document.getElementById('site-intro-status');
-  if (!dialog || !audio || !toggle || !progress || !timeOutput || !status) return;
+  if (!entryGate || !entryButton || !dialog || !audio || !toggle || !progress || !timeOutput || !status) return;
 
   function formatTime(value) {
     if (!Number.isFinite(value) || value < 0) value = 0;
@@ -5953,20 +5954,28 @@ var bootScreenActive = false;
     var playing = !audio.paused && !audio.ended;
     dialog.classList.toggle('is-playing', playing);
     toggle.textContent = playing ? 'Pause song' : 'Resume song';
-    status.textContent = playing ? 'The AuDHMe song is playing. Pause or skip whenever you need.' : 'Song paused. Resume whenever you are ready.';
+    status.textContent = playing ? 'The AuDHMe song is playing. Pause or resume whenever you need.' : 'Song paused. Resume whenever you are ready.';
     updateIntroProgress();
   }
 
-  window.openSiteIntro = function() {
+  function finishIntro() {
+    audio.pause();
+    dialog.classList.remove('is-playing');
+    if (dialog.open) dialog.close();
+    document.body.classList.remove('site-entry-locked');
+  }
+
+  window.startSiteExperience = function() {
+    if (entryGate.open) entryGate.close();
+    document.body.classList.remove('site-entry-locked');
     if (!dialog.open) dialog.showModal();
-    audio.currentTime = 0;
     status.textContent = 'Starting the AuDHMe song…';
     var playback = audio.play();
     if (playback && typeof playback.catch === 'function') {
       playback.catch(function() {
         dialog.classList.remove('is-playing');
         toggle.textContent = 'Play song';
-        status.textContent = 'Press Play song to start the audio.';
+        status.textContent = 'The song did not start. Press Play song to try again.';
       });
     }
   };
@@ -5976,7 +5985,7 @@ var bootScreenActive = false;
       var playback = audio.play();
       if (playback && typeof playback.catch === 'function') {
         playback.catch(function() {
-          status.textContent = 'Audio could not start. Press Play song to try again.';
+          status.textContent = 'The song could not resume. Press Play song to try again.';
         });
       }
     } else {
@@ -5984,31 +5993,20 @@ var bootScreenActive = false;
     }
   };
 
-  window.closeSiteIntro = function() {
-    audio.pause();
-    audio.currentTime = 0;
-    dialog.classList.remove('is-playing');
-    if (dialog.open) dialog.close();
-    updateIntroProgress();
-  };
-
   audio.addEventListener('play', syncIntroPlayback);
   audio.addEventListener('pause', syncIntroPlayback);
-  audio.addEventListener('ended', window.closeSiteIntro);
+  audio.addEventListener('ended', finishIntro);
   audio.addEventListener('loadedmetadata', updateIntroProgress);
   audio.addEventListener('timeupdate', updateIntroProgress);
-  progress.addEventListener('input', function() {
-    if (Number.isFinite(audio.duration) && audio.duration > 0) {
-      audio.currentTime = (Number(progress.value) / 1000) * audio.duration;
-      updateIntroProgress();
+  entryGate.addEventListener('keydown', function(event) {
+    if (event.key === 'Escape' || event.key === 'Tab') {
+      event.preventDefault();
+      entryButton.focus();
     }
   });
   dialog.addEventListener('cancel', function(event) {
     event.preventDefault();
-    window.closeSiteIntro();
-  });
-  dialog.addEventListener('click', function(event) {
-    if (event.target === dialog) window.closeSiteIntro();
   });
   updateIntroProgress();
+  entryButton.focus();
 })();
