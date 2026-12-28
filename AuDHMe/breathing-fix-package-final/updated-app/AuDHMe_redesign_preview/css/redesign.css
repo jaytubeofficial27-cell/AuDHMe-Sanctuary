@@ -5988,3 +5988,96 @@ body.site-entry-locked { overflow: hidden !important; }
   .auth-member-access-grid strong { font-size: .66rem; }
   .auth-member-access-detail { margin-top: 8px; }
 }
+
+/* Responsive finishing pass: preserve comfortable measure from wide screens to phones. */
+@media (min-width: 761px) and (max-width: 1100px) {
+  :root { --page-gutter: clamp(22px, 3vw, 34px); }
+  .audh-nav { gap: 10px; }
+  .store-detail-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 42px); }
+  .profile-content-grid { grid-template-columns: minmax(0, 1.5fr) minmax(220px, .8fr); gap: 24px; padding: clamp(22px, 3vw, 32px); }
+}
+
+@media (max-width: 760px) {
+  .neuro-pane,
+  #pane-home,
+  #pane-neuroverse,
+  #pane-store,
+  #pane-build,
+  #pane-toolkit,
+  #pane-legal,
+  .petition-master-container,
+  .civic-master-container,
+  .creator-master-container,
+  .encyclopedia-master-container,
+  #profile-page,
+  #directory-view,
+  #confessions-view {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .series-block-container { margin-bottom: clamp(28px, 6vw, 44px) !important; }
+  .series-header-bar { gap: 10px 14px; flex-wrap: wrap; }
+  .series-header-bar > :first-child { min-width: 0; flex: 1 1 220px; }
+  .series-header-bar button { flex: 0 0 auto; }
+  .store-detail-layout { grid-template-columns: minmax(0, 1fr); }
+  .store-product-image { width: min(100%, 440px); min-height: clamp(220px, 62vw, 360px); aspect-ratio: 1 / 1; }
+  .profile-content-grid { grid-template-columns: minmax(0, 1fr); }
+  .profile-toolbar { gap: 12px; }
+  .profile-toolbar-actions { width: 100%; justify-content: flex-start; }
+  .ambassador-hero,
+  .ambassador-application-intro { grid-template-columns: minmax(0, 1fr); }
+  .ambassador-application-intro p:last-child { grid-column: 1; grid-row: auto; }
+  .ambassador-form-grid { grid-template-columns: minmax(0, 1fr); }
+  .ambassador-field-wide, .ambassador-checkboxes { grid-column: 1; }
+}
+
+@media (max-width: 560px) {
+  :root { --page-gutter: 16px; }
+  .audh-nav { gap: 8px; }
+  .audh-logo { flex: 0 1 auto; min-width: 0; }
+  .audh-logo img { max-width: clamp(78px, 21vw, 100px); height: 36px; object-fit: contain; }
+  .nav-actions { flex: 0 0 auto; }
+  .nav-actions #search-icon-btn,
+  .nav-actions button[title="Shopping Basket"] { flex: 0 0 38px; }
+  #user-display { min-width: 0; }
+  .neuroverse-header-container,
+  .store-intro,
+  .petition-header,
+  .civic-header,
+  .creator-header { padding-top: clamp(26px, 8vw, 40px) !important; padding-bottom: 24px !important; }
+  .neuroverse-main-heading,
+  #pane-store .store-intro h1 { font-size: clamp(2rem, 10vw, 3rem) !important; line-height: 1.06 !important; overflow-wrap: anywhere; }
+  .cards-grid,
+  .store-product-grid,
+  .demands-cards-grid,
+  .civic-cards-grid,
+  .backing-grid,
+  .legal-notice-grid,
+  .ambassador-principles-copy,
+  .ambassador-tier-list { grid-template-columns: minmax(0, 1fr) !important; }
+  .store-product-grid { gap: 30px !important; }
+  .store-product-card { min-width: 0; }
+  .site-tour-stage.is-future .site-tour-future { top: 54%; }
+  .site-tour-stage.is-future .site-tour-chapter { top: 78px; }
+  .site-tour-future-card { width: 100%; }
+  .profile-header-meta { align-items: flex-start; flex-direction: column; gap: 8px; }
+  .directory-access-note { max-width: 100%; white-space: normal; }
+  .profile-settings-button,
+  .profile-toolbar .calm-secondary-button { max-width: 100%; }
+  .auth-modal-layout { width: calc(100vw - 20px); max-height: calc(100dvh - 20px); }
+  .auth-modal-card { padding: 18px !important; }
+  .auth-member-access-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 380px) {
+  .audh-nav { padding-inline: 9px; }
+  .audh-logo img { max-width: 74px; }
+  .nav-actions { gap: 4px !important; }
+  .nav-actions #search-icon-btn,
+  .nav-actions button[title="Shopping Basket"] { width: 34px !important; height: 36px !important; }
+  .cluster-headline { font-size: clamp(2rem, 11vw, 2.55rem) !important; }
+  .orbital-card.core-gateway-node { padding-inline: 18px !important; }
+  .profile-content-grid { padding-inline: 14px; }
+  .auth-modal-card { padding: 15px !important; }
+  .auth-member-access-grid { grid-template-columns: minmax(0, 1fr); }
+}
