@@ -346,21 +346,37 @@
     </section>
   </div>
 
-  <dialog id="site-intro-dialog" class="site-intro-dialog" aria-labelledby="site-intro-title" aria-describedby="site-intro-description">
-    <div class="site-intro-stage">
-      <div class="site-intro-orbit" aria-hidden="true">
-        <span class="site-intro-orbit-ring site-intro-orbit-ring-one"></span>
-        <span class="site-intro-orbit-ring site-intro-orbit-ring-two"></span>
-        <span class="site-intro-orbit-core">AuDHMe</span>
-        <span class="site-intro-orbit-star site-intro-orbit-star-one">✦</span>
-        <span class="site-intro-orbit-star site-intro-orbit-star-two">✧</span>
-        <span class="site-intro-orbit-star site-intro-orbit-star-three">✦</span>
-      </div>
-      <p class="site-intro-eyebrow">A welcome in sound</p>
-      <h2 id="site-intro-title">A sanctuary for different ways of thinking.</h2>
-      <p id="site-intro-description" class="site-intro-description">Every mind arrives differently. There is room for yours here.</p>
-
-
+  <dialog id="site-intro-dialog" class="site-intro-dialog" aria-labelledby="site-tour-title" aria-describedby="site-tour-description">
+    <div class="site-intro-stage site-tour-stage">
+      <div class="site-tour-brand" aria-hidden="true"><span class="site-tour-brand-mark">A</span><span>AuDHMe <i>guided welcome</i></span></div>
+      <section class="site-tour-chapter" aria-live="polite" aria-atomic="true">
+        <p class="site-intro-eyebrow" id="site-tour-eyebrow">A place to begin</p>
+        <h2 id="site-tour-title">Welcome to AuDHMe</h2>
+        <p id="site-tour-description">A sanctuary for different ways of thinking.</p>
+      </section>
+      <section class="site-tour-future" aria-label="A glimpse of what is to come">
+        <p class="site-tour-future-kicker">A glimpse of what is to come</p>
+        <div class="site-tour-future-cards">
+          <article class="site-tour-future-card" data-future-card="burnout">
+            <span class="site-tour-future-icon" aria-hidden="true">☁</span>
+            <p class="site-tour-card-label">For the hard days</p>
+            <h3>Burnout kits</h3>
+            <p>Gentle, practical support for recovery at your own pace.</p>
+          </article>
+          <article class="site-tour-future-card" data-future-card="sensory">
+            <span class="site-tour-future-icon" aria-hidden="true">✧</span>
+            <p class="site-tour-card-label">Made around your senses</p>
+            <h3>Sensory kits</h3>
+            <p>Choose a ready-made kit or shape a custom one that fits you.</p>
+          </article>
+          <article class="site-tour-future-card" data-future-card="apps">
+            <span class="site-tour-future-icon" aria-hidden="true">⌘</span>
+            <p class="site-tour-card-label">Digital tools with us in mind</p>
+            <h3>Apps for neurodivergent life</h3>
+            <p>Thoughtful tools, with plenty more still taking shape.</p>
+          </article>
+        </div>
+      </section>
       <audio id="site-intro-audio" preload="none" src="assets/audio/audhme-intro.mp3"></audio>
     </div>
   </dialog>
@@ -2516,7 +2532,7 @@
     </div>
   </footer>
 
-  <script src="js/app.js?v=93"></script>
+  <script src="js/app.js?v=94"></script>
   <script src="js/ambassadors.js?v=5"></script>
 </body>
 </html>

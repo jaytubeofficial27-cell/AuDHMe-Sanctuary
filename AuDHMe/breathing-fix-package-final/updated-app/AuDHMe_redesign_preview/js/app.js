@@ -5926,29 +5926,92 @@ var bootScreenActive = false;
   var entryButton = document.getElementById('site-entry-button');
   var dialog = document.getElementById('site-intro-dialog');
   var audio = document.getElementById('site-intro-audio');
-  if (!entryGate || !entryButton || !dialog || !audio) return;
+  var stage = dialog && dialog.querySelector('.site-tour-stage');
+  var eyebrow = document.getElementById('site-tour-eyebrow');
+  var title = document.getElementById('site-tour-title');
+  var description = document.getElementById('site-tour-description');
+  var futureCards = dialog ? Array.prototype.slice.call(dialog.querySelectorAll('[data-future-card]')) : [];
+  if (!entryGate || !entryButton || !dialog || !audio || !stage || !title || !description) return;
+
+  var chapters = [
+    { at: 0, page: 'home', eyebrow: 'A place to begin', title: 'Welcome to AuDHMe', description: 'A sanctuary for different ways of thinking.' },
+    { at: 22, page: 'neuropedia', eyebrow: 'Find words that fit', title: 'Neuropedia & Neuro-Codes', description: 'Explore shorthand for hard-to-say moments, plus condition and symptom cards built for everyday understanding.' },
+    { at: 49, page: 'neuroverse', eyebrow: 'Connection, at your pace', title: 'The Neuroverse', description: 'Meet the community, discover shared projects, and find ways to take part when it feels right.' },
+    { at: 75, page: 'civic', eyebrow: 'Support in the world around you', title: 'The Neuro-Pass', description: 'Explore practical tools for communicating access needs in everyday spaces.' },
+    { at: 101, page: 'toolkit', eyebrow: 'A little help for right now', title: 'The Support Toolkit', description: 'Find starting points and practical supports for the moments that ask more of you.' },
+    { at: 127, page: 'build', eyebrow: 'Built with care', title: 'The Build Portal', description: 'See how community support can help bring AuDHMe’s physical tools and open resources to life.' },
+    { at: 153, page: 'store', eyebrow: 'Made to take with you', title: 'The Store', description: 'Explore the pieces and resources created to support life beyond the screen.' },
+    { at: 178, page: 'home', future: 'burnout', eyebrow: 'A glimpse of what is to come', title: 'Support for the hard days', description: 'Burnout kits with gentle, practical support for recovery at your own pace.' },
+    { at: 191, page: 'home', future: 'sensory', eyebrow: 'A glimpse of what is to come', title: 'Sensory kits shaped around you', description: 'Premade options and custom kits, so you can choose what feels right for your senses.' },
+    { at: 204, page: 'home', future: 'apps', eyebrow: 'A glimpse of what is to come', title: 'Apps made with neurodivergent lives in mind', description: 'A growing range of thoughtful digital tools, and much more still ahead.' }
+  ];
+  var activeChapter = -1;
+  var animationFrame = 0;
+
+  function showChapter(index) {
+    if (index === activeChapter) return;
+    activeChapter = index;
+    var chapter = chapters[index];
+    if (typeof switchPage === 'function' && (typeof currentPageKey === 'undefined' || currentPageKey !== chapter.page)) {
+      var uiSoundToggle = document.getElementById('chk-ui-sound');
+      var uiSoundWasEnabled = Boolean(uiSoundToggle && uiSoundToggle.checked);
+      if (uiSoundToggle) uiSoundToggle.checked = false;
+      switchPage(chapter.page, false);
+      if (uiSoundToggle) uiSoundToggle.checked = uiSoundWasEnabled;
+    }
+    eyebrow.textContent = chapter.eyebrow;
+    title.textContent = chapter.title;
+    description.textContent = chapter.description;
+    dialog.classList.toggle('is-future', Boolean(chapter.future));
+    stage.classList.toggle('is-future', Boolean(chapter.future));
+    stage.classList.remove('chapter-change');
+    window.requestAnimationFrame(function() { stage.classList.add('chapter-change'); });
+    futureCards.forEach(function(card) {
+      card.classList.toggle('is-featured', Boolean(chapter.future && card.getAttribute('data-future-card') === chapter.future));
+    });
+  }
+
+  function tourFrame() {
+    if (!dialog.open || audio.ended) return;
+    var elapsed = Number.isFinite(audio.currentTime) ? audio.currentTime : 0;
+    var index = 0;
+    for (var i = 1; i < chapters.length; i++) {
+      if (elapsed >= chapters[i].at) index = i;
+      else break;
+    }
+    showChapter(index);
+    animationFrame = window.requestAnimationFrame(tourFrame);
+  }
 
   function finishIntro() {
-    dialog.classList.remove('is-playing');
+    if (animationFrame) window.cancelAnimationFrame(animationFrame);
+    dialog.classList.remove('is-future');
+    stage.classList.remove('is-future', 'chapter-change');
     if (dialog.open) dialog.close();
     document.body.classList.remove('site-entry-locked');
+    if (typeof switchPage === 'function') switchPage('home', false);
+    try { history.replaceState(null, '', '#home'); } catch (error) { window.location.hash = 'home'; }
   }
 
   window.startSiteExperience = function() {
     if (entryGate.open) entryGate.close();
     document.body.classList.remove('site-entry-locked');
     if (!dialog.open) dialog.showModal();
-    dialog.classList.add('is-playing');
+    audio.currentTime = 0;
+    activeChapter = -1;
     var playback = audio.play();
     if (playback && typeof playback.catch === 'function') {
       playback.catch(function() {
-        dialog.classList.remove('is-playing');
+        if (animationFrame) window.cancelAnimationFrame(animationFrame);
+        dialog.classList.remove('is-future');
+        stage.classList.remove('is-future', 'chapter-change');
         if (dialog.open) dialog.close();
         if (!entryGate.open) entryGate.showModal();
         document.body.classList.add('site-entry-locked');
         entryButton.focus();
       });
     }
+    animationFrame = window.requestAnimationFrame(tourFrame);
   };
 
   audio.addEventListener('ended', finishIntro);
@@ -5958,8 +6021,6 @@ var bootScreenActive = false;
       entryButton.focus();
     }
   });
-  dialog.addEventListener('cancel', function(event) {
-    event.preventDefault();
-  });
+  dialog.addEventListener('cancel', function(event) { event.preventDefault(); });
   entryButton.focus();
 })();
