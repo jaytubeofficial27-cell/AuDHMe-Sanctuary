@@ -30,7 +30,7 @@
   <script src="https://unpkg.com/@phosphor-icons/web"></script>
 
   <link rel="stylesheet" href="css/site.css?v=4">
-  <link rel="stylesheet" href="css/redesign.css?v=127">
+  <link rel="stylesheet" href="css/redesign.css?v=128">
 </head>
 <body class="copy-protection-enabled">
   <canvas id="sanctuary-atmosphere-canvas" aria-hidden="true"></canvas>
@@ -337,6 +337,34 @@
     </section>
   </div>
 
+  <dialog id="site-intro-dialog" class="site-intro-dialog" aria-labelledby="site-intro-title" aria-describedby="site-intro-description">
+    <div class="site-intro-stage">
+      <button type="button" class="site-intro-close" onclick="closeSiteIntro()" aria-label="Skip intro and return to the site">Skip intro</button>
+      <div class="site-intro-orbit" aria-hidden="true">
+        <span class="site-intro-orbit-ring site-intro-orbit-ring-one"></span>
+        <span class="site-intro-orbit-ring site-intro-orbit-ring-two"></span>
+        <span class="site-intro-orbit-core">AuDHMe</span>
+        <span class="site-intro-orbit-star site-intro-orbit-star-one">✦</span>
+        <span class="site-intro-orbit-star site-intro-orbit-star-two">✧</span>
+        <span class="site-intro-orbit-star site-intro-orbit-star-three">✦</span>
+      </div>
+      <p class="site-intro-eyebrow">A welcome in sound</p>
+      <h2 id="site-intro-title">A sanctuary for different ways of thinking.</h2>
+      <p id="site-intro-description" class="site-intro-description">The AuDHMe song is playing. Pause or skip whenever you need.</p>
+      <div class="site-intro-controls">
+        <button type="button" id="site-intro-toggle" class="site-intro-toggle" onclick="toggleSiteIntroPlayback()">Pause song</button>
+        <div class="site-intro-progress-wrap">
+          <label class="site-intro-visually-hidden" for="site-intro-progress">Song progress</label>
+          <input id="site-intro-progress" type="range" min="0" max="1000" value="0" step="1">
+          <output id="site-intro-time" for="site-intro-progress">0:00 / 3:40</output>
+        </div>
+        <button type="button" class="site-intro-skip" onclick="closeSiteIntro()">Skip intro</button>
+      </div>
+      <p id="site-intro-status" class="site-intro-status" role="status" aria-live="polite">Starting the AuDHMe song…</p>
+      <audio id="site-intro-audio" preload="none" src="assets/audio/audhme-intro.mp3"></audio>
+    </div>
+  </dialog>
+
   <!-- =========================================================================
         EMBED 03: HOME (Cleaned Gateway)
         ========================================================================= -->
@@ -420,7 +448,7 @@
               Browse Neuro-Code Cards &rarr;
             </button>
           </div>
-          <div class="home-hero-note"><span aria-hidden="true">✳</span> Start anywhere. Take what helps. Leave the rest.</div>
+          <div class="home-hero-note"><span aria-hidden="true">✳</span><span>Start anywhere. Take what helps. Leave the rest.</span><button type="button" class="site-intro-trigger" onclick="openSiteIntro()" aria-haspopup="dialog" aria-controls="site-intro-dialog"><span aria-hidden="true">♫</span> Play the AuDHMe intro</button></div>
         </section>
 
         <section class="hub-destinations" aria-labelledby="home-destinations-title">
@@ -2488,7 +2516,7 @@
     </div>
   </footer>
 
-  <script src="js/app.js?v=90"></script>
+  <script src="js/app.js?v=91"></script>
   <script src="js/ambassadors.js?v=5"></script>
 </body>
 </html>

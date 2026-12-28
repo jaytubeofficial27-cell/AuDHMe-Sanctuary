@@ -5921,3 +5921,94 @@ var bootScreenActive = false;
 
       applyTransform();
     })();
+
+(function() {
+  var dialog = document.getElementById('site-intro-dialog');
+  var audio = document.getElementById('site-intro-audio');
+  var toggle = document.getElementById('site-intro-toggle');
+  var progress = document.getElementById('site-intro-progress');
+  var timeOutput = document.getElementById('site-intro-time');
+  var status = document.getElementById('site-intro-status');
+  if (!dialog || !audio || !toggle || !progress || !timeOutput || !status) return;
+
+  function formatTime(value) {
+    if (!Number.isFinite(value) || value < 0) value = 0;
+    var minutes = Math.floor(value / 60);
+    var seconds = Math.floor(value % 60).toString().padStart(2, '0');
+    return minutes + ':' + seconds;
+  }
+
+  function updateIntroProgress() {
+    var duration = audio.duration;
+    if (Number.isFinite(duration) && duration > 0) {
+      progress.value = String(Math.round((audio.currentTime / duration) * 1000));
+      timeOutput.textContent = formatTime(audio.currentTime) + ' / ' + formatTime(duration);
+    } else {
+      progress.value = '0';
+      timeOutput.textContent = formatTime(audio.currentTime) + ' / 3:40';
+    }
+  }
+
+  function syncIntroPlayback() {
+    var playing = !audio.paused && !audio.ended;
+    dialog.classList.toggle('is-playing', playing);
+    toggle.textContent = playing ? 'Pause song' : 'Resume song';
+    status.textContent = playing ? 'The AuDHMe song is playing. Pause or skip whenever you need.' : 'Song paused. Resume whenever you are ready.';
+    updateIntroProgress();
+  }
+
+  window.openSiteIntro = function() {
+    if (!dialog.open) dialog.showModal();
+    audio.currentTime = 0;
+    status.textContent = 'Starting the AuDHMe song…';
+    var playback = audio.play();
+    if (playback && typeof playback.catch === 'function') {
+      playback.catch(function() {
+        dialog.classList.remove('is-playing');
+        toggle.textContent = 'Play song';
+        status.textContent = 'Press Play song to start the audio.';
+      });
+    }
+  };
+
+  window.toggleSiteIntroPlayback = function() {
+    if (audio.paused) {
+      var playback = audio.play();
+      if (playback && typeof playback.catch === 'function') {
+        playback.catch(function() {
+          status.textContent = 'Audio could not start. Press Play song to try again.';
+        });
+      }
+    } else {
+      audio.pause();
+    }
+  };
+
+  window.closeSiteIntro = function() {
+    audio.pause();
+    audio.currentTime = 0;
+    dialog.classList.remove('is-playing');
+    if (dialog.open) dialog.close();
+    updateIntroProgress();
+  };
+
+  audio.addEventListener('play', syncIntroPlayback);
+  audio.addEventListener('pause', syncIntroPlayback);
+  audio.addEventListener('ended', window.closeSiteIntro);
+  audio.addEventListener('loadedmetadata', updateIntroProgress);
+  audio.addEventListener('timeupdate', updateIntroProgress);
+  progress.addEventListener('input', function() {
+    if (Number.isFinite(audio.duration) && audio.duration > 0) {
+      audio.currentTime = (Number(progress.value) / 1000) * audio.duration;
+      updateIntroProgress();
+    }
+  });
+  dialog.addEventListener('cancel', function(event) {
+    event.preventDefault();
+    window.closeSiteIntro();
+  });
+  dialog.addEventListener('click', function(event) {
+    if (event.target === dialog) window.closeSiteIntro();
+  });
+  updateIntroProgress();
+})();
