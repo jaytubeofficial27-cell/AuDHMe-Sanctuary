@@ -6057,6 +6057,7 @@ var bootScreenActive = false;
       dialog.classList.toggle('is-future', Boolean(chapter.future));
       stage.classList.toggle('is-future', Boolean(chapter.future));
       stage.classList.toggle('is-member-preview', memberPreview);
+      stage.setAttribute('data-member-preview', memberPreview ? chapter.memberView : '');
       stage.classList.remove('chapter-change');
       if (!isFutureCardChange) window.requestAnimationFrame(function() { stage.classList.add('chapter-change'); });
       futureCards.forEach(function(card) {
