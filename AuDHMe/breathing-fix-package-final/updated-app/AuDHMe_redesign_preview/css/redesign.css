@@ -4933,3 +4933,137 @@ body:is(.low-input-active,.low-stim-active,.site-adapt-calm) #pane-store .store-
 .confession-load-more { display: block; margin: 12px auto 0; min-height: 48px; padding: 10px 22px; border: 1px solid rgba(183,190,150,.35); border-radius: 12px; background: #24332f; color: #e9eee9; font-weight: 700; cursor: pointer; }
 .confession-load-more:disabled { opacity: .6; cursor: wait; }
 .confessions-signed-out { padding: 24px; text-align: center; border: 1px dashed rgba(183,190,150,.3); border-radius: 18px; color: #c4cfca; }
+
+/* Shared page rhythm and calmer destination cards. */
+:root {
+  --audhme-shared-surface: var(--card-surface, #17201f);
+  --audhme-shared-line: var(--field-line, rgba(183, 190, 150, .22));
+  --audhme-shared-radius: 18px;
+}
+
+.neuro-pane,
+#profile-page,
+#directory-view,
+#confessions-view,
+#pane-ambassadors.ambassador-main,
+#pane-ambassador-application.ambassador-main {
+  box-sizing: border-box !important;
+  width: min(calc(100% - 40px), 1180px) !important;
+  max-width: 1180px !important;
+}
+
+#pane-ambassadors.ambassador-main,
+#pane-ambassador-application.ambassador-main {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+#pane-home .hub-destination-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: clamp(14px, 2vw, 22px) !important;
+}
+
+#pane-home .orbital-card:not(.core-gateway-node),
+#pane-home .orbital-card:not(.core-gateway-node):nth-child(n) {
+  box-sizing: border-box;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: clamp(20px, 2.5vw, 28px) !important;
+  border: 1px solid var(--audhme-shared-line) !important;
+  border-radius: var(--audhme-shared-radius) !important;
+  background: var(--audhme-shared-surface) !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+#pane-home .orbital-card:not(.core-gateway-node):nth-child(n):hover {
+  border-color: rgba(174, 189, 159, .48) !important;
+  background: #1d2926 !important;
+  transform: translateY(-2px) !important;
+}
+
+#pane-home .orbital-card:not(.core-gateway-node) .cluster-card-title {
+  max-width: 28ch;
+  text-wrap: balance;
+}
+
+#pane-home .orbital-card:not(.core-gateway-node) .cluster-desc {
+  max-width: 62ch;
+  margin-bottom: 0;
+}
+
+#pane-toolkit .neuroverse-main-heading,
+#pane-neuropedia .neuroverse-main-heading,
+#pane-petition .neuroverse-main-heading,
+#pane-civic .neuroverse-main-heading,
+#pane-creator .creator-intro .neuroverse-main-heading,
+#pane-legal .neuroverse-main-heading,
+#pane-neuroverse .nh-head h1,
+#pane-build .portal-main-heading,
+#pane-store .store-intro h1,
+#pane-ambassadors .ambassador-hero h1,
+#pane-ambassador-application .ambassador-application-intro h1,
+#profile-page .profile-display-name,
+#directory-view .directory-header h1,
+#confessions-view .directory-header h1 {
+  font-size: clamp(2.2rem, 4.4vw, 3.75rem) !important;
+  line-height: 1.08 !important;
+  letter-spacing: -.025em !important;
+  text-transform: none !important;
+  text-wrap: balance;
+}
+
+.neuroverse-header-container,
+.store-intro,
+#pane-build .launch-portal-header-container {
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.neuroverse-header-container {
+  margin-bottom: clamp(24px, 4vw, 40px) !important;
+  padding-top: clamp(22px, 4vw, 38px) !important;
+  padding-bottom: clamp(22px, 4vw, 38px) !important;
+}
+
+#pane-petition .neuroverse-header-container > p {
+  max-width: 70ch;
+}
+
+#pane-civic .neuroverse-header-container > p,
+#pane-toolkit .neuroverse-header-container > p,
+#pane-neuropedia .neuroverse-header-container > p,
+#pane-legal .neuroverse-header-container > p {
+  max-width: 70ch;
+}
+
+#pane-build .launch-portal-header-container {
+  border-radius: var(--audhme-shared-radius);
+}
+
+@media (max-width: 760px) {
+  .neuro-pane,
+  #profile-page,
+  #directory-view,
+  #confessions-view,
+  #pane-ambassadors.ambassador-main,
+  #pane-ambassador-application.ambassador-main {
+    width: min(calc(100% - 32px), 1180px) !important;
+  }
+
+  #pane-home .hub-destination-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  #pane-home .orbital-card:not(.core-gateway-node),
+  #pane-home .orbital-card:not(.core-gateway-node):nth-child(n) {
+    padding: 22px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #pane-home .orbital-card:not(.core-gateway-node):nth-child(n):hover {
+    transform: none !important;
+  }
+}
