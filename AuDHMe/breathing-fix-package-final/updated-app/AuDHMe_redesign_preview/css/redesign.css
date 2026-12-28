@@ -5077,3 +5077,50 @@ body:is(.low-input-active,.low-stim-active,.site-adapt-calm) #pane-store .store-
   background-image: none !important;
   box-shadow: none !important;
 }
+
+/* Build support tiers: align all calls to action on one shared baseline. */
+#pane-build .tier-container {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch;
+  justify-content: flex-start !important;
+  gap: 18px;
+  min-height: 270px;
+}
+
+#pane-build .tier-container > div:first-child {
+  flex: 1 1 auto;
+}
+
+#pane-build .tier-header-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 5px;
+  min-height: 54px;
+  margin-bottom: 14px !important;
+}
+
+#pane-build .tier-header-row > :last-child {
+  margin: 0;
+  line-height: 1.2;
+}
+
+#pane-build .tier-container > div:first-child > p {
+  margin: 0;
+  line-height: 1.55;
+}
+
+#pane-build .tier-container > a.action-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  margin-top: auto;
+}
+
+@media (max-width: 760px) {
+  #pane-build .tier-container {
+    min-height: 0;
+  }
+}
