@@ -6025,12 +6025,15 @@ var bootScreenActive = false;
 
   function showChapter(index) {
     if (index === activeChapter) return;
-    activeChapter = index;
     var chapter = chapters[index];
+    var previousChapter = activeChapter >= 0 ? chapters[activeChapter] : null;
+    var isFutureCardChange = Boolean(previousChapter && previousChapter.future && chapter.future);
+    activeChapter = index;
     var transition = dialog.querySelector('.site-tour-transition');
     if (transitionTimer) window.clearTimeout(transitionTimer);
     if (settleTimer) window.clearTimeout(settleTimer);
-    if (transition) transition.classList.add('is-active');
+    if (transition && !isFutureCardChange) transition.classList.add('is-active');
+    if (transition && isFutureCardChange) transition.classList.remove('is-active');
     transitionTimer = window.setTimeout(function() {
       var pageKey = chapter.page || 'neuroverse';
       if (chapter.memberView) {
@@ -6052,14 +6055,16 @@ var bootScreenActive = false;
       dialog.classList.toggle('is-future', Boolean(chapter.future));
       stage.classList.toggle('is-future', Boolean(chapter.future));
       stage.classList.remove('chapter-change');
-      window.requestAnimationFrame(function() { stage.classList.add('chapter-change'); });
+      if (!isFutureCardChange) window.requestAnimationFrame(function() { stage.classList.add('chapter-change'); });
       futureCards.forEach(function(card) {
         card.classList.toggle('is-featured', Boolean(chapter.future && card.getAttribute('data-future-card') === chapter.future));
       });
-      settleTimer = window.setTimeout(function() {
-        if (transition) transition.classList.remove('is-active');
-      }, tourMotionDelay(650));
-    }, tourMotionDelay(900));
+      if (!isFutureCardChange) {
+        settleTimer = window.setTimeout(function() {
+          if (transition) transition.classList.remove('is-active');
+        }, tourMotionDelay(650));
+      }
+    }, isFutureCardChange ? 0 : tourMotionDelay(900));
   }
   function tourFrame() {
     if (!dialog.open || audio.ended) return;
