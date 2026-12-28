@@ -5989,6 +5989,11 @@ body.site-entry-locked { overflow: hidden !important; }
   padding-bottom: 0 !important;
   margin-bottom: 18px !important;
   border-bottom: 0 !important;
+  text-align: center !important;
+}
+.petition-master-container .neuroverse-header-container > p {
+  margin-inline: auto !important;
+  text-align: center !important;
 }
 .petition-master-container .neuroverse-header-container .system-gold-divider {
   margin: 18px 0 0 !important;
