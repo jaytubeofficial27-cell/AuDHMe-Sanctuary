@@ -30,7 +30,7 @@
   <script src="https://unpkg.com/@phosphor-icons/web"></script>
 
   <link rel="stylesheet" href="css/site.css?v=4">
-  <link rel="stylesheet" href="css/redesign.css?v=134">
+  <link rel="stylesheet" href="css/redesign.css?v=135">
 </head>
 <body class="copy-protection-enabled site-entry-locked">
   <dialog id="site-entry-gate" class="site-entry-gate" open aria-labelledby="site-entry-title" aria-describedby="site-entry-description">
@@ -354,6 +354,7 @@
         <p class="site-intro-eyebrow" id="site-tour-eyebrow">A place to begin</p>
         <h2 id="site-tour-title">Welcome to AuDHMe</h2>
         <p id="site-tour-description">A sanctuary for different ways of thinking.</p>
+        <p id="site-tour-access-note" class="site-tour-access-note" aria-live="polite">Members-only area · Sign up or sign in to explore this space.</p>
       </section>
       <section class="site-tour-future" aria-label="A glimpse of what is to come">
         <div class="site-tour-future-cards">
@@ -2245,6 +2246,8 @@
         <button onclick="closeAuthModal()" class="text-slate-400 hover:text-white font-bold">✕</button>
       </div>
 
+      <p class="auth-member-access-note text-xs text-slate-300">Create an account or sign in to access the Community Directory, Confessions, and member profiles.</p>
+
       <div class="space-y-2 flex flex-col items-center">
         <p class="text-xs text-slate-300">New profiles are visible to signed-in members by default, including the name and picture provided by your sign-in method. You can make your profile private at any time.</p>
         <div id="google-signin-button" class="w-full flex justify-center"></div>
@@ -2529,7 +2532,7 @@
     </div>
   </footer>
 
-  <script src="js/app.js?v=99"></script>
+  <script src="js/app.js?v=100"></script>
   <script src="js/ambassadors.js?v=5"></script>
 </body>
 </html>

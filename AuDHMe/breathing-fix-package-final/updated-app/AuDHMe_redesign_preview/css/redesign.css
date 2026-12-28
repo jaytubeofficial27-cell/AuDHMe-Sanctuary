@@ -5645,6 +5645,20 @@ body.site-entry-locked { overflow: hidden !important; }
   font-size: clamp(.97rem, 1.5vw, 1.12rem);
   line-height: 1.6;
 }
+.site-tour-access-note {
+  display: none;
+  max-width: 52ch;
+  margin: 18px auto 0;
+  padding: 9px 15px;
+  border: 1px solid rgba(215, 197, 141, .38);
+  border-radius: 999px;
+  background: rgba(215, 197, 141, .08);
+  color: #e2d5a9;
+  font-size: .78rem;
+  line-height: 1.4;
+  text-align: center;
+}
+.site-tour-stage.is-member-preview .site-tour-access-note { display: inline-block; }
 .site-tour-future { display: none; }
 .site-tour-stage.is-future .site-tour-chapter {
   top: clamp(92px, 15vh, 145px);

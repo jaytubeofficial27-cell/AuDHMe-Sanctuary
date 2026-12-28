@@ -6003,9 +6003,9 @@ var bootScreenActive = false;
     { at: 28, page: 'toolkit', eyebrow: 'Support for right now', title: 'The Support Toolkit', description: 'Find practical starting points and supports for moments that ask more of you.' },
     { at: 42, page: 'build', eyebrow: 'Built with care', title: 'The Build Portal', description: 'See how support helps bring AuDHMe’s physical tools and open resources to life.' },
     { at: 56, page: 'neuroverse', eyebrow: 'Connection, at your pace', title: 'The Neuroverse', description: 'Discover community projects and ways to take part when it feels right.' },
-    { at: 70, memberView: 'profile', eyebrow: 'Your space, your way', title: 'Member Profiles', description: 'A personal place for neurotypes, status, and special-interest galleries, with sharing choices kept in each member’s hands.' },
-    { at: 82, memberView: 'directory', eyebrow: 'Find your community', title: 'Community Directory', description: 'A members-only way to discover people who choose to be visible in the community.' },
-    { at: 94, memberView: 'confessions', eyebrow: 'Share when you are ready', title: 'Confessions', description: 'A community space for sharing experiences with other signed-in members.' },
+    { at: 70, memberView: 'profile', eyebrow: 'Your space, your way', title: 'Member Profiles', description: 'Sign up or sign in to shape a personal space for neurotypes, status, and special-interest galleries, with sharing choices kept in your hands.' },
+    { at: 82, memberView: 'directory', eyebrow: 'Find your community', title: 'Community Directory', description: 'Sign up or sign in to find members who choose to be visible in the Community Directory.' },
+    { at: 94, memberView: 'confessions', eyebrow: 'Share when you are ready', title: 'Confessions', description: 'Sign up or sign in to read and share experiences with other members.' },
     { at: 106, page: 'ambassadors', eyebrow: 'People helping people', title: 'Community Ambassadors', description: 'Meet the volunteer programme and find out how to put yourself forward.' },
     { at: 118, page: 'ambassador-application', eyebrow: 'Take part in your own way', title: 'Become an Ambassador', description: 'See the short application and the ways members can help AuDHMe grow.' },
     { at: 130, page: 'petition', eyebrow: 'Make your voice count', title: 'Advocacy & Petitions', description: 'Explore the campaign and ways to stand alongside the neurodivergent community.' },
@@ -6036,10 +6036,12 @@ var bootScreenActive = false;
     if (transition && isFutureCardChange) transition.classList.remove('is-active');
     transitionTimer = window.setTimeout(function() {
       var pageKey = chapter.page || 'neuroverse';
+      var memberPreview = false;
       if (chapter.memberView) {
         var memberViewShown = typeof window.showSiteTourMemberView === 'function' && window.showSiteTourMemberView(chapter.memberView);
         if (!memberViewShown) {
-          pageKey = 'neuroverse';
+          memberPreview = true;
+          pageKey = 'home';
           if (currentPageKey !== pageKey) switchPage(pageKey, false);
         }
       } else if (typeof switchPage === 'function' && (typeof currentPageKey === 'undefined' || currentPageKey !== pageKey)) {
@@ -6054,6 +6056,7 @@ var bootScreenActive = false;
       description.textContent = chapter.description;
       dialog.classList.toggle('is-future', Boolean(chapter.future));
       stage.classList.toggle('is-future', Boolean(chapter.future));
+      stage.classList.toggle('is-member-preview', memberPreview);
       stage.classList.remove('chapter-change');
       if (!isFutureCardChange) window.requestAnimationFrame(function() { stage.classList.add('chapter-change'); });
       futureCards.forEach(function(card) {
