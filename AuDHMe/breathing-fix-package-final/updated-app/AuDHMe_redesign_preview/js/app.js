@@ -6018,7 +6018,6 @@ var bootScreenActive = false;
   var animationFrame = 0;
   var transitionTimer = 0;
   var settleTimer = 0;
-  var accountSummaryTimer = 0;
   function tourMotionDelay(milliseconds) { return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : milliseconds; }
 
   function showChapter(index) {
@@ -6081,21 +6080,9 @@ var bootScreenActive = false;
   }
 
   function finishIntro() {
-    if (stage.classList.contains('is-account-summary')) return;
     if (animationFrame) window.cancelAnimationFrame(animationFrame);
     if (transitionTimer) window.clearTimeout(transitionTimer);
     if (settleTimer) window.clearTimeout(settleTimer);
-    dialog.classList.remove('is-future');
-    dialog.classList.add('is-account-summary');
-    dialog.setAttribute('aria-labelledby', 'site-tour-account-title');
-    stage.classList.remove('is-future', 'is-member-preview', 'chapter-change');
-    stage.classList.add('is-account-summary');
-    stage.removeAttribute('data-member-preview');
-    accountSummaryTimer = window.setTimeout(finishAccountSummary, 9000);
-  }
-  function finishAccountSummary() {
-    if (accountSummaryTimer) window.clearTimeout(accountSummaryTimer);
-    accountSummaryTimer = 0;
     var transition = dialog.querySelector('.site-tour-transition');
     if (transition) transition.classList.add('is-active');
     transitionTimer = window.setTimeout(function() {

@@ -30,7 +30,7 @@
   <script src="https://unpkg.com/@phosphor-icons/web"></script>
 
   <link rel="stylesheet" href="css/site.css?v=4">
-  <link rel="stylesheet" href="css/redesign.css?v=138">
+  <link rel="stylesheet" href="css/redesign.css?v=139">
 </head>
 <body class="copy-protection-enabled site-entry-locked">
   <dialog id="site-entry-gate" class="site-entry-gate" open aria-labelledby="site-entry-title" aria-describedby="site-entry-description">
@@ -376,17 +376,6 @@
             <p>Thoughtful tools, with plenty more still taking shape.</p>
           </article>
         </div>
-      </section>
-      <section class="site-tour-account-summary" aria-labelledby="site-tour-account-title">
-        <p class="site-tour-account-kicker">YOUR NEXT STEP</p>
-        <h2 id="site-tour-account-title">What your account opens</h2>
-        <p class="site-tour-account-intro">Create an account or sign in to explore the member spaces at your own pace.</p>
-        <div class="site-tour-account-grid">
-          <article><span class="site-tour-account-icon" aria-hidden="true">◉</span><h3>Your member profile</h3><p>Choose your neurotypes and share special-interest photos or videos with the privacy settings you choose.</p></article>
-          <article><span class="site-tour-account-icon" aria-hidden="true">⌕</span><h3>Community Directory</h3><p>Find members who have chosen to be visible in the directory.</p></article>
-          <article><span class="site-tour-account-icon" aria-hidden="true">✎</span><h3>Confessions</h3><p>Read and share experiences with other signed-in members.</p></article>
-        </div>
-        <p class="site-tour-account-note">These spaces stay private to members. You’ll be invited to create an account or sign in next.</p>
       </section>
       <audio id="site-intro-audio" preload="none" src="assets/audio/audhme-intro.mp3"></audio>
     </div>
@@ -2256,7 +2245,15 @@
         <button onclick="closeAuthModal()" class="text-slate-400 hover:text-white font-bold">✕</button>
       </div>
 
-      <p class="auth-member-access-note text-xs text-slate-300">Create an account or sign in to access the Community Directory, Confessions, and member profiles.</p>
+      <section class="auth-member-access" aria-label="Member access includes">
+        <p class="auth-member-access-kicker">ACCOUNT ACCESS</p>
+        <div class="auth-member-access-grid">
+          <div><span aria-hidden="true">◉</span><strong>Member profile</strong></div>
+          <div><span aria-hidden="true">⌕</span><strong>Community Directory</strong></div>
+          <div><span aria-hidden="true">✎</span><strong>Confessions</strong></div>
+        </div>
+        <p class="auth-member-access-detail">Choose your neurotypes and decide which special-interest photos or videos stay private or are shared.</p>
+      </section>
 
       <div class="space-y-2 flex flex-col items-center">
         <p class="text-xs text-slate-300">New profiles are visible to signed-in members by default, including the name and picture provided by your sign-in method. You can make your profile private at any time.</p>
@@ -2542,7 +2539,7 @@
     </div>
   </footer>
 
-  <script src="js/app.js?v=102"></script>
+  <script src="js/app.js?v=103"></script>
   <script src="js/ambassadors.js?v=5"></script>
 </body>
 </html>
