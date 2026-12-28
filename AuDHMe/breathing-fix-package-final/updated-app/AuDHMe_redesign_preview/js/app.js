@@ -3648,7 +3648,7 @@ var bootScreenActive = false;
     let resolveAuthInitialized;
     const authInitialized = new Promise(function(resolve) { resolveAuthInitialized = resolve; });
     const SITE_INTRO_TOUR_KEY = 'audhme_intro_tour_complete_v1';
-    const SITE_ACCOUNT_READY_KEY = 'audhme_account_setup_complete_v1';
+    const SITE_ACCOUNT_READY_KEY = 'audhme_account_setup_complete_v2';
     const SITE_ACCOUNT_PENDING_KEY = 'audhme_intro_account_pending_v1';
     function readSiteEntryFlag(key) {
       try { return localStorage.getItem(key) === '1'; } catch (error) { return false; }
@@ -3695,11 +3695,7 @@ var bootScreenActive = false;
     window.hasCompletedSiteIntroTour = function() { return readSiteEntryFlag(SITE_INTRO_TOUR_KEY); };
     window.isSiteAccountReady = function() {
       if (readSiteEntryFlag(SITE_ACCOUNT_READY_KEY)) return true;
-      if (!siteTourAccountIsPending() && auth.currentUser && currentUser && currentUser.uid === auth.currentUser.uid) {
-        writeSiteEntryFlag(SITE_ACCOUNT_READY_KEY, true);
-        showSiteEntryGate('ready');
-        return true;
-      }
+      if (!siteTourAccountIsPending() && auth.currentUser && currentUser && currentUser.uid === auth.currentUser.uid) return true;
       return false;
     };
     window.beginSiteAccountStep = beginSiteAccountStep;
@@ -3764,11 +3760,6 @@ var bootScreenActive = false;
 
     let authStateVersion = 0;
     auth.onAuthStateChanged(function(user) {
-      if (user && !siteTourAccountIsPending()) {
-        writeSiteEntryFlag(SITE_ACCOUNT_READY_KEY, true);
-        var visibleEntryGate = document.getElementById('site-entry-gate');
-        if (visibleEntryGate && visibleEntryGate.open && window.showSiteEntryGate) window.showSiteEntryGate('ready');
-      }
       closeGalleryViewer();
       closeProfileStatusForNavigation();
       directoryProfiles = null;
