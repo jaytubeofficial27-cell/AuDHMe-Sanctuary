@@ -3944,6 +3944,12 @@ var bootScreenActive = false;
       window.scrollTo({top:0,behavior:'instant'});
     }
 
+    window.showSiteTourMemberView = function(viewName) {
+      if (!auth.currentUser || !currentUser) return false;
+      if (viewName === 'profile' && currentUser.uid !== auth.currentUser.uid) return false;
+      switchView(viewName, false);
+      return true;
+    };
     function renderProfile(profile,isOwner) {
       profile=profile||currentUser; isOwner=isOwner!==false; if(!profile)return;
       closeGalleryViewer();
@@ -5935,42 +5941,67 @@ var bootScreenActive = false;
 
   var chapters = [
     { at: 0, page: 'home', eyebrow: 'A place to begin', title: 'Welcome to AuDHMe', description: 'A sanctuary for different ways of thinking.' },
-    { at: 22, page: 'neuropedia', eyebrow: 'Find words that fit', title: 'Neuropedia & Neuro-Codes', description: 'Explore shorthand for hard-to-say moments, plus condition and symptom cards built for everyday understanding.' },
-    { at: 49, page: 'neuroverse', eyebrow: 'Connection, at your pace', title: 'The Neuroverse', description: 'Meet the community, discover shared projects, and find ways to take part when it feels right.' },
-    { at: 75, page: 'civic', eyebrow: 'Support in the world around you', title: 'The Neuro-Pass', description: 'Explore practical tools for communicating access needs in everyday spaces.' },
-    { at: 101, page: 'toolkit', eyebrow: 'A little help for right now', title: 'The Support Toolkit', description: 'Find starting points and practical supports for the moments that ask more of you.' },
-    { at: 127, page: 'build', eyebrow: 'Built with care', title: 'The Build Portal', description: 'See how community support can help bring AuDHMe’s physical tools and open resources to life.' },
-    { at: 153, page: 'store', eyebrow: 'Made to take with you', title: 'The Store', description: 'Explore the pieces and resources created to support life beyond the screen.' },
-    { at: 178, page: 'home', future: 'burnout', eyebrow: 'A glimpse of what is to come', title: 'Support for the hard days', description: 'Burnout kits with gentle, practical support for recovery at your own pace.' },
-    { at: 191, page: 'home', future: 'sensory', eyebrow: 'A glimpse of what is to come', title: 'Sensory kits shaped around you', description: 'Premade options and custom kits, so you can choose what feels right for your senses.' },
-    { at: 204, page: 'home', future: 'apps', eyebrow: 'A glimpse of what is to come', title: 'Apps made with neurodivergent lives in mind', description: 'A growing range of thoughtful digital tools, and much more still ahead.' }
+    { at: 14, page: 'neuropedia', eyebrow: 'Find words that fit', title: 'Neuropedia & Neuro-Codes', description: 'Explore shorthand for hard-to-say moments, alongside condition and symptom cards built for everyday understanding.' },
+    { at: 28, page: 'toolkit', eyebrow: 'Support for right now', title: 'The Support Toolkit', description: 'Find practical starting points and supports for moments that ask more of you.' },
+    { at: 42, page: 'build', eyebrow: 'Built with care', title: 'The Build Portal', description: 'See how support helps bring AuDHMe’s physical tools and open resources to life.' },
+    { at: 56, page: 'neuroverse', eyebrow: 'Connection, at your pace', title: 'The Neuroverse', description: 'Discover community projects and ways to take part when it feels right.' },
+    { at: 70, memberView: 'profile', eyebrow: 'Your space, your way', title: 'Member Profiles', description: 'A personal place for neurotypes, status, and special-interest galleries, with sharing choices kept in each member’s hands.' },
+    { at: 82, memberView: 'directory', eyebrow: 'Find your community', title: 'Community Directory', description: 'A members-only way to discover people who choose to be visible in the community.' },
+    { at: 94, memberView: 'confessions', eyebrow: 'Share when you are ready', title: 'Confessions', description: 'A community space for sharing experiences with other signed-in members.' },
+    { at: 106, page: 'ambassadors', eyebrow: 'People helping people', title: 'Community Ambassadors', description: 'Meet the volunteer programme and find out how to put yourself forward.' },
+    { at: 118, page: 'ambassador-application', eyebrow: 'Take part in your own way', title: 'Become an Ambassador', description: 'See the short application and the ways members can help AuDHMe grow.' },
+    { at: 130, page: 'petition', eyebrow: 'Make your voice count', title: 'Advocacy & Petitions', description: 'Explore the campaign and ways to stand alongside the neurodivergent community.' },
+    { at: 142, page: 'civic', eyebrow: 'Support in everyday spaces', title: 'Civic & Neuro-Pass', description: 'Explore access tools designed to help communicate needs in the places life takes you.' },
+    { at: 154, page: 'store', eyebrow: 'Resources and comfort', title: 'The Store', description: 'Find resources to purchase alongside comfortable, sensory-friendly merchandise, made with different needs in mind.' },
+    { at: 170, page: 'creator', eyebrow: 'The person behind the project', title: 'About AuDHMe', description: 'Meet the founder and the lived experience behind this growing sanctuary.' },
+    { at: 184, page: 'legal', eyebrow: 'Clear, careful foundations', title: 'Policies & safeguarding', description: 'Find the site’s privacy, terms, safeguarding information, and other important notices.' },
+    { at: 196, page: 'home', future: 'burnout', eyebrow: 'A glimpse of what is to come', title: 'Support for the hard days', description: 'Burnout kits with gentle, practical support for recovery at your own pace.' },
+    { at: 204, page: 'home', future: 'sensory', eyebrow: 'A glimpse of what is to come', title: 'Sensory kits shaped around you', description: 'Premade options and custom kits, so you can choose what feels right for your senses.' },
+    { at: 212, page: 'home', future: 'apps', eyebrow: 'A glimpse of what is to come', title: 'Apps made with neurodivergent lives in mind', description: 'A growing range of thoughtful digital tools, and much more still ahead.' }
   ];
   var activeChapter = -1;
   var animationFrame = 0;
+  var transitionTimer = 0;
+  var settleTimer = 0;
 
   function showChapter(index) {
     if (index === activeChapter) return;
     activeChapter = index;
     var chapter = chapters[index];
-    if (typeof switchPage === 'function' && (typeof currentPageKey === 'undefined' || currentPageKey !== chapter.page)) {
-      var uiSoundToggle = document.getElementById('chk-ui-sound');
-      var uiSoundWasEnabled = Boolean(uiSoundToggle && uiSoundToggle.checked);
-      if (uiSoundToggle) uiSoundToggle.checked = false;
-      switchPage(chapter.page, false);
-      if (uiSoundToggle) uiSoundToggle.checked = uiSoundWasEnabled;
-    }
-    eyebrow.textContent = chapter.eyebrow;
-    title.textContent = chapter.title;
-    description.textContent = chapter.description;
-    dialog.classList.toggle('is-future', Boolean(chapter.future));
-    stage.classList.toggle('is-future', Boolean(chapter.future));
-    stage.classList.remove('chapter-change');
-    window.requestAnimationFrame(function() { stage.classList.add('chapter-change'); });
-    futureCards.forEach(function(card) {
-      card.classList.toggle('is-featured', Boolean(chapter.future && card.getAttribute('data-future-card') === chapter.future));
-    });
+    var transition = dialog.querySelector('.site-tour-transition');
+    if (transitionTimer) window.clearTimeout(transitionTimer);
+    if (settleTimer) window.clearTimeout(settleTimer);
+    if (transition) transition.classList.add('is-active');
+    transitionTimer = window.setTimeout(function() {
+      var pageKey = chapter.page || 'neuroverse';
+      if (chapter.memberView) {
+        var memberViewShown = typeof window.showSiteTourMemberView === 'function' && window.showSiteTourMemberView(chapter.memberView);
+        if (!memberViewShown) {
+          pageKey = 'neuroverse';
+          if (currentPageKey !== pageKey) switchPage(pageKey, false);
+        }
+      } else if (typeof switchPage === 'function' && (typeof currentPageKey === 'undefined' || currentPageKey !== pageKey)) {
+        var uiSoundToggle = document.getElementById('chk-ui-sound');
+        var uiSoundWasEnabled = Boolean(uiSoundToggle && uiSoundToggle.checked);
+        if (uiSoundToggle) uiSoundToggle.checked = false;
+        switchPage(pageKey, false);
+        if (uiSoundToggle) uiSoundToggle.checked = uiSoundWasEnabled;
+      }
+      eyebrow.textContent = chapter.eyebrow;
+      title.textContent = chapter.title;
+      description.textContent = chapter.description;
+      dialog.classList.toggle('is-future', Boolean(chapter.future));
+      stage.classList.toggle('is-future', Boolean(chapter.future));
+      stage.classList.remove('chapter-change');
+      window.requestAnimationFrame(function() { stage.classList.add('chapter-change'); });
+      futureCards.forEach(function(card) {
+        card.classList.toggle('is-featured', Boolean(chapter.future && card.getAttribute('data-future-card') === chapter.future));
+      });
+      settleTimer = window.setTimeout(function() {
+        if (transition) transition.classList.remove('is-active');
+      }, 480);
+    }, 500);
   }
-
   function tourFrame() {
     if (!dialog.open || audio.ended) return;
     var elapsed = Number.isFinite(audio.currentTime) ? audio.currentTime : 0;
@@ -5985,14 +6016,26 @@ var bootScreenActive = false;
 
   function finishIntro() {
     if (animationFrame) window.cancelAnimationFrame(animationFrame);
-    dialog.classList.remove('is-future');
-    stage.classList.remove('is-future', 'chapter-change');
-    if (dialog.open) dialog.close();
-    document.body.classList.remove('site-entry-locked');
-    if (typeof switchPage === 'function') switchPage('home', false);
-    try { history.replaceState(null, '', '#home'); } catch (error) { window.location.hash = 'home'; }
+    if (transitionTimer) window.clearTimeout(transitionTimer);
+    if (settleTimer) window.clearTimeout(settleTimer);
+    var transition = dialog.querySelector('.site-tour-transition');
+    if (transition) transition.classList.add('is-active');
+    window.setTimeout(function() {
+      dialog.classList.remove('is-future');
+      stage.classList.remove('is-future', 'chapter-change');
+      if (typeof switchPage === 'function' && currentPageKey !== 'home') {
+        var uiSoundToggle = document.getElementById('chk-ui-sound');
+        var uiSoundWasEnabled = Boolean(uiSoundToggle && uiSoundToggle.checked);
+        if (uiSoundToggle) uiSoundToggle.checked = false;
+        switchPage('home', false);
+        if (uiSoundToggle) uiSoundToggle.checked = uiSoundWasEnabled;
+      }
+      if (dialog.open) dialog.close();
+      if (transition) transition.classList.remove('is-active');
+      document.body.classList.remove('site-entry-locked');
+      try { history.replaceState(null, '', '#home'); } catch (error) { window.location.hash = 'home'; }
+    }, 500);
   }
-
   window.startSiteExperience = function() {
     if (entryGate.open) entryGate.close();
     document.body.classList.remove('site-entry-locked');
@@ -6003,6 +6046,8 @@ var bootScreenActive = false;
     if (playback && typeof playback.catch === 'function') {
       playback.catch(function() {
         if (animationFrame) window.cancelAnimationFrame(animationFrame);
+        if (transitionTimer) window.clearTimeout(transitionTimer);
+        if (settleTimer) window.clearTimeout(settleTimer);
         dialog.classList.remove('is-future');
         stage.classList.remove('is-future', 'chapter-change');
         if (dialog.open) dialog.close();
