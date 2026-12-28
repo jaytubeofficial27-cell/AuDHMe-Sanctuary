@@ -5660,7 +5660,29 @@ body.site-entry-locked { overflow: hidden !important; }
   text-align: center;
   backdrop-filter: none;
 }
-.site-tour-stage.is-future .site-tour-chapter h2 { margin: 0 auto; }
+.site-tour-stage.is-future .site-tour-chapter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.site-tour-stage.is-future .site-tour-chapter .site-intro-eyebrow {
+  width: 100%;
+  margin: 0 auto 12px;
+  text-align: center;
+}
+.site-tour-stage.is-future .site-tour-chapter h2 {
+  width: 100%;
+  max-width: 22ch;
+  margin: 0 auto;
+  text-align: center;
+}
+.site-tour-stage.is-future .site-tour-chapter > p:last-child {
+  width: 100%;
+  max-width: 62ch;
+  margin: 14px auto 0;
+  text-align: center;
+}
 .site-tour-stage.is-future .site-tour-chapter > p:last-child { margin-right: auto; margin-left: auto; }
 .site-tour-stage.is-future .site-tour-future {
   position: absolute;
@@ -5855,7 +5877,6 @@ body.site-entry-locked { overflow: hidden !important; }
   .site-tour-transition, .site-tour-transition.is-active::before,
   .site-tour-transition.is-active::after, .site-tour-transition.is-active .site-tour-transition-core { animation: none; transition: none; }
   .site-tour-transition.is-active .site-tour-transition-core { opacity: 1; transform: none; }
-}`r`n  .site-tour-transition.is-active .site-tour-transition-core { opacity: 1; transform: none; }
 }
 
 /* Keep the one-time breathing arrival in front of the Enter screen. */
