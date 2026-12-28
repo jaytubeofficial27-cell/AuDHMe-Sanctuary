@@ -30,7 +30,7 @@
   <script src="https://unpkg.com/@phosphor-icons/web"></script>
 
   <link rel="stylesheet" href="css/site.css?v=4">
-  <link rel="stylesheet" href="css/redesign.css?v=139">
+  <link rel="stylesheet" href="css/redesign.css?v=140">
 </head>
 <body class="copy-protection-enabled site-entry-locked">
   <dialog id="site-entry-gate" class="site-entry-gate" open aria-labelledby="site-entry-title" aria-describedby="site-entry-description">
@@ -2239,21 +2239,13 @@
 
   <!-- Sign Up / Sign In Modal -->
   <div id="auth-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
-    <div class="bg-[#292c25] border border-sky-400 rounded-2xl max-w-md w-full p-6 space-y-4 max-h-[90vh] overflow-y-auto">
+    <div class="auth-modal-layout">
+      <div class="auth-modal-card bg-[#292c25] border border-sky-400 rounded-2xl max-w-md w-full p-6 space-y-4 max-h-[90vh] overflow-y-auto">
       <div class="flex justify-between items-center border-b border-slate-800 pb-3">
         <h3 id="auth-modal-title" class="font-bold text-lg text-white">Create Community Account</h3>
         <button onclick="closeAuthModal()" class="text-slate-400 hover:text-white font-bold">✕</button>
       </div>
 
-      <section class="auth-member-access" aria-label="Member access includes">
-        <p class="auth-member-access-kicker">ACCOUNT ACCESS</p>
-        <div class="auth-member-access-grid">
-          <div><span aria-hidden="true">◉</span><strong>Member profile</strong></div>
-          <div><span aria-hidden="true">⌕</span><strong>Community Directory</strong></div>
-          <div><span aria-hidden="true">✎</span><strong>Confessions</strong></div>
-        </div>
-        <p class="auth-member-access-detail">Choose your neurotypes and decide which special-interest photos or videos stay private or are shared.</p>
-      </section>
 
       <div class="space-y-2 flex flex-col items-center">
         <p class="text-xs text-slate-300">New profiles are visible to signed-in members by default, including the name and picture provided by your sign-in method. You can make your profile private at any time.</p>
@@ -2289,6 +2281,16 @@
           Already have an account? Sign in here
         </button>
       </div>
+      </div>
+      <aside class="auth-member-access" aria-label="What you get with an account">
+        <p class="auth-member-access-kicker">WITH AN ACCOUNT</p>
+        <div class="auth-member-access-grid">
+          <div><span aria-hidden="true">◉</span><div><strong>Your member profile</strong><small>Neurotypes and interest galleries</small></div></div>
+          <div><span aria-hidden="true">⌕</span><div><strong>Community Directory</strong><small>Find members who choose visibility</small></div></div>
+          <div><span aria-hidden="true">✎</span><div><strong>Confessions</strong><small>Read and share experiences</small></div></div>
+        </div>
+        <p class="auth-member-access-detail">Choose your neurotypes and decide which special-interest photos or videos stay private or are shared.</p>
+      </aside>
     </div>
   </div>
 
@@ -2539,7 +2541,7 @@
     </div>
   </footer>
 
-  <script src="js/app.js?v=103"></script>
+  <script src="js/app.js?v=104"></script>
   <script src="js/ambassadors.js?v=5"></script>
 </body>
 </html>
