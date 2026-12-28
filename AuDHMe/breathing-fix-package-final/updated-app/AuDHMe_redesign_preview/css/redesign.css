@@ -5067,3 +5067,11 @@ body:is(.low-input-active,.low-stim-active,.site-adapt-calm) #pane-store .store-
     transform: none !important;
   }
 }
+
+/* Build header: remove the technical grid and match the sanctuary surfaces. */
+#pane-build .launch-portal-header-container {
+  border: 1px solid var(--audhme-shared-line) !important;
+  border-left: 3px solid rgba(156, 199, 189, .55) !important;
+  background: linear-gradient(135deg, rgba(156, 199, 189, .07), var(--audhme-shared-surface) 65%) !important;
+  background-image: none !important;
+}
