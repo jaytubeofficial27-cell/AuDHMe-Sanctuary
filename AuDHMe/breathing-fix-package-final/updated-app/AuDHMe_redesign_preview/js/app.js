@@ -212,16 +212,14 @@ var bootScreenActive = false;
       if (status) status.textContent = greeting.message;
     }
 
-    function startGroundingBoot(forceReplay) {
+    function startGroundingBoot() {
       var overlay = document.getElementById('os-boot-overlay');
       var fill = document.getElementById('boot-bar-fill');
       var pct = document.getElementById('boot-pct-label');
       var phase = document.getElementById('boot-phase-text');
       if (!overlay) return;
 
-      if (forceReplay) document.documentElement.classList.remove('grounding-boot-seen');
-
-      if (!forceReplay && hasSeenGroundingBoot()) {
+      if (hasSeenGroundingBoot()) {
         if (bootInterval) clearInterval(bootInterval);
         bootInterval = null;
         bootScreenActive = false;
@@ -230,7 +228,6 @@ var bootScreenActive = false;
       }
 
       bootScreenActive = true;
-      rememberGroundingBootSeen();
       applyPersonalizedBootGreeting();
       overlay.classList.remove('boot-complete');
       overlay.classList.remove('boot-paused');
@@ -279,12 +276,6 @@ var bootScreenActive = false;
       playTactileClick(440, 0.08);
       bootScreenActive = false;
       if (overlay) overlay.classList.add('boot-complete');
-    }
-
-    function replayGroundingBoot() {
-      var widget = document.getElementById('audhme-widget-wrapper');
-      if (widget) widget.classList.remove('panel-open');
-      startGroundingBoot(true);
     }
 
     var currentPageKey = 'home';
@@ -3656,6 +3647,73 @@ var bootScreenActive = false;
     let currentUser = null;
     let resolveAuthInitialized;
     const authInitialized = new Promise(function(resolve) { resolveAuthInitialized = resolve; });
+    const SITE_INTRO_TOUR_KEY = 'audhme_intro_tour_complete_v1';
+    const SITE_ACCOUNT_READY_KEY = 'audhme_account_setup_complete_v1';
+    const SITE_ACCOUNT_PENDING_KEY = 'audhme_intro_account_pending_v1';
+    function readSiteEntryFlag(key) {
+      try { return localStorage.getItem(key) === '1'; } catch (error) { return false; }
+    }
+    function writeSiteEntryFlag(key, value) {
+      try {
+        if (value) localStorage.setItem(key, '1');
+        else localStorage.removeItem(key);
+      } catch (error) {}
+    }
+    function showSiteEntryGate(state) {
+      const gate = document.getElementById('site-entry-gate');
+      if (!gate) return;
+      const heading = document.getElementById('site-entry-title');
+      const message = document.getElementById('site-entry-description');
+      if (heading && state === 'ready') heading.textContent = 'You’re all set.';
+      else if (heading && state === 'account-required') heading.textContent = 'Your tour is ready for its next step.';
+      else if (heading) heading.textContent = 'A sanctuary for different ways of thinking.';
+      if (message && state === 'ready') message.textContent = 'Your account is ready. Enter whenever you feel ready.';
+      else if (message && state === 'account-required') message.textContent = 'Your tour is complete. Press Enter to create an account or sign in.';
+      else if (message) message.textContent = 'Take a moment to arrive. Enter when you are ready.';
+      document.body.classList.add('site-entry-locked');
+      if (!gate.open) gate.showModal();
+      const enterButton = document.getElementById('site-entry-button');
+      if (enterButton) enterButton.focus();
+    }
+    function siteTourAccountIsPending() { return readSiteEntryFlag(SITE_ACCOUNT_PENDING_KEY); }
+    function completeSiteAccountSetup() {
+      const wasPending = siteTourAccountIsPending();
+      writeSiteEntryFlag(SITE_ACCOUNT_READY_KEY, true);
+      if (wasPending) {
+        writeSiteEntryFlag(SITE_ACCOUNT_PENDING_KEY, false);
+        showSiteEntryGate('ready');
+      }
+    }
+    function beginSiteAccountStep() {
+      writeSiteEntryFlag(SITE_INTRO_TOUR_KEY, true);
+      writeSiteEntryFlag(SITE_ACCOUNT_PENDING_KEY, true);
+      document.body.classList.add('site-entry-locked');
+      if (auth.currentUser) openOnboardingModal();
+      else openAuthModal('signup');
+    }
+    window.showSiteEntryGate = showSiteEntryGate;
+    window.hasCompletedSiteIntroTour = function() { return readSiteEntryFlag(SITE_INTRO_TOUR_KEY); };
+    window.isSiteAccountReady = function() {
+      if (readSiteEntryFlag(SITE_ACCOUNT_READY_KEY)) return true;
+      if (!siteTourAccountIsPending() && auth.currentUser && currentUser && currentUser.uid === auth.currentUser.uid) {
+        writeSiteEntryFlag(SITE_ACCOUNT_READY_KEY, true);
+        showSiteEntryGate('ready');
+        return true;
+      }
+      return false;
+    };
+    window.beginSiteAccountStep = beginSiteAccountStep;
+    window.openSiteAccountFlowAfterTour = function() {
+      writeSiteEntryFlag(SITE_INTRO_TOUR_KEY, true);
+      writeSiteEntryFlag(SITE_ACCOUNT_PENDING_KEY, true);
+      if (auth.currentUser && currentUser && currentUser.uid === auth.currentUser.uid) {
+        completeSiteAccountSetup();
+        return;
+      }
+      if (auth.currentUser) openOnboardingModal();
+      else openAuthModal('signup');
+    };
+    window.completeSiteAccountSetup = completeSiteAccountSetup;
 
     function finishCheckoutReturn() {
       if (checkoutReturnHandled) return;
@@ -3706,6 +3764,11 @@ var bootScreenActive = false;
 
     let authStateVersion = 0;
     auth.onAuthStateChanged(function(user) {
+      if (user && !siteTourAccountIsPending()) {
+        writeSiteEntryFlag(SITE_ACCOUNT_READY_KEY, true);
+        var visibleEntryGate = document.getElementById('site-entry-gate');
+        if (visibleEntryGate && visibleEntryGate.open && window.showSiteEntryGate) window.showSiteEntryGate('ready');
+      }
       closeGalleryViewer();
       closeProfileStatusForNavigation();
       directoryProfiles = null;
@@ -5380,7 +5443,7 @@ var bootScreenActive = false;
       });
     }
 
-    function closeAuthModal() {
+    function closeAuthModal(keepSiteEntryClosed) {
       const modal = document.getElementById('auth-modal');
       if (modal) {
         modal.classList.remove('flex');
@@ -5390,6 +5453,7 @@ var bootScreenActive = false;
         searchAuthPrompt = false;
         closeHeaderSearch();
       }
+      if (siteTourAccountIsPending() && !keepSiteEntryClosed && window.showSiteEntryGate) window.showSiteEntryGate('account-required');
     }
 
     function toggleAuthMode() {
@@ -5409,7 +5473,7 @@ var bootScreenActive = false;
         auth.createUserWithEmailAndPassword(email, password)
           .then((userCredential) => {
             showToast('Account created securely!');
-            closeAuthModal();
+            closeAuthModal(true);
             openOnboardingModal();
           })
           .catch((error) => {
@@ -5419,8 +5483,9 @@ var bootScreenActive = false;
         auth.signInWithEmailAndPassword(email, password)
           .then((userCredential) => {
             showToast('Welcome back! Logged in securely.');
-            closeAuthModal();
+            closeAuthModal(true);
             updateUI();
+            if (siteTourAccountIsPending()) completeSiteAccountSetup();
           })
           .catch((error) => {
             showToast('Invalid email or password.');
@@ -5435,9 +5500,10 @@ var bootScreenActive = false;
       }
       auth.signInWithCredential(firebase.auth.GoogleAuthProvider.credential(response.credential))
         .then(function(result) {
-          closeAuthModal();
+          closeAuthModal(true);
           showToast('Signed in with Google securely.');
           if (result.additionalUserInfo && result.additionalUserInfo.isNewUser) openOnboardingModal();
+          else if (siteTourAccountIsPending()) completeSiteAccountSetup();
         })
         .catch(function(error) {
           console.error('Firebase Google sign-in failed:', error.code || error.message);
@@ -5500,6 +5566,7 @@ var bootScreenActive = false;
         }
         updateUI();
         showToast('Your profile and neurotype choices have been saved.');
+        completeSiteAccountSetup();
       }).catch(function(error) {
         console.error('Onboarding profile save failed:', error.code || error.message);
         showToast('Profile could not be saved. Please try again.');
@@ -5507,7 +5574,7 @@ var bootScreenActive = false;
     }
 
     function openForgotPassModal() {
-      closeAuthModal();
+      closeAuthModal(true);
       const modal = document.getElementById('forgot-pass-modal');
       if (modal) {
         modal.classList.remove('hidden');
@@ -5521,8 +5588,8 @@ var bootScreenActive = false;
         modal.classList.remove('flex');
         modal.classList.add('hidden');
       }
+      if (siteTourAccountIsPending() && window.showSiteEntryGate) window.showSiteEntryGate('account-required');
     }
-
     function handlePasswordReset() {
       const emailInput = document.getElementById('forgot-email');
       const email = emailInput ? emailInput.value.trim() : '';
@@ -6034,9 +6101,20 @@ var bootScreenActive = false;
       if (transition) transition.classList.remove('is-active');
       document.body.classList.remove('site-entry-locked');
       try { history.replaceState(null, '', '#home'); } catch (error) { window.location.hash = 'home'; }
+      if (window.openSiteAccountFlowAfterTour) window.openSiteAccountFlowAfterTour();
     }, 500);
   }
   window.startSiteExperience = function() {
+    if (window.isSiteAccountReady && window.isSiteAccountReady()) {
+      if (entryGate.open) entryGate.close();
+      document.body.classList.remove('site-entry-locked');
+      return;
+    }
+    if (window.hasCompletedSiteIntroTour && window.hasCompletedSiteIntroTour()) {
+      if (entryGate.open) entryGate.close();
+      if (window.beginSiteAccountStep) window.beginSiteAccountStep();
+      return;
+    }
     if (entryGate.open) entryGate.close();
     document.body.classList.remove('site-entry-locked');
     if (!dialog.open) dialog.showModal();
@@ -6058,7 +6136,6 @@ var bootScreenActive = false;
     }
     animationFrame = window.requestAnimationFrame(tourFrame);
   };
-
   audio.addEventListener('ended', finishIntro);
   entryGate.addEventListener('keydown', function(event) {
     if (event.key === 'Escape' || event.key === 'Tab') {

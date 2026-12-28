@@ -5865,3 +5865,6 @@ body.site-entry-locked { overflow: hidden !important; }
   .site-tour-transition.is-active .site-tour-transition-core { opacity: 1; transform: none; }
   .site-tour-transition.is-active .site-tour-transition-wordmark { opacity: .9; transform: none; }
 }
+
+/* Keep the one-time breathing arrival in front of the Enter screen. */
+#os-boot-overlay { z-index: 2000002; }
