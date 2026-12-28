@@ -6021,6 +6021,7 @@ var bootScreenActive = false;
   var animationFrame = 0;
   var transitionTimer = 0;
   var settleTimer = 0;
+  function tourMotionDelay(milliseconds) { return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : milliseconds; }
 
   function showChapter(index) {
     if (index === activeChapter) return;
@@ -6057,8 +6058,8 @@ var bootScreenActive = false;
       });
       settleTimer = window.setTimeout(function() {
         if (transition) transition.classList.remove('is-active');
-      }, 480);
-    }, 500);
+      }, tourMotionDelay(650));
+    }, tourMotionDelay(900));
   }
   function tourFrame() {
     if (!dialog.open || audio.ended) return;
@@ -6078,9 +6079,7 @@ var bootScreenActive = false;
     if (settleTimer) window.clearTimeout(settleTimer);
     var transition = dialog.querySelector('.site-tour-transition');
     if (transition) transition.classList.add('is-active');
-    window.setTimeout(function() {
-      dialog.classList.remove('is-future');
-      stage.classList.remove('is-future', 'chapter-change');
+    transitionTimer = window.setTimeout(function() {
       if (typeof switchPage === 'function' && currentPageKey !== 'home') {
         var uiSoundToggle = document.getElementById('chk-ui-sound');
         var uiSoundWasEnabled = Boolean(uiSoundToggle && uiSoundToggle.checked);
@@ -6088,12 +6087,16 @@ var bootScreenActive = false;
         switchPage('home', false);
         if (uiSoundToggle) uiSoundToggle.checked = uiSoundWasEnabled;
       }
-      if (dialog.open) dialog.close();
+      dialog.classList.remove('is-future');
+      stage.classList.remove('is-future', 'chapter-change');
       if (transition) transition.classList.remove('is-active');
-      document.body.classList.remove('site-entry-locked');
-      try { history.replaceState(null, '', '#home'); } catch (error) { window.location.hash = 'home'; }
-      if (window.openSiteAccountFlowAfterTour) window.openSiteAccountFlowAfterTour();
-    }, 500);
+      settleTimer = window.setTimeout(function() {
+        if (dialog.open) dialog.close();
+        document.body.classList.remove('site-entry-locked');
+        try { history.replaceState(null, '', '#home'); } catch (error) { window.location.hash = 'home'; }
+        if (window.openSiteAccountFlowAfterTour) window.openSiteAccountFlowAfterTour();
+      }, tourMotionDelay(900));
+    }, tourMotionDelay(900));
   }
   window.startSiteExperience = function() {
     if (window.isSiteAccountReady && window.isSiteAccountReady()) {

@@ -5868,3 +5868,20 @@ body.site-entry-locked { overflow: hidden !important; }
 
 /* Keep the one-time breathing arrival in front of the Enter screen. */
 #os-boot-overlay { z-index: 2000002; }
+
+/* Softer, longer branded transitions for the welcome tour. */
+.site-tour-brand {
+  gap: 0;
+  color: rgba(245, 245, 235, .94);
+  font-size: .78rem;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+.site-tour-transition { transition: opacity .9s cubic-bezier(.2,.7,.2,1); }
+.site-tour-transition.is-active::before { animation-duration: 1.55s; }
+.site-tour-transition.is-active::after { animation-duration: 1.4s; }
+.site-tour-transition.is-active .site-tour-transition-core { animation-duration: .95s; }
+.site-tour-transition.is-active .site-tour-transition-wordmark { animation-duration: .7s; }
+@media (prefers-reduced-motion: reduce) {
+  .site-tour-transition { transition: none; }
+}
