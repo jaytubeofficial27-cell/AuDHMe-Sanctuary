@@ -6082,62 +6082,78 @@ body.site-entry-locked { overflow: hidden !important; }
   .auth-member-access-grid { grid-template-columns: minmax(0, 1fr); }
 }
 
-/* Quiet, always-available tour music control. */
-.site-tour-volume-control {
+/* Tour volume: subtle speaker control with a compact slider on demand. */
+.site-tour-volume-control { position: absolute; z-index: 14; top: 22px; right: clamp(14px, 3vw, 42px); pointer-events: auto; }
+.site-tour-volume-toggle {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  place-items: center;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  color: rgba(225, 231, 225, .64);
+  background: transparent;
+  font-size: .78rem;
+  line-height: 1;
+  opacity: .72;
+  cursor: pointer;
+  transition: color .18s ease, background-color .18s ease, opacity .18s ease;
+}
+.site-tour-volume-toggle:hover,
+.site-tour-volume-toggle:focus-visible,
+.site-tour-volume-toggle[aria-expanded="true"] { color: #e7e4d9; background: rgba(16, 24, 22, .62); opacity: 1; }
+.site-tour-volume-toggle:focus-visible { outline: 2px solid #d3c187; outline-offset: 2px; }
+.site-tour-volume-panel {
   position: absolute;
-  z-index: 14;
-  top: 22px;
-  right: clamp(14px, 3vw, 42px);
-  display: inline-flex;
-  width: 154px;
-  min-height: 36px;
+  top: calc(100% + 6px);
+  right: 0;
+  display: flex;
+  width: 144px;
+  height: 38px;
   align-items: center;
-  gap: 9px;
-  padding: 5px 10px;
-  border: 1px solid rgba(177, 205, 192, .14);
-  border-radius: 999px;
-  color: rgba(230, 236, 230, .78);
-  background: rgba(16, 24, 22, .52);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, .1);
+  gap: 8px;
+  padding: 0 9px;
+  border: 1px solid rgba(177, 205, 192, .17);
+  border-radius: 12px;
+  color: #dedfd8;
+  background: rgba(16, 24, 22, .9);
+  box-shadow: 0 5px 16px rgba(0, 0, 0, .15);
   backdrop-filter: blur(8px);
-  opacity: .78;
-  pointer-events: auto;
-  transition: opacity .2s ease, background-color .2s ease, border-color .2s ease;
 }
-.site-tour-volume-control:hover,
-.site-tour-volume-control:focus-within {
-  border-color: rgba(177, 205, 192, .26);
-  background: rgba(16, 24, 22, .78);
-  opacity: 1;
-}
-.site-tour-volume-icon { flex: 0 0 auto; color: #cdbb83; font-size: .82rem; line-height: 1; }
-.site-tour-volume-control output { flex: 0 0 27px; color: #d7d4c8; font-size: .66rem; line-height: 1; text-align: right; }
-.site-tour-volume-control input[type="range"] {
-  width: 78px;
-  height: 20px;
+.site-tour-volume-panel[hidden] { display: none !important; }
+.site-tour-volume-icon { flex: 0 0 auto; color: #cdbb83; font-size: .72rem; line-height: 1; }
+.site-tour-volume-panel output { flex: 0 0 26px; color: #cfcec4; font-size: .62rem; line-height: 1; text-align: right; }
+.site-tour-volume-panel input[type="range"] {
+  flex: 1 1 auto;
+  width: 76px;
+  height: 18px;
   min-width: 0;
   margin: 0;
-  appearance: none;
-  accent-color: #cbb678;
-  background: transparent;
+  padding: 0 !important;
+  appearance: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  outline: none;
+  background: transparent !important;
+  box-shadow: none !important;
   cursor: pointer;
   touch-action: pan-x;
 }
-.site-tour-volume-control input[type="range"]::-webkit-slider-runnable-track { height: 3px; border-radius: 999px; background: rgba(213, 222, 215, .34); }
-.site-tour-volume-control input[type="range"]::-webkit-slider-thumb { width: 11px; height: 11px; margin-top: -4px; appearance: none; border: 1px solid rgba(255, 255, 255, .35); border-radius: 50%; background: #cbb678; box-shadow: 0 1px 4px rgba(0, 0, 0, .35); }
-.site-tour-volume-control input[type="range"]::-moz-range-track { height: 3px; border-radius: 999px; background: rgba(213, 222, 215, .34); }
-.site-tour-volume-control input[type="range"]::-moz-range-progress { height: 3px; border-radius: 999px; background: rgba(203, 182, 120, .72); }
-.site-tour-volume-control input[type="range"]::-moz-range-thumb { width: 9px; height: 9px; border: 1px solid rgba(255, 255, 255, .35); border-radius: 50%; background: #cbb678; box-shadow: 0 1px 4px rgba(0, 0, 0, .35); }
-.site-tour-volume-control input[type="range"]:focus-visible { outline: 2px solid #e7d59a; outline-offset: 3px; border-radius: 999px; }
+.site-tour-volume-panel input[type="range"]::-webkit-slider-runnable-track { height: 3px; border: 0; border-radius: 999px; background: rgba(213, 222, 215, .3); }
+.site-tour-volume-panel input[type="range"]::-webkit-slider-thumb { width: 10px; height: 10px; margin-top: -3.5px; appearance: none; border: 1px solid rgba(255, 255, 255, .3); border-radius: 50%; background: #cbb678; box-shadow: 0 1px 3px rgba(0, 0, 0, .25); }
+.site-tour-volume-panel input[type="range"]::-moz-range-track { height: 3px; border: 0; border-radius: 999px; background: rgba(213, 222, 215, .3); }
+.site-tour-volume-panel input[type="range"]::-moz-range-progress { height: 3px; border-radius: 999px; background: rgba(203, 182, 120, .65); }
+.site-tour-volume-panel input[type="range"]::-moz-range-thumb { width: 8px; height: 8px; border: 1px solid rgba(255, 255, 255, .3); border-radius: 50%; background: #cbb678; box-shadow: 0 1px 3px rgba(0, 0, 0, .25); }
+.site-tour-volume-panel input[type="range"]:focus-visible { outline: 2px solid #d3c187; outline-offset: 4px; border-radius: 999px; }
 @media (max-width: 700px) {
-  .site-tour-volume-control { top: 52px; right: 14px; width: 146px; }
-  .site-tour-volume-control input[type="range"] { width: 70px; }
+  .site-tour-volume-control { top: 52px; right: 14px; }
   .site-tour-brand { right: 14px; }
   .site-tour-stage.is-future .site-tour-chapter { right: 14px; left: 14px; width: auto; }
   .site-tour-stage.is-future .site-tour-future { top: 61%; width: calc(100% - 32px); left: 16px; transform: translateY(-50%); }
   .site-tour-future-cards { gap: 8px; }
 }
 @media (max-width: 420px) {
-  .site-tour-volume-control { top: 50px; right: 12px; width: 138px; gap: 7px; padding-inline: 9px; }
-  .site-tour-volume-control input[type="range"] { width: 62px; }
+  .site-tour-volume-control { top: 50px; right: 12px; }
+  .site-tour-brand { left: 12px; right: 12px; }
 }
