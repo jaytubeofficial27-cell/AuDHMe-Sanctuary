@@ -5992,8 +5992,6 @@ var bootScreenActive = false;
   var audio = document.getElementById('site-intro-audio');
   var volumeControl = document.getElementById('site-tour-volume');
   var volumeValue = document.getElementById('site-tour-volume-value');
-  var volumeToggle = document.getElementById('site-tour-volume-toggle');
-  var volumePanel = document.getElementById('site-tour-volume-panel');
   var stage = dialog && dialog.querySelector('.site-tour-stage');
   var eyebrow = document.getElementById('site-tour-eyebrow');
   var title = document.getElementById('site-tour-title');
@@ -6032,28 +6030,6 @@ var bootScreenActive = false;
   if (volumeControl) {
     volumeControl.addEventListener('input', syncTourVolume);
     syncTourVolume();
-  }
-  function setTourVolumePanelOpen(open) {
-    if (!volumeToggle || !volumePanel) return;
-    volumeToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-    volumeToggle.setAttribute('aria-label', open ? 'Close tour music volume control' : 'Open tour music volume control');
-    volumePanel.hidden = !open;
-    if (open && volumeControl) volumeControl.focus();
-  }
-  if (volumeToggle && volumePanel) {
-    volumeToggle.addEventListener('click', function() {
-      setTourVolumePanelOpen(volumeToggle.getAttribute('aria-expanded') !== 'true');
-    });
-    dialog.addEventListener('pointerdown', function(event) {
-      if (volumeToggle.getAttribute('aria-expanded') === 'true' && !event.target.closest('.site-tour-volume-control')) setTourVolumePanelOpen(false);
-    });
-    dialog.addEventListener('keydown', function(event) {
-      if (event.key === 'Escape' && volumeToggle.getAttribute('aria-expanded') === 'true') {
-        event.preventDefault();
-        setTourVolumePanelOpen(false);
-        volumeToggle.focus();
-      }
-    });
   }
   function tourMotionDelay(milliseconds) { return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : milliseconds; }
 
