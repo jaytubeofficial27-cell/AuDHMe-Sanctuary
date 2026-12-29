@@ -5990,6 +5990,8 @@ var bootScreenActive = false;
   var entryButton = document.getElementById('site-entry-button');
   var dialog = document.getElementById('site-intro-dialog');
   var audio = document.getElementById('site-intro-audio');
+  var volumeControl = document.getElementById('site-tour-volume');
+  var volumeValue = document.getElementById('site-tour-volume-value');
   var stage = dialog && dialog.querySelector('.site-tour-stage');
   var eyebrow = document.getElementById('site-tour-eyebrow');
   var title = document.getElementById('site-tour-title');
@@ -6018,6 +6020,17 @@ var bootScreenActive = false;
   var animationFrame = 0;
   var transitionTimer = 0;
   var settleTimer = 0;
+  function syncTourVolume() {
+    if (!volumeControl) return;
+    var value = Math.max(10, Math.min(100, parseInt(volumeControl.value, 10) || 100));
+    volumeControl.value = String(value);
+    audio.volume = value / 100;
+    if (volumeValue) volumeValue.textContent = value + '%';
+  }
+  if (volumeControl) {
+    volumeControl.addEventListener('input', syncTourVolume);
+    syncTourVolume();
+  }
   function tourMotionDelay(milliseconds) { return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : milliseconds; }
 
   function showChapter(index) {
@@ -6084,27 +6097,20 @@ var bootScreenActive = false;
     if (transitionTimer) window.clearTimeout(transitionTimer);
     if (settleTimer) window.clearTimeout(settleTimer);
     var transition = dialog.querySelector('.site-tour-transition');
+    dialog.classList.add('is-finishing');
+    stage.classList.add('is-finishing');
     if (transition) transition.classList.add('is-active');
     transitionTimer = window.setTimeout(function() {
-      if (typeof switchPage === 'function' && currentPageKey !== 'home') {
-        var uiSoundToggle = document.getElementById('chk-ui-sound');
-        var uiSoundWasEnabled = Boolean(uiSoundToggle && uiSoundToggle.checked);
-        if (uiSoundToggle) uiSoundToggle.checked = false;
-        switchPage('home', false);
-        if (uiSoundToggle) uiSoundToggle.checked = uiSoundWasEnabled;
-      }
-      dialog.classList.remove('is-future', 'is-account-summary');
+      dialog.classList.remove('is-future', 'is-account-summary', 'is-finishing');
       dialog.setAttribute('aria-labelledby', 'site-tour-title');
-      stage.classList.remove('is-future', 'is-account-summary', 'is-member-preview', 'chapter-change');
+      stage.classList.remove('is-future', 'is-account-summary', 'is-member-preview', 'chapter-change', 'is-finishing');
       stage.removeAttribute('data-member-preview');
       if (transition) transition.classList.remove('is-active');
-      settleTimer = window.setTimeout(function() {
-        if (dialog.open) dialog.close();
-        document.body.classList.remove('site-entry-locked');
-        try { history.replaceState(null, '', '#home'); } catch (error) { window.location.hash = 'home'; }
-        if (window.openSiteAccountFlowAfterTour) window.openSiteAccountFlowAfterTour();
-      }, tourMotionDelay(900));
-    }, tourMotionDelay(900));
+      if (dialog.open) dialog.close();
+      document.body.classList.remove('site-entry-locked');
+      try { history.replaceState(null, '', '#home'); } catch (error) { window.location.hash = 'home'; }
+      if (window.openSiteAccountFlowAfterTour) window.openSiteAccountFlowAfterTour();
+    }, tourMotionDelay(1600));
   }
   window.startSiteExperience = function() {
     if (window.isSiteAccountReady && window.isSiteAccountReady()) {

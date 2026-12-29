@@ -30,7 +30,7 @@
   <script src="https://unpkg.com/@phosphor-icons/web"></script>
 
   <link rel="stylesheet" href="css/site.css?v=4">
-  <link rel="stylesheet" href="css/redesign.css?v=142">
+  <link rel="stylesheet" href="css/redesign.css?v=143">
 </head>
 <body class="copy-protection-enabled site-entry-locked">
   <dialog id="site-entry-gate" class="site-entry-gate" open aria-labelledby="site-entry-title" aria-describedby="site-entry-description">
@@ -349,6 +349,11 @@
   <dialog id="site-intro-dialog" class="site-intro-dialog" aria-labelledby="site-tour-title" aria-describedby="site-tour-description">
     <div class="site-intro-stage site-tour-stage">
       <div class="site-tour-brand" aria-hidden="true">Guided Tour</div>
+      <div class="site-tour-volume-control" role="group" aria-label="Tour music volume">
+        <span class="site-tour-volume-icon" aria-hidden="true">♪</span>
+        <label for="site-tour-volume">Music <output id="site-tour-volume-value" for="site-tour-volume">100%</output></label>
+        <input id="site-tour-volume" type="range" min="10" max="100" step="1" value="100" aria-label="Tour music volume, minimum 10 percent">
+      </div>
       <div class="site-tour-transition" aria-hidden="true"><span class="site-tour-transition-core"><img src="assets/audhme-transition-logo.png?v=2" alt=""></span></div>
       <section class="site-tour-chapter" aria-live="polite" aria-atomic="true">
         <p class="site-intro-eyebrow" id="site-tour-eyebrow">A place to begin</p>
@@ -2541,7 +2546,7 @@
     </div>
   </footer>
 
-  <script src="js/app.js?v=104"></script>
+  <script src="js/app.js?v=105"></script>
   <script src="js/ambassadors.js?v=5"></script>
 </body>
 </html>
